@@ -1,0 +1,236 @@
+{
+ "bootstrap": "speakers resampled with all of their phones",
+ "by_phone_class": {
+  "affricates": {
+   "P0_pearson": 0.056736390764236186,
+   "P1_pearson": 0.05760638509230754,
+   "distinct": 2,
+   "phones": 357
+  },
+  "fricatives": {
+   "P0_pearson": 0.4115357447923781,
+   "P1_pearson": 0.5025021823313458,
+   "distinct": 9,
+   "phones": 8349
+  },
+  "liquids and glides": {
+   "P0_pearson": 0.38564613864062924,
+   "P1_pearson": 0.4108594373332426,
+   "distinct": 4,
+   "phones": 5207
+  },
+  "nasals": {
+   "P0_pearson": 0.5960331506408996,
+   "P1_pearson": 0.5935475898515733,
+   "distinct": 3,
+   "phones": 5003
+  },
+  "stops": {
+   "P0_pearson": 0.1525663939501943,
+   "P1_pearson": 0.19211964107300933,
+   "distinct": 6,
+   "phones": 9279
+  },
+  "vowels": {
+   "P0_pearson": 0.1797304860552102,
+   "P1_pearson": 0.24075047516121684,
+   "distinct": 28,
+   "phones": 15690
+  }
+ },
+ "distinct_phones": 53,
+ "evaluation_source": "<repo>/work/x15-products/test-2026-12-04/segment_scores.json",
+ "evaluation_utterances": 2483,
+ "exposure": "these rows are marked as potentially optimistic, following X4, because every method here uses PhoneticXeus",
+ "fit_phones": 34258,
+ "fit_source": "<repo>/work/x15-products/train/segment_scores.json",
+ "fit_speakers": 100,
+ "fit_utterances": 1979,
+ "folds": 5,
+ "is_the_exclusion_neutral": {
+  "excluded": {
+   "at_the_lowest_label": 108,
+   "mean_label": 1.8231765077360291,
+   "phones": 3167,
+   "share_at_the_lowest_label": 3.4101673508051786
+  },
+  "excluded_types": [
+   "AW0",
+   "AW1",
+   "AW2",
+   "AY0",
+   "AY1",
+   "EY0",
+   "EY1",
+   "EY2",
+   "OW0",
+   "OW1",
+   "OY0",
+   "OY1"
+  ],
+  "how_many_excluded_types": 12,
+  "lowest_label_present": 0.0,
+  "read": {
+   "at_the_lowest_label": 826,
+   "mean_label": 1.8786236755156784,
+   "phones": 43885,
+   "share_at_the_lowest_label": 1.8821920929702634
+  },
+  "what_this_says": "the excluded phones are not a neutral sample of the partition. Their mean label and their share at the lowest label are reported so a reader of the correlations knows which phones were left out of them"
+ },
+ "label_scales": {
+  "phone_label_mean": 1.8786236755155519,
+  "phone_labels": 43885,
+  "squared_difference_of_the_means": 56.8785012788148,
+  "what_this_is": "the two label scales of the corpus, and the squared gap between their means, which is the floor a squared error between a phone-scale prediction and a word label sits above whatever the method does",
+  "word_label_mean": 9.420407368967307,
+  "word_labels": 15416
+ },
+ "methods": {
+  "P0": {
+   "description": "the goodness value as it comes, not on the label scale",
+   "phone_level": {
+    "interval": {
+     "pearson": {
+      "high": 0.29940506749744256,
+      "low": 0.2129882738418749,
+      "nan_resamples": 0
+     }
+    },
+    "mean_squared_error": null,
+    "mean_squared_error_note": "not reported, because this method is not on the label scale",
+    "n": 43885,
+    "pearson": 0.25719165808859934
+   },
+   "word_level": {
+    "interval": {
+     "pearson": {
+      "high": 0.30076641569884965,
+      "low": 0.20261203428785912,
+      "nan_resamples": 0
+     }
+    },
+    "mean_squared_error": null,
+    "mean_squared_error_note": "not reported at the word level for either method, because P1 is fitted on the phone label, which runs 0 to 2, and the word label runs 0 to 10, so a squared error between them is a reading of the two scales",
+    "n": 15416,
+    "pearson": 0.25408296894105903,
+    "words": 15416
+   }
+  },
+  "P1": {
+   "columns": 108,
+   "description": "ridge on the goodness value, the phone identity and their interaction",
+   "fit_set_out_of_fold": {
+    "mean_squared_error": 0.12756325556036638,
+    "pearson": 0.3712173082535767,
+    "phones": 34258,
+    "what_this_is": "the reading of the fit set about itself, out of fold by speaker. It is not a reading of the partition above"
+   },
+   "phone_level": {
+    "interval": {
+     "mean_squared_error": {
+      "high": 0.14476651627980025,
+      "low": 0.08340737225147057,
+      "nan_resamples": 0
+     },
+     "pearson": {
+      "high": 0.4070610578659321,
+      "low": 0.32738923290845867,
+      "nan_resamples": 0
+     }
+    },
+    "mean_squared_error": 0.1119759053832949,
+    "n": 43885,
+    "pearson": 0.37114179814737897
+   },
+   "word_level": {
+    "interval": {
+     "pearson": {
+      "high": 0.40176189737244755,
+      "low": 0.28079019129349847,
+      "nan_resamples": 0
+     }
+    },
+    "mean_squared_error": null,
+    "mean_squared_error_note": "not reported at the word level for either method, because P1 is fitted on the phone label, which runs 0 to 2, and the word label runs 0 to 10, so a squared error between them is a reading of the two scales",
+    "n": 15416,
+    "pearson": 0.3457589913073215,
+    "words": 15416
+   }
+  }
+ },
+ "paired": {
+  "phone_level": {
+   "difference": 0.11395014005877963,
+   "draws_usable": 2000,
+   "high": 0.12575884654115102,
+   "low": 0.10058639111355458,
+   "nan_resamples": 0,
+   "paired": "the same resampled rows go to both methods in every draw, so this is the interval of the difference and not two marginal intervals",
+   "share_of_draws_at_or_below_zero": 0.0,
+   "what_it_is": "P1 minus P0, Pearson against the human label"
+  },
+  "word_level": {
+   "difference": 0.09167602236626249,
+   "draws_usable": 2000,
+   "high": 0.10957588289743933,
+   "low": 0.07120010904058072,
+   "nan_resamples": 0,
+   "paired": "the same resampled rows go to both methods in every draw, so this is the interval of the difference and not two marginal intervals",
+   "share_of_draws_at_or_below_zero": 0.0,
+   "what_it_is": "P1 minus P0, Pearson against the human label"
+  }
+ },
+ "partition": "test",
+ "penalty": 0.001,
+ "penalty_table": [
+  {
+   "alpha": 0.001,
+   "out_of_fold_mean_squared_error": 0.12756325556036638,
+   "out_of_fold_pearson": 0.3712173082535767
+  },
+  {
+   "alpha": 0.01,
+   "out_of_fold_mean_squared_error": 0.12765688197141917,
+   "out_of_fold_pearson": 0.36985524273992065
+  },
+  {
+   "alpha": 0.1,
+   "out_of_fold_mean_squared_error": 0.12921311062622737,
+   "out_of_fold_pearson": 0.35614992076355084
+  },
+  {
+   "alpha": 1.0,
+   "out_of_fold_mean_squared_error": 0.1348071747117473,
+   "out_of_fold_pearson": 0.3015425084393265
+  },
+  {
+   "alpha": 10.0,
+   "out_of_fold_mean_squared_error": 0.14071951945240554,
+   "out_of_fold_pearson": 0.2398949577073966
+  },
+  {
+   "alpha": 100.0,
+   "out_of_fold_mean_squared_error": 0.1471004968150851,
+   "out_of_fold_pearson": 0.08443967950673868
+  }
+ ],
+ "phones": 43885,
+ "phones_outside_the_fit_vocabulary": [
+  "ER2"
+ ],
+ "phones_with_a_label": 47053,
+ "phones_with_a_label_and_no_score": 3167,
+ "resamples": 2000,
+ "schema_version": "x15-segment-evaluation-v2",
+ "seed": 42,
+ "skipped_in_a_speaker_of_the_evaluation": 17,
+ "skipped_in_a_speaker_of_the_fit": 21,
+ "speakers": 125,
+ "splits": "<repo>/work/X4/train-features/manifest.json",
+ "utterances_the_evaluation_scoring_pass_skipped": 17,
+ "utterances_the_fit_scoring_pass_skipped": 22,
+ "what_the_skipped_mean": "the scoring pass could not score these recordings at all, so they are in no split and in no count above. Each count is of the file that side was read from: the fit and the evaluation come from the same file for the development partition and from different files for the test one, and a count read from the wrong file is the right shape and the wrong number",
+ "what_this_reads": "P1 is fitted on the phones of the training utterances the fit split holds, counted in fit_utterances above, with one penalty chosen by speaker grouped folds inside that set, and both methods are then read on the partition named above. The fit set is never read as a result, and its own out-of-fold reading is reported separately and labelled as such.",
+ "why_some_have_no_score": "a phone mapped to two tokens is not scored by freeing one position, so the five diphthong phonemes of the release table are excluded here. With the stress digit they are the types listed in excluded_types, which is why one count says five and the other twelve"
+}

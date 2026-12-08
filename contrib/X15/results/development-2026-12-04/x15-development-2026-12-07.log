@@ -1,0 +1,31 @@
+######## X15, development reading, P1 fitted on the training utterances the fit split holds ########
+start 2026-12-07T17:42:38-03:00
+self-check
+  1. a recording outside the split table is refused, and the table is read from the manifest rather than assumed
+  2. the evaluation set is required to share no recording and no speaker with the fit set, and a set compared with itself is refused
+  3. the ridge recovers a per-phone linear rule out of fold at 1.0000 and a shuffled label at -0.0786, penalty 0.001
+  4. the labelled count is of the same split as the scored one, 2 and 1 on the fit side and 1 and 1 on the check side, so a phone with a label and no score is counted where it is
+  5. the word level reports no squared error for either method, and suppressing it leaves the correlation where it was
+  6. the correlation reads 1.0000 on data correlated with itself and +0.000000000000 when the same call is left unflattened, and two lengths are refused
+  7. every draw holds whole speakers, 20 draws over 30 speakers
+  8. the excluded types are the distinct phones of the excluded side and nothing else: two rows of AY1 and one of OW0 read as two types, and a type present only on the read side is not among them
+  9. the lowest label is the lowest of the two sides together, so a side that holds none of it reads 0.00 rather than its own lowest
+  10. a planted non-neutral exclusion reads 66.67 per cent at the lowest label against 0.00, a neutral one reads equal means, and an empty side refuses to divide
+  11. a pair against itself reads exactly 0.0000 with no spread, and the two marginal intervals of the planted pair overlap
+self-check ok: 11 cases, including a paired difference of +0.0640 [+0.0136, +0.1135] where the two marginal intervals overlap
+
+P0 phone level pearson 0.3129
+paired phone level P1 minus P0 +0.0885 [+0.0521, +0.1223]
+P1 phone level pearson 0.4015  mse 0.2163  columns 108  penalty 0.001
+P1 on the fit set, out of fold by speaker: pearson 0.3712  mse 0.1276 over 34258 phones
+P0 word level pearson 0.2852 over 3220 words
+P1 word level pearson 0.3814 over 3220 words
+  affricates               72 phones  P0 +0.2382  P1 +0.2297
+  fricatives             1756 phones  P0 +0.4431  P1 +0.4812
+  liquids and glides     1068 phones  P0 +0.4638  P1 +0.4942
+  nasals                 1089 phones  P0 +0.6508  P1 +0.6554
+  stops                  1968 phones  P0 +0.2350  P1 +0.2223
+  vowels                 3308 phones  P0 +0.2148  P1 +0.2895
+
+written: <repo>/work/x15-products/development/segment_evaluation.json  partition development  phones 9261  speakers 25  phone classes 6
+end 2026-12-07T17:42:41-03:00
