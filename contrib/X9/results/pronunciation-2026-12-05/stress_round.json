@@ -1,0 +1,56 @@
+{
+ "by_system": {
+  "G1": {
+   "phone_error_rate_the_digit_hides": 0.024825174825174837,
+   "stress_counted": {
+    "phone_edits": 3609,
+    "phone_error_rate": 0.09013486513486514,
+    "reference_phones": 40040,
+    "word_error_rate": 0.3396795176899889,
+    "words": 6303,
+    "words_with_any_phone_wrong": 2141
+   },
+   "stress_ignored": {
+    "phone_edits": 2615,
+    "phone_error_rate": 0.0653096903096903,
+    "reference_phones": 40040,
+    "word_error_rate": 0.26669839758844993,
+    "words": 6303,
+    "words_with_any_phone_wrong": 1681
+   },
+   "word_error_rate_the_digit_hides": 0.07298112010153895
+  },
+  "G2": {
+   "caveat": "descriptive. g2p_en answers 6,131 of the 6,303 held-out words by lookup, see g2-lookup-share.json",
+   "phone_error_rate_the_digit_hides": 0.00586913086913087,
+   "stress_counted": {
+    "phone_edits": 570,
+    "phone_error_rate": 0.014235764235764236,
+    "reference_phones": 40040,
+    "word_error_rate": 0.05267333016024116,
+    "words": 6303,
+    "words_with_any_phone_wrong": 332
+   },
+   "stress_ignored": {
+    "phone_edits": 335,
+    "phone_error_rate": 0.008366633366633366,
+    "reference_phones": 40040,
+    "word_error_rate": 0.028557829604950024,
+    "words": 6303,
+    "words_with_any_phone_wrong": 180
+   },
+   "word_error_rate_the_digit_hides": 0.024115500555291134
+  }
+ },
+ "dictionary": {
+  "path": "cmudict.dict",
+  "sha256": "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22"
+ },
+ "fraction": 0.05,
+ "held_out_words": 6303,
+ "model_sha256": "efa895f4b71489e9cd85d231d61d5e5bb16919380955213f549ffa0930d0a93f",
+ "schema_version": "x9-stress-round-v1",
+ "seed": 42,
+ "trained_on": 119749,
+ "what_this_reads": "the two G2P systems over the same held-out words as the record, once with the stress digit removed from both sides, which is what the protocol compares, and once with it counted"
+}

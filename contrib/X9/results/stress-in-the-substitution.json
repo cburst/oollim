@@ -1,0 +1,157 @@
+{
+ "g1_phones": {
+  "balt": [
+   "B",
+   "AO1",
+   "L",
+   "T"
+  ],
+  "deeps": [
+   "D",
+   "IY1",
+   "P",
+   "S"
+  ],
+  "dora's": [
+   "D",
+   "AO1",
+   "R",
+   "AH0",
+   "Z"
+  ],
+  "hadi": [
+   "HH",
+   "AA1",
+   "D",
+   "IY2"
+  ],
+  "hazarded": [
+   "HH",
+   "AE1",
+   "Z",
+   "ER0",
+   "D",
+   "IH0",
+   "D"
+  ],
+  "henny": [
+   "HH",
+   "EH1",
+   "N",
+   "IY0"
+  ],
+  "jayme's": [
+   "JH",
+   "EY1",
+   "M",
+   "IY0",
+   "Z"
+  ],
+  "jumpped": [
+   "JH",
+   "AH1",
+   "M",
+   "P",
+   "T"
+  ],
+  "layla's": [
+   "L",
+   "EY1",
+   "L",
+   "AH0",
+   "Z"
+  ],
+  "liya": [
+   "L",
+   "IY1",
+   "AH0"
+  ],
+  "mandy's": [
+   "M",
+   "AE1",
+   "N",
+   "D",
+   "IY0",
+   "Z"
+  ],
+  "nacy's": [
+   "N",
+   "EY1",
+   "S",
+   "IY0",
+   "Z"
+  ],
+  "steeven": [
+   "S",
+   "T",
+   "IY1",
+   "V",
+   "AH0",
+   "N"
+  ],
+  "stoped": [
+   "S",
+   "T",
+   "OW1",
+   "P",
+   "T"
+  ],
+  "viewings": [
+   "V",
+   "Y",
+   "UW1",
+   "IH0",
+   "NG",
+   "Z"
+  ],
+  "wolfs": [
+   "W",
+   "UH1",
+   "L",
+   "F",
+   "S"
+  ]
+ },
+ "how_many_AH0": 4,
+ "how_many_phones": 79,
+ "how_many_words": 16,
+ "model": {
+  "path_tail": "g1-full.fst",
+  "sha256": "5bb79e429143b6d60d03cc828882c88146e928855dff37f0fc358a991525b61b"
+ },
+ "read_on": "2026-12-06",
+ "schema_version": 1,
+ "the_line_that_uses_it": [
+  "tokens = ['\u0259'] if phone=='AH0' else IPA.get(base)"
+ ],
+ "the_release_uses_the_digit_for": [
+  "AH0"
+ ],
+ "what": "how much the stress digit the substitution arms drop would have changed, measured rather than assumed",
+ "what_this_means": "the substitution arms feed these words without the digit, so the release maps their AH0 to the bare vowel and not to a schwa. That is the whole of the loss: it is this many phones of this many, in this many words, and the arms are otherwise identical to the release path",
+ "why_only_that_one": "reference_tokens strips the digit for every phone and maps by the bare phone, with AH0 the one special case that becomes a schwa, so dropping the digit is lossless for every other phone",
+ "words_the_substitution_supplies": [
+  "balt",
+  "deeps",
+  "dora's",
+  "hadi",
+  "hazarded",
+  "henny",
+  "jayme's",
+  "jumpped",
+  "layla's",
+  "liya",
+  "mandy's",
+  "nacy's",
+  "steeven",
+  "stoped",
+  "viewings",
+  "wolfs"
+ ],
+ "words_with_AH0": [
+  "dora's",
+  "layla's",
+  "liya",
+  "steeven"
+ ]
+}

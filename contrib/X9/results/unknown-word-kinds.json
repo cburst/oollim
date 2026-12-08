@@ -1,0 +1,75 @@
+{
+  "by_kind": {
+    "a misspelling of a common word": [
+      "affecties",
+      "jumpped",
+      "seak",
+      "stoped"
+    ],
+    "a proper name or its possessive": [
+      "balt",
+      "dora's",
+      "hadi",
+      "henny",
+      "jayme's",
+      "killing's",
+      "layla's",
+      "liya",
+      "lowen's",
+      "lynda's",
+      "mandy's",
+      "nacy's",
+      "steeven"
+    ],
+    "low-frequency English or an initialism": [
+      "birdbath",
+      "cense",
+      "deeps",
+      "dv",
+      "grift",
+      "hazarded",
+      "quirt",
+      "viewings",
+      "wolfs"
+    ]
+  },
+  "how_many_by_kind": {
+    "a misspelling of a common word": 4,
+    "a proper name or its possessive": 13,
+    "low-frequency English or an initialism": 9
+  },
+  "how_many_words": 26,
+  "read_on": "2026-12-05, with SURVEY-NOTE.md",
+  "schema_version": 1,
+  "this_is_judgement_not_measurement": "a reader may put wolfs under misspellings of wolves rather than under low-frequency English, and dv is an initialism rather than a word. The classification is recorded in one place so that every document of this module states the same counts, which is what it is for. The counts it produces are not a measurement and no figure of the module depends on them",
+  "what": "what kind of word each one the pinned dictionary does not carry is",
+  "why_it_matters": "a grapheme to phoneme model is being asked mostly for names and typos, which is where its phone error rate on held-out dictionary words says least about what it will do here",
+  "words": [
+    "affecties",
+    "balt",
+    "birdbath",
+    "cense",
+    "deeps",
+    "dora's",
+    "dv",
+    "grift",
+    "hadi",
+    "hazarded",
+    "henny",
+    "jayme's",
+    "jumpped",
+    "killing's",
+    "layla's",
+    "liya",
+    "lowen's",
+    "lynda's",
+    "mandy's",
+    "nacy's",
+    "quirt",
+    "seak",
+    "steeven",
+    "stoped",
+    "viewings",
+    "wolfs"
+  ]
+}

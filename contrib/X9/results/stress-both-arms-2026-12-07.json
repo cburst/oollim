@@ -1,0 +1,34 @@
+{
+ "R1": {
+  "ah0_phones": 4,
+  "ah0_words": [
+   "dora's",
+   "layla's",
+   "liya",
+   "steeven"
+  ],
+  "from": "the saved G1 model, as results/stress-in-the-substitution.json records it",
+  "phones": 79,
+  "unit": "distinct words",
+  "words": 16
+ },
+ "R2": {
+  "ah0_phones": 6,
+  "ah0_words": [
+   "dora's",
+   "jumpped",
+   "layla's",
+   "liya",
+   "steeven"
+  ],
+  "from": "the corpus canonical phones of each affected occurrence",
+  "occurrences": 22,
+  "phones": 103,
+  "unit": "occurrences"
+ },
+ "g1_phones_sha256": "1a3fd9d3348ed93101ab1f1f36791d13901cb0302215dc8f02780788da67204d",
+ "manifest_sha256": "0b2eef8554b88ef33261a38aa57d9e72517ead66ea7b467a09e444684f808963",
+ "text_phone_sha256": "39ee4fc8719775c082e2ce563d3818306eb1c1a98f97077241cdc110a57c319d",
+ "what": "the stress digit each substitution arm drops, counted for both arms. R2 substitutes by occurrence, so its denominator is occurrences and not distinct words",
+ "written_on": "2026-12-07"
+}

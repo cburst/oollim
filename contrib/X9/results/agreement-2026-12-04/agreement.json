@@ -1,0 +1,1508 @@
+{
+ "schema_version": "x9-agreement-v1",
+ "store": {
+  "what": "the training feature store of the split this module reads, identified by the digest of its manifest rather than by a path",
+  "manifest_sha256": "0b2eef8554b88ef33261a38aa57d9e72517ead66ea7b467a09e444684f808963",
+  "features": "features.npz",
+  "rows": 2500,
+  "splits": {
+   "validation": 500,
+   "train": 2000
+  }
+ },
+ "rows": 2500,
+ "affected": {
+  "104": [
+   "balt"
+  ],
+  "132": [
+   "liya"
+  ],
+  "170": [
+   "dora's"
+  ],
+  "272": [
+   "hadi"
+  ],
+  "336": [
+   "deeps"
+  ],
+  "401": [
+   "wolfs"
+  ],
+  "531": [
+   "viewings"
+  ],
+  "554": [
+   "henny"
+  ],
+  "569": [
+   "layla's"
+  ],
+  "613": [
+   "henny"
+  ],
+  "626": [
+   "mandy's"
+  ],
+  "787": [
+   "nacy's"
+  ],
+  "808": [
+   "henny"
+  ],
+  "810": [
+   "jayme's"
+  ],
+  "817": [
+   "henny"
+  ],
+  "823": [
+   "steeven"
+  ],
+  "826": [
+   "henny"
+  ],
+  "830": [
+   "henny"
+  ],
+  "832": [
+   "steeven"
+  ],
+  "1862": [
+   "stoped"
+  ],
+  "1877": [
+   "jumpped"
+  ],
+  "2463": [
+   "hazarded"
+  ]
+ },
+ "affected_by_split": {
+  "train": 21,
+  "validation": 1
+ },
+ "alphas": [
+  0.001,
+  0.01,
+  0.1,
+  1.0,
+  10.0,
+  100.0
+ ],
+ "resamples": 2000,
+ "seed": 42,
+ "versions": {
+  "0.001": {
+   "R0": {
+    "accuracy": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.6208117326079651,
+      "spearman": 0.5861767845552458
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    },
+    "fluency": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.7931521674816948,
+      "spearman": 0.7605201245849044
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    },
+    "prosody": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.7773724010427557,
+      "spearman": 0.7554156173210664
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    }
+   },
+   "R1": {
+    "accuracy": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.6211375456311893,
+      "spearman": 0.5848199897285111
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    },
+    "fluency": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.7931521674816948,
+      "spearman": 0.7605201245849044
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    },
+    "prosody": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.7773724010427557,
+      "spearman": 0.7554156173210664
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    }
+   },
+   "R2": {
+    "accuracy": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.6222666819493724,
+      "spearman": 0.5852076595320213
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    },
+    "fluency": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.7931521674816948,
+      "spearman": 0.7605201245849044
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    },
+    "prosody": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.7773724010427557,
+      "spearman": 0.7554156173210664
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    }
+   },
+   "gains": {
+    "accuracy/R1-R0/spearman/all": {
+     "low": -0.007140081588320557,
+     "high": 0.004373566205870518,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "accuracy/R1-R0/pearson/all": {
+     "low": -0.004944484443245242,
+     "high": 0.005742696437236113,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "accuracy/R2-R0/spearman/all": {
+     "low": -0.006968436876879899,
+     "high": 0.005449815910323285,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "accuracy/R2-R0/pearson/all": {
+     "low": -0.0043972619969375225,
+     "high": 0.007899581814534332,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "accuracy/R2-R1/spearman/all": {
+     "low": -0.0006286511640814865,
+     "high": 0.0014356754699013817,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "accuracy/R2-R1/pearson/all": {
+     "low": 0.0003283581052774044,
+     "high": 0.002212395365978195,
+     "level": 0.95,
+     "excludes_zero": true,
+     "nan_resamples": 0
+    },
+    "fluency/R1-R0/spearman/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "fluency/R1-R0/pearson/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "fluency/R2-R0/spearman/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "fluency/R2-R0/pearson/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "fluency/R2-R1/spearman/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "fluency/R2-R1/pearson/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "prosody/R1-R0/spearman/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "prosody/R1-R0/pearson/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "prosody/R2-R0/spearman/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "prosody/R2-R0/pearson/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "prosody/R2-R1/spearman/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "prosody/R2-R1/pearson/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    }
+   }
+  },
+  "0.01": {
+   "R0": {
+    "accuracy": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.6556855300217215,
+      "spearman": 0.6198523450602316
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    },
+    "fluency": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.8167309192586971,
+      "spearman": 0.7844104787404005
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    },
+    "prosody": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.8017064112815881,
+      "spearman": 0.7743302638605591
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    }
+   },
+   "R1": {
+    "accuracy": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.6558661507158988,
+      "spearman": 0.6190145546883364
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    },
+    "fluency": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.8167309192586971,
+      "spearman": 0.7844104787404005
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    },
+    "prosody": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.8017064112815881,
+      "spearman": 0.7743302638605591
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    }
+   },
+   "R2": {
+    "accuracy": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.6569339219685248,
+      "spearman": 0.6198938634371967
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    },
+    "fluency": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.8167309192586971,
+      "spearman": 0.7844104787404005
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    },
+    "prosody": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.8017064112815881,
+      "spearman": 0.7743302638605591
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    }
+   },
+   "gains": {
+    "accuracy/R1-R0/spearman/all": {
+     "low": -0.004807364559897853,
+     "high": 0.0028250262890485225,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "accuracy/R1-R0/pearson/all": {
+     "low": -0.0036044534099080173,
+     "high": 0.004216227897631074,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "accuracy/R2-R0/spearman/all": {
+     "low": -0.004149766641566774,
+     "high": 0.004009060180684908,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "accuracy/R2-R0/pearson/all": {
+     "low": -0.003138766400728282,
+     "high": 0.006122745864783402,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "accuracy/R2-R1/spearman/all": {
+     "low": -0.0002079820393383137,
+     "high": 0.0019702256980099436,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "accuracy/R2-R1/pearson/all": {
+     "low": 0.00030295747851495923,
+     "high": 0.002099893673286482,
+     "level": 0.95,
+     "excludes_zero": true,
+     "nan_resamples": 0
+    },
+    "fluency/R1-R0/spearman/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "fluency/R1-R0/pearson/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "fluency/R2-R0/spearman/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "fluency/R2-R0/pearson/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "fluency/R2-R1/spearman/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "fluency/R2-R1/pearson/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "prosody/R1-R0/spearman/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "prosody/R1-R0/pearson/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "prosody/R2-R0/spearman/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "prosody/R2-R0/pearson/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "prosody/R2-R1/spearman/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "prosody/R2-R1/pearson/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    }
+   }
+  },
+  "0.1": {
+   "R0": {
+    "accuracy": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.7635274256912044,
+      "spearman": 0.7242738838039608
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    },
+    "fluency": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.8691122898918875,
+      "spearman": 0.8450649056781038
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    },
+    "prosody": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.8628442033357744,
+      "spearman": 0.8373329113566422
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    }
+   },
+   "R1": {
+    "accuracy": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.7634543137368757,
+      "spearman": 0.723940549135025
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    },
+    "fluency": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.8691122898918875,
+      "spearman": 0.8450649056781038
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    },
+    "prosody": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.8628442033357744,
+      "spearman": 0.8373329113566422
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    }
+   },
+   "R2": {
+    "accuracy": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.7642026282614903,
+      "spearman": 0.7244622752951484
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    },
+    "fluency": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.8691122898918875,
+      "spearman": 0.8450649056781038
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    },
+    "prosody": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.8628442033357744,
+      "spearman": 0.8373329113566422
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    }
+   },
+   "gains": {
+    "accuracy/R1-R0/spearman/all": {
+     "low": -0.003769591488847926,
+     "high": 0.0023636609678139146,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "accuracy/R1-R0/pearson/all": {
+     "low": -0.0017098908073958027,
+     "high": 0.0016648574923506653,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "accuracy/R2-R0/spearman/all": {
+     "low": -0.0033775462634613035,
+     "high": 0.002851864702677709,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "accuracy/R2-R0/pearson/all": {
+     "low": -0.001115366823199023,
+     "high": 0.0024914409135534084,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "accuracy/R2-R1/spearman/all": {
+     "low": -0.0002016503704112407,
+     "high": 0.001264345673982702,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "accuracy/R2-R1/pearson/all": {
+     "low": 0.00017911209746204477,
+     "high": 0.001516437106194437,
+     "level": 0.95,
+     "excludes_zero": true,
+     "nan_resamples": 0
+    },
+    "fluency/R1-R0/spearman/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "fluency/R1-R0/pearson/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "fluency/R2-R0/spearman/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "fluency/R2-R0/pearson/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "fluency/R2-R1/spearman/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "fluency/R2-R1/pearson/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "prosody/R1-R0/spearman/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "prosody/R1-R0/pearson/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "prosody/R2-R0/spearman/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "prosody/R2-R0/pearson/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "prosody/R2-R1/spearman/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "prosody/R2-R1/pearson/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    }
+   }
+  },
+  "1.0": {
+   "R0": {
+    "accuracy": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.8386408884270746,
+      "spearman": 0.8032518328728943
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    },
+    "fluency": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.898798292534675,
+      "spearman": 0.8864773468432806
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    },
+    "prosody": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.8982655910774416,
+      "spearman": 0.8901339443641066
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    }
+   },
+   "R1": {
+    "accuracy": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.8386959132713707,
+      "spearman": 0.8031030793077486
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    },
+    "fluency": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.898798292534675,
+      "spearman": 0.8864773468432806
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    },
+    "prosody": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.8982655910774416,
+      "spearman": 0.8901339443641066
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    }
+   },
+   "R2": {
+    "accuracy": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.8390434141093649,
+      "spearman": 0.8033572370957021
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    },
+    "fluency": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.898798292534675,
+      "spearman": 0.8864773468432806
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    },
+    "prosody": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.8982655910774416,
+      "spearman": 0.8901339443641066
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    }
+   },
+   "gains": {
+    "accuracy/R1-R0/spearman/all": {
+     "low": -0.0019288130107425138,
+     "high": 0.001395457206633876,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "accuracy/R1-R0/pearson/all": {
+     "low": -0.0013874608551872724,
+     "high": 0.0018426559664965478,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "accuracy/R2-R0/spearman/all": {
+     "low": -0.0015468330116428285,
+     "high": 0.001591903858302994,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "accuracy/R2-R0/pearson/all": {
+     "low": -0.0009036079384340812,
+     "high": 0.0020445251870792615,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "accuracy/R2-R1/spearman/all": {
+     "low": -0.00022973760999863975,
+     "high": 0.0007514882414997721,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "accuracy/R2-R1/pearson/all": {
+     "low": 1.8935464723407496e-05,
+     "high": 0.0007356044888908785,
+     "level": 0.95,
+     "excludes_zero": true,
+     "nan_resamples": 0
+    },
+    "fluency/R1-R0/spearman/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "fluency/R1-R0/pearson/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "fluency/R2-R0/spearman/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "fluency/R2-R0/pearson/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "fluency/R2-R1/spearman/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "fluency/R2-R1/pearson/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "prosody/R1-R0/spearman/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "prosody/R1-R0/pearson/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "prosody/R2-R0/spearman/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "prosody/R2-R0/pearson/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "prosody/R2-R1/spearman/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "prosody/R2-R1/pearson/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    }
+   }
+  },
+  "10.0": {
+   "R0": {
+    "accuracy": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.8481992665243839,
+      "spearman": 0.8163457095653589
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    },
+    "fluency": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.9031764197192456,
+      "spearman": 0.8839200181942755
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    },
+    "prosody": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.9025946013102252,
+      "spearman": 0.8875971824072666
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    }
+   },
+   "R1": {
+    "accuracy": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.8485167256674445,
+      "spearman": 0.8167842010293496
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    },
+    "fluency": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.9031764197192456,
+      "spearman": 0.8839200181942755
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    },
+    "prosody": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.9025946013102252,
+      "spearman": 0.8875971824072666
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    }
+   },
+   "R2": {
+    "accuracy": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.8487030125506067,
+      "spearman": 0.8168678810954378
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    },
+    "fluency": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.9031764197192456,
+      "spearman": 0.8839200181942755
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    },
+    "prosody": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.9025946013102252,
+      "spearman": 0.8875971824072666
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    }
+   },
+   "gains": {
+    "accuracy/R1-R0/spearman/all": {
+     "low": -0.0003229148250301266,
+     "high": 0.0016144947828351957,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "accuracy/R1-R0/pearson/all": {
+     "low": -0.0005808613674903595,
+     "high": 0.0016730155045264748,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "accuracy/R2-R0/spearman/all": {
+     "low": -0.00021782272664457305,
+     "high": 0.001689350551583925,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "accuracy/R2-R0/pearson/all": {
+     "low": -0.00036081086903244066,
+     "high": 0.0018475197780592366,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "accuracy/R2-R1/spearman/all": {
+     "low": -0.000190821932049187,
+     "high": 0.000451024458720342,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "accuracy/R2-R1/pearson/all": {
+     "low": 2.927473057590158e-06,
+     "high": 0.0003729390892919681,
+     "level": 0.95,
+     "excludes_zero": true,
+     "nan_resamples": 0
+    },
+    "fluency/R1-R0/spearman/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "fluency/R1-R0/pearson/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "fluency/R2-R0/spearman/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "fluency/R2-R0/pearson/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "fluency/R2-R1/spearman/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "fluency/R2-R1/pearson/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "prosody/R1-R0/spearman/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "prosody/R1-R0/pearson/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "prosody/R2-R0/spearman/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "prosody/R2-R0/pearson/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "prosody/R2-R1/spearman/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "prosody/R2-R1/pearson/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    }
+   }
+  },
+  "100.0": {
+   "R0": {
+    "accuracy": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.8151683810803413,
+      "spearman": 0.7786488047608277
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    },
+    "fluency": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.8782071221795221,
+      "spearman": 0.8380683076972315
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    },
+    "prosody": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.8809585669040976,
+      "spearman": 0.8392600843553469
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    }
+   },
+   "R1": {
+    "accuracy": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.8159380020438615,
+      "spearman": 0.7790296950439036
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    },
+    "fluency": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.8782071221795221,
+      "spearman": 0.8380683076972315
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    },
+    "prosody": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.8809585669040976,
+      "spearman": 0.8392600843553469
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    }
+   },
+   "R2": {
+    "accuracy": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.8159690263307305,
+      "spearman": 0.778866194784675
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    },
+    "fluency": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.8782071221795221,
+      "spearman": 0.8380683076972315
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    },
+    "prosody": {
+     "all": {
+      "rows": 500,
+      "pearson": 0.8809585669040976,
+      "spearman": 0.8392600843553469
+     },
+     "affected": {
+      "rows": 1,
+      "not_computable": "a correlation needs 2 rows"
+     }
+    }
+   },
+   "gains": {
+    "accuracy/R1-R0/spearman/all": {
+     "low": -0.0007546279800864996,
+     "high": 0.002188588050925268,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "accuracy/R1-R0/pearson/all": {
+     "low": -0.0008559173242268342,
+     "high": 0.004518950896102909,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "accuracy/R2-R0/spearman/all": {
+     "low": -0.0009804953216713398,
+     "high": 0.0020571949250632305,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "accuracy/R2-R0/pearson/all": {
+     "low": -0.0008488292819857634,
+     "high": 0.004523634935264067,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "accuracy/R2-R1/spearman/all": {
+     "low": -0.000600174757742411,
+     "high": 0.0001377767968203129,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "accuracy/R2-R1/pearson/all": {
+     "low": -7.595678274880665e-05,
+     "high": 0.00012006300493916365,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "fluency/R1-R0/spearman/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "fluency/R1-R0/pearson/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "fluency/R2-R0/spearman/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "fluency/R2-R0/pearson/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "fluency/R2-R1/spearman/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "fluency/R2-R1/pearson/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "prosody/R1-R0/spearman/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "prosody/R1-R0/pearson/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "prosody/R2-R0/spearman/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "prosody/R2-R0/pearson/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "prosody/R2-R1/spearman/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    },
+    "prosody/R2-R1/pearson/all": {
+     "low": 0.0,
+     "high": 0.0,
+     "level": 0.95,
+     "excludes_zero": false,
+     "nan_resamples": 0
+    }
+   }
+  }
+ }
+}

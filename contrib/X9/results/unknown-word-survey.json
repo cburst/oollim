@@ -1,0 +1,409 @@
+{
+ "against_the_protocol": {
+  "affected_dev": {
+   "agrees": true,
+   "found": 1,
+   "recorded": 1
+  },
+  "affected_everywhere": {
+   "agrees": true,
+   "found": 39,
+   "recorded": 39
+  },
+  "affected_test": {
+   "agrees": true,
+   "found": 17,
+   "recorded": 17
+  },
+  "affected_train": {
+   "agrees": true,
+   "found": 21,
+   "recorded": 21
+  },
+  "affected_train_and_dev": {
+   "agrees": true,
+   "found": 22,
+   "recorded": 22
+  },
+  "covered_test": {
+   "agrees": true,
+   "found": 2483,
+   "recorded": 2483
+  }
+ },
+ "by_split": {
+  "test": {
+   "affected": 17,
+   "covered": 2483,
+   "references": 2500,
+   "rows": [
+    {
+     "recording_id": "000920092",
+     "reference_text": "HERE IS LYNDA'S PEN PARENTS",
+     "speaker_id": "0092",
+     "unknown_words": [
+      "lynda's"
+     ]
+    },
+    {
+     "recording_id": "001490093",
+     "reference_text": "HENNY CAN SEE THE CLASSROOM",
+     "speaker_id": "0149",
+     "unknown_words": [
+      "henny"
+     ]
+    },
+    {
+     "recording_id": "001490127",
+     "reference_text": "HENNY LIVES IN SYDNEY NOW",
+     "speaker_id": "0149",
+     "unknown_words": [
+      "henny"
+     ]
+    },
+    {
+     "recording_id": "010500090",
+     "reference_text": "LOOK AT JAYME'S SNEAKERS",
+     "speaker_id": "1050",
+     "unknown_words": [
+      "jayme's"
+     ]
+    },
+    {
+     "recording_id": "010610114",
+     "reference_text": "SO ANDY WENT ON TO DV ROOM",
+     "speaker_id": "1061",
+     "unknown_words": [
+      "dv"
+     ]
+    },
+    {
+     "recording_id": "010760079",
+     "reference_text": "LESS DRAW JAYME'S MOUTH",
+     "speaker_id": "1076",
+     "unknown_words": [
+      "jayme's"
+     ]
+    },
+    {
+     "recording_id": "014040081",
+     "reference_text": "BY DORA'S SHOULDER",
+     "speaker_id": "1404",
+     "unknown_words": [
+      "dora's"
+     ]
+    },
+    {
+     "recording_id": "014220087",
+     "reference_text": "NEIL LIKE YOUR RED SEAK",
+     "speaker_id": "1422",
+     "unknown_words": [
+      "seak"
+     ]
+    },
+    {
+     "recording_id": "015010087",
+     "reference_text": "LOOK AT LOWEN'S JEANS",
+     "speaker_id": "1501",
+     "unknown_words": [
+      "lowen's"
+     ]
+    },
+    {
+     "recording_id": "015030106",
+     "reference_text": "HENNY CAN SEE THE CINEMA",
+     "speaker_id": "1503",
+     "unknown_words": [
+      "henny"
+     ]
+    },
+    {
+     "recording_id": "015030122",
+     "reference_text": "LILLY IS IS A GRIFT",
+     "speaker_id": "1503",
+     "unknown_words": [
+      "grift"
+     ]
+    },
+    {
+     "recording_id": "020140074",
+     "reference_text": "HENNY GOT TO THE SHIRT",
+     "speaker_id": "2014",
+     "unknown_words": [
+      "henny"
+     ]
+    },
+    {
+     "recording_id": "020140121",
+     "reference_text": "HE'S COME TO USE THE BIRDBATH",
+     "speaker_id": "2014",
+     "unknown_words": [
+      "birdbath"
+     ]
+    },
+    {
+     "recording_id": "021120354",
+     "reference_text": "KILLING'S NOT PART OF IT",
+     "speaker_id": "2112",
+     "unknown_words": [
+      "killing's"
+     ]
+    },
+    {
+     "recording_id": "028970057",
+     "reference_text": "BOTH PLAYERS HOWEVER WERE AFFECTIES IN THE FOURTH QUARTER",
+     "speaker_id": "2897",
+     "unknown_words": [
+      "affecties"
+     ]
+    },
+    {
+     "recording_id": "080630091",
+     "reference_text": "NOW WILL YOU PLEASE SIT QUIRT STILL",
+     "speaker_id": "8063",
+     "unknown_words": [
+      "quirt"
+     ]
+    },
+    {
+     "recording_id": "085840123",
+     "reference_text": "NOW WELL I REMEMBER EVERY MOMENT OF THE CENSE",
+     "speaker_id": "8584",
+     "unknown_words": [
+      "cense"
+     ]
+    }
+   ]
+  },
+  "train": {
+   "affected": 21,
+   "covered": 1979,
+   "references": 2000,
+   "rows": [
+    {
+     "recording_id": "000480019",
+     "reference_text": "TINA CAN DRAW THE BALT",
+     "speaker_id": "0048",
+     "unknown_words": [
+      "balt"
+     ]
+    },
+    {
+     "recording_id": "000530094",
+     "reference_text": "LIYA LIKES THE OLD SAFE",
+     "speaker_id": "0053",
+     "unknown_words": [
+      "liya"
+     ]
+    },
+    {
+     "recording_id": "000560084",
+     "reference_text": "LOOK AT DORA'S CLOT",
+     "speaker_id": "0056",
+     "unknown_words": [
+      "dora's"
+     ]
+    },
+    {
+     "recording_id": "001310144",
+     "reference_text": "HADI FRIEND",
+     "speaker_id": "0131",
+     "unknown_words": [
+      "hadi"
+     ]
+    },
+    {
+     "recording_id": "004820353",
+     "reference_text": "SHE MIGHT PUSH HIM OFF INTO THE DEEPS",
+     "speaker_id": "0482",
+     "unknown_words": [
+      "deeps"
+     ]
+    },
+    {
+     "recording_id": "007390019",
+     "reference_text": "THE WOLFS WERE NOT QUITE AS BAD",
+     "speaker_id": "0739",
+     "unknown_words": [
+      "wolfs"
+     ]
+    },
+    {
+     "recording_id": "010330206",
+     "reference_text": "WAS THERE REASON FOR THAT PARTICULAR AMOUNT OF VIEWINGS",
+     "speaker_id": "1033",
+     "unknown_words": [
+      "viewings"
+     ]
+    },
+    {
+     "recording_id": "010420134",
+     "reference_text": "HENNY GOT THE EGGPLANT",
+     "speaker_id": "1042",
+     "unknown_words": [
+      "henny"
+     ]
+    },
+    {
+     "recording_id": "010440093",
+     "reference_text": "HERE IS LAYLA'S CLOTH",
+     "speaker_id": "1044",
+     "unknown_words": [
+      "layla's"
+     ]
+    },
+    {
+     "recording_id": "011970075",
+     "reference_text": "LOOK AT MANDY'S NECK",
+     "speaker_id": "1197",
+     "unknown_words": [
+      "mandy's"
+     ]
+    },
+    {
+     "recording_id": "014180077",
+     "reference_text": "LET'S DRAW NACY'S EYE",
+     "speaker_id": "1418",
+     "unknown_words": [
+      "nacy's"
+     ]
+    },
+    {
+     "recording_id": "014190064",
+     "reference_text": "HENNY SMELLS FRESH BREAD",
+     "speaker_id": "1419",
+     "unknown_words": [
+      "henny"
+     ]
+    },
+    {
+     "recording_id": "014190073",
+     "reference_text": "LET'S DRAW JAYME'S TOE",
+     "speaker_id": "1419",
+     "unknown_words": [
+      "jayme's"
+     ]
+    },
+    {
+     "recording_id": "014190114",
+     "reference_text": "HENNY CAN SEE THE KITCHEN",
+     "speaker_id": "1419",
+     "unknown_words": [
+      "henny"
+     ]
+    },
+    {
+     "recording_id": "014350017",
+     "reference_text": "STEEVEN IS GOING TO SEE WHALE",
+     "speaker_id": "1435",
+     "unknown_words": [
+      "steeven"
+     ]
+    },
+    {
+     "recording_id": "014350022",
+     "reference_text": "HENNY LIVED IN AUSTRALIA",
+     "speaker_id": "1435",
+     "unknown_words": [
+      "henny"
+     ]
+    },
+    {
+     "recording_id": "014350103",
+     "reference_text": "HENNY GOT ON THE YACHT",
+     "speaker_id": "1435",
+     "unknown_words": [
+      "henny"
+     ]
+    },
+    {
+     "recording_id": "014350127",
+     "reference_text": "STEEVEN GOT THE CUCUMBER",
+     "speaker_id": "1435",
+     "unknown_words": [
+      "steeven"
+     ]
+    },
+    {
+     "recording_id": "064010057",
+     "reference_text": "THE GIRL STOPED SHORT",
+     "speaker_id": "6401",
+     "unknown_words": [
+      "stoped"
+     ]
+    },
+    {
+     "recording_id": "064010164",
+     "reference_text": "ALL MEN JUMPPED THEIR HANDS",
+     "speaker_id": "6401",
+     "unknown_words": [
+      "jumpped"
+     ]
+    },
+    {
+     "recording_id": "096460005",
+     "reference_text": "HIS FATHER HAZARDED ONE GUESS.",
+     "speaker_id": "9646",
+     "unknown_words": [
+      "hazarded"
+     ]
+    }
+   ]
+  },
+  "validation": {
+   "affected": 1,
+   "covered": 499,
+   "references": 500,
+   "rows": [
+    {
+     "recording_id": "010920125",
+     "reference_text": "HENNY WOULD YOU LIKE TO GROW CARROT",
+     "speaker_id": "1092",
+     "unknown_words": [
+      "henny"
+     ]
+    }
+   ]
+  }
+ },
+ "dictionary": {
+  "entries": 126052,
+  "path": "cmudict.dict",
+  "sha256": "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22"
+ },
+ "distinct_unknown_words": 26,
+ "manifests": [
+  "manifest.json",
+  "manifest.json"
+ ],
+ "normalization": "cmudict-first-entry-text-v1",
+ "schema_version": "x9-unknown-word-survey-v1",
+ "unknown_words": {
+  "affecties": 1,
+  "balt": 1,
+  "birdbath": 1,
+  "cense": 1,
+  "deeps": 1,
+  "dora's": 2,
+  "dv": 1,
+  "grift": 1,
+  "hadi": 1,
+  "hazarded": 1,
+  "henny": 10,
+  "jayme's": 3,
+  "jumpped": 1,
+  "killing's": 1,
+  "layla's": 1,
+  "liya": 1,
+  "lowen's": 1,
+  "lynda's": 1,
+  "mandy's": 1,
+  "nacy's": 1,
+  "quirt": 1,
+  "seak": 1,
+  "steeven": 2,
+  "stoped": 1,
+  "viewings": 1,
+  "wolfs": 1
+ }
+}
