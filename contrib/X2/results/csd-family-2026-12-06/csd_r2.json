@@ -1,0 +1,365 @@
+{
+ "by_construct": {
+  "accuracy": {
+   "A2 refit not named in the record test-reading accuracy": {
+    "baseline_adjusted_r2_gain": 0.0021428616356249375,
+    "change_in_adjusted_r2_gain": -0.000420921936444163,
+    "coefficient_difference": -0.013398163896240156,
+    "coefficient_reproduced": -0.013398163896240156,
+    "option_adjusted_r2_gain": 0.0017219396991807745,
+    "score_categories": 9,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   },
+   "A3 S2 spearman S2-A3 accuracy": {
+    "baseline_adjusted_r2_gain": 0.0010741898605132194,
+    "change_in_adjusted_r2_gain": -0.00022508944149746135,
+    "coefficient_difference": -0.007580772501269983,
+    "coefficient_reproduced": -0.007580772501269983,
+    "option_adjusted_r2_gain": 0.0008491004190157581,
+    "score_categories": 9,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   },
+   "A4 refit not named in the record test-reading accuracy": {
+    "baseline_adjusted_r2_gain": 0.0021428616356249375,
+    "change_in_adjusted_r2_gain": -0.0007189450339503134,
+    "coefficient_difference": -0.01959994790057884,
+    "coefficient_reproduced": -0.01959994790057884,
+    "option_adjusted_r2_gain": 0.001423916601674624,
+    "score_categories": 9,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   },
+   "A5 S2 banded_3ratio_accuracy_mae w10-S2-banded_3ratio_accuracy_mae accuracy": {
+    "baseline_adjusted_r2_gain": 0.00014460805394844733,
+    "change_in_adjusted_r2_gain": 2.220723582324613e-05,
+    "coefficient_difference": 0.0015025556365877435,
+    "coefficient_reproduced": 0.0015025556365877435,
+    "option_adjusted_r2_gain": 0.00016681528977169346,
+    "score_categories": 9,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   },
+   "A5 S2 banded_3ratio_accuracy_mae w5-S2-banded_3ratio_accuracy_mae accuracy": {
+    "baseline_adjusted_r2_gain": 0.00014460805394844733,
+    "change_in_adjusted_r2_gain": 0.00030798692684042006,
+    "coefficient_difference": 0.01633395305295604,
+    "coefficient_reproduced": 0.01633395305295604,
+    "option_adjusted_r2_gain": 0.0004525949807888674,
+    "score_categories": 9,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   },
+   "A5 S2 banded_3ratio_spearman w10-S2-banded_3ratio_spearman accuracy": {
+    "baseline_adjusted_r2_gain": 0.00014460805394844733,
+    "change_in_adjusted_r2_gain": 2.220723582324613e-05,
+    "coefficient_difference": 0.0015025556365877435,
+    "coefficient_reproduced": 0.0015025556365877435,
+    "option_adjusted_r2_gain": 0.00016681528977169346,
+    "score_categories": 9,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   },
+   "A5 S2 banded_3ratio_spearman w5-S2-banded_3ratio_spearman accuracy": {
+    "baseline_adjusted_r2_gain": 0.00014460805394844733,
+    "change_in_adjusted_r2_gain": 0.00030798692684042006,
+    "coefficient_difference": 0.01633395305295604,
+    "coefficient_reproduced": 0.01633395305295604,
+    "option_adjusted_r2_gain": 0.0004525949807888674,
+    "score_categories": 9,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   },
+   "A5 S2 damae w10-S2-damae accuracy": {
+    "baseline_adjusted_r2_gain": 0.0010741898605132194,
+    "change_in_adjusted_r2_gain": 0.00010752938614699836,
+    "coefficient_difference": 0.0035280219928406353,
+    "coefficient_reproduced": 0.0035280219928406353,
+    "option_adjusted_r2_gain": 0.0011817192466602178,
+    "score_categories": 9,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   },
+   "A5 S2 damae w5-S2-damae accuracy": {
+    "baseline_adjusted_r2_gain": 0.0010741898605132194,
+    "change_in_adjusted_r2_gain": 0.0008084192313415617,
+    "coefficient_difference": 0.024049443485612443,
+    "coefficient_reproduced": 0.024049443485612443,
+    "option_adjusted_r2_gain": 0.001882609091854781,
+    "score_categories": 9,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   },
+   "A5 S2 historical_grid_damae w10-S2-historical_grid_damae accuracy": {
+    "baseline_adjusted_r2_gain": 0.00014460805394844733,
+    "change_in_adjusted_r2_gain": 2.220723582324613e-05,
+    "coefficient_difference": 0.0015025556365877435,
+    "coefficient_reproduced": 0.0015025556365877435,
+    "option_adjusted_r2_gain": 0.00016681528977169346,
+    "score_categories": 9,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   },
+   "A5 S2 historical_grid_damae w5-S2-historical_grid_damae accuracy": {
+    "baseline_adjusted_r2_gain": 0.00014460805394844733,
+    "change_in_adjusted_r2_gain": 0.00030798692684042006,
+    "coefficient_difference": 0.01633395305295604,
+    "coefficient_reproduced": 0.01633395305295604,
+    "option_adjusted_r2_gain": 0.0004525949807888674,
+    "score_categories": 9,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   },
+   "A5 S2 spearman w10-S2-spearman accuracy": {
+    "baseline_adjusted_r2_gain": 0.0010741898605132194,
+    "change_in_adjusted_r2_gain": 0.00010752938614699836,
+    "coefficient_difference": 0.0035280219928406353,
+    "coefficient_reproduced": 0.0035280219928406353,
+    "option_adjusted_r2_gain": 0.0011817192466602178,
+    "score_categories": 9,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   },
+   "A5 S2 spearman w5-S2-spearman accuracy": {
+    "baseline_adjusted_r2_gain": 0.0010741898605132194,
+    "change_in_adjusted_r2_gain": 0.0008084192313415617,
+    "coefficient_difference": 0.024049443485612443,
+    "coefficient_reproduced": 0.024049443485612443,
+    "option_adjusted_r2_gain": 0.001882609091854781,
+    "score_categories": 9,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   }
+  },
+  "fluency": {
+   "A2 refit not named in the record test-reading fluency": {
+    "baseline_adjusted_r2_gain": 0.0022990269617920722,
+    "change_in_adjusted_r2_gain": 0.0031851543427642293,
+    "coefficient_difference": 0.05567888873291338,
+    "coefficient_reproduced": 0.05567888873291338,
+    "option_adjusted_r2_gain": 0.0054841813045563015,
+    "score_categories": 10,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   },
+   "A3 S2 spearman S2-A3 fluency": {
+    "baseline_adjusted_r2_gain": 0.0008768046107962002,
+    "change_in_adjusted_r2_gain": -0.00014831364449574558,
+    "coefficient_difference": -0.004283657861723356,
+    "coefficient_reproduced": -0.004283657861723356,
+    "option_adjusted_r2_gain": 0.0007284909663004546,
+    "score_categories": 10,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   },
+   "A4 refit not named in the record test-reading fluency": {
+    "baseline_adjusted_r2_gain": 0.0022990269617920722,
+    "change_in_adjusted_r2_gain": 0.0059739119276353,
+    "coefficient_difference": 0.08417688129403711,
+    "coefficient_reproduced": 0.08417688129403711,
+    "option_adjusted_r2_gain": 0.008272938889427373,
+    "score_categories": 10,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   },
+   "A5 S2 banded_3ratio_accuracy_mae w10-S2-banded_3ratio_accuracy_mae fluency": {
+    "baseline_adjusted_r2_gain": 0.0022894367811598926,
+    "change_in_adjusted_r2_gain": 0.00021472041007364329,
+    "coefficient_difference": 0.004087118266332013,
+    "coefficient_reproduced": 0.004087118266332013,
+    "option_adjusted_r2_gain": 0.002504157191233536,
+    "score_categories": 10,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   },
+   "A5 S2 banded_3ratio_accuracy_mae w5-S2-banded_3ratio_accuracy_mae fluency": {
+    "baseline_adjusted_r2_gain": 0.0022894367811598926,
+    "change_in_adjusted_r2_gain": 0.0014292084043211473,
+    "coefficient_difference": 0.025934097783948395,
+    "coefficient_reproduced": 0.025934097783948395,
+    "option_adjusted_r2_gain": 0.00371864518548104,
+    "score_categories": 10,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   },
+   "A5 S2 banded_3ratio_spearman w10-S2-banded_3ratio_spearman fluency": {
+    "baseline_adjusted_r2_gain": 0.0019114816809376878,
+    "change_in_adjusted_r2_gain": 0.00019938178684142382,
+    "coefficient_difference": 0.0040874445052665465,
+    "coefficient_reproduced": 0.0040874445052665465,
+    "option_adjusted_r2_gain": 0.0021108634677791116,
+    "score_categories": 10,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   },
+   "A5 S2 banded_3ratio_spearman w5-S2-banded_3ratio_spearman fluency": {
+    "baseline_adjusted_r2_gain": 0.0019114816809376878,
+    "change_in_adjusted_r2_gain": 0.0012792566671839811,
+    "coefficient_difference": 0.02495084587571572,
+    "coefficient_reproduced": 0.02495084587571572,
+    "option_adjusted_r2_gain": 0.003190738348121669,
+    "score_categories": 10,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   },
+   "A5 S2 damae w10-S2-damae fluency": {
+    "baseline_adjusted_r2_gain": 0.003658121310400997,
+    "change_in_adjusted_r2_gain": 0.00021085259714770377,
+    "coefficient_difference": 0.003305018098767931,
+    "coefficient_reproduced": 0.003305018098767931,
+    "option_adjusted_r2_gain": 0.0038689739075487006,
+    "score_categories": 10,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   },
+   "A5 S2 damae w5-S2-damae fluency": {
+    "baseline_adjusted_r2_gain": 0.003658121310400997,
+    "change_in_adjusted_r2_gain": 0.0021570138119089144,
+    "coefficient_difference": 0.0320945187535262,
+    "coefficient_reproduced": 0.0320945187535262,
+    "option_adjusted_r2_gain": 0.005815135122309911,
+    "score_categories": 10,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   },
+   "A5 S2 historical_grid_damae w10-S2-historical_grid_damae fluency": {
+    "baseline_adjusted_r2_gain": 0.002886083316222976,
+    "change_in_adjusted_r2_gain": 0.00022437638514072322,
+    "coefficient_difference": 0.0038893867753113653,
+    "coefficient_reproduced": 0.0038893867753113653,
+    "option_adjusted_r2_gain": 0.003110459701363699,
+    "score_categories": 10,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   },
+   "A5 S2 historical_grid_damae w5-S2-historical_grid_damae fluency": {
+    "baseline_adjusted_r2_gain": 0.002886083316222976,
+    "change_in_adjusted_r2_gain": 0.0016824158733362848,
+    "coefficient_difference": 0.027778911585012445,
+    "coefficient_reproduced": 0.027778911585012445,
+    "option_adjusted_r2_gain": 0.004568499189559261,
+    "score_categories": 10,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   },
+   "A5 S2 spearman w10-S2-spearman fluency": {
+    "baseline_adjusted_r2_gain": 0.0008768046107962002,
+    "change_in_adjusted_r2_gain": 0.0001198841745255752,
+    "coefficient_difference": 0.0033927194416341067,
+    "coefficient_reproduced": 0.0033927194416341067,
+    "option_adjusted_r2_gain": 0.0009966887853217754,
+    "score_categories": 10,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   },
+   "A5 S2 spearman w5-S2-spearman fluency": {
+    "baseline_adjusted_r2_gain": 0.0008768046107962002,
+    "change_in_adjusted_r2_gain": 0.000825571744056397,
+    "coefficient_difference": 0.02177001021704239,
+    "coefficient_reproduced": 0.02177001021704239,
+    "option_adjusted_r2_gain": 0.0017023763548525972,
+    "score_categories": 10,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   }
+  },
+  "prosody": {
+   "A2 refit not named in the record test-reading prosody": {
+    "baseline_adjusted_r2_gain": 0.004788149997548841,
+    "change_in_adjusted_r2_gain": 0.0013313915489349126,
+    "coefficient_difference": 0.02700045129315143,
+    "coefficient_reproduced": 0.02700045129315143,
+    "option_adjusted_r2_gain": 0.006119541546483753,
+    "score_categories": 10,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   },
+   "A3 S2 spearman S2-A3 prosody": {
+    "baseline_adjusted_r2_gain": 0.0012894495237578685,
+    "change_in_adjusted_r2_gain": -9.437933128331188e-05,
+    "coefficient_difference": -0.0020977907330310686,
+    "coefficient_reproduced": -0.0020977907330310686,
+    "option_adjusted_r2_gain": 0.0011950701924745566,
+    "score_categories": 10,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   },
+   "A4 refit not named in the record test-reading prosody": {
+    "baseline_adjusted_r2_gain": 0.004788149997548841,
+    "change_in_adjusted_r2_gain": 0.0026173777879344717,
+    "coefficient_difference": 0.03870785937598864,
+    "coefficient_reproduced": 0.03870785937598864,
+    "option_adjusted_r2_gain": 0.007405527785483312,
+    "score_categories": 10,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   },
+   "A5 S2 banded_3ratio_accuracy_mae w10-S2-banded_3ratio_accuracy_mae prosody": {
+    "baseline_adjusted_r2_gain": 0.0022822937673034893,
+    "change_in_adjusted_r2_gain": 0.00019136282352483214,
+    "coefficient_difference": 0.0036948094109909846,
+    "coefficient_reproduced": 0.0036948094109909846,
+    "option_adjusted_r2_gain": 0.0024736565908283215,
+    "score_categories": 10,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   },
+   "A5 S2 banded_3ratio_accuracy_mae w5-S2-banded_3ratio_accuracy_mae prosody": {
+    "baseline_adjusted_r2_gain": 0.0022822937673034893,
+    "change_in_adjusted_r2_gain": 0.0013510178153381958,
+    "coefficient_difference": 0.0254890696115897,
+    "coefficient_reproduced": 0.0254890696115897,
+    "option_adjusted_r2_gain": 0.003633311582641685,
+    "score_categories": 10,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   },
+   "A5 S2 banded_3ratio_spearman w10-S2-banded_3ratio_spearman prosody": {
+    "baseline_adjusted_r2_gain": 0.002000758086167842,
+    "change_in_adjusted_r2_gain": 0.00019738081900433357,
+    "coefficient_difference": 0.004009142133803323,
+    "coefficient_reproduced": 0.004009142133803323,
+    "option_adjusted_r2_gain": 0.0021981389051721756,
+    "score_categories": 10,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   },
+   "A5 S2 banded_3ratio_spearman w5-S2-banded_3ratio_spearman prosody": {
+    "baseline_adjusted_r2_gain": 0.002000758086167842,
+    "change_in_adjusted_r2_gain": 0.001280444122379043,
+    "coefficient_difference": 0.0253523554866959,
+    "coefficient_reproduced": 0.0253523554866959,
+    "option_adjusted_r2_gain": 0.003281202208546885,
+    "score_categories": 10,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   },
+   "A5 S2 damae w10-S2-damae prosody": {
+    "baseline_adjusted_r2_gain": 0.003437255330695499,
+    "change_in_adjusted_r2_gain": 0.00014189410892173626,
+    "coefficient_difference": 0.0023547621396780016,
+    "coefficient_reproduced": 0.0023547621396780016,
+    "option_adjusted_r2_gain": 0.003579149439617235,
+    "score_categories": 10,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   },
+   "A5 S2 damae w5-S2-damae prosody": {
+    "baseline_adjusted_r2_gain": 0.003437255330695499,
+    "change_in_adjusted_r2_gain": 0.001791794236223443,
+    "coefficient_difference": 0.028893966166869234,
+    "coefficient_reproduced": 0.028893966166869234,
+    "option_adjusted_r2_gain": 0.005229049566918942,
+    "score_categories": 10,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   },
+   "A5 S2 historical_grid_damae w10-S2-historical_grid_damae prosody": {
+    "baseline_adjusted_r2_gain": 0.002752365347755803,
+    "change_in_adjusted_r2_gain": 0.00017427295601191162,
+    "coefficient_difference": 0.0031398969608185112,
+    "coefficient_reproduced": 0.0031398969608185112,
+    "option_adjusted_r2_gain": 0.0029266383037677146,
+    "score_categories": 10,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   },
+   "A5 S2 historical_grid_damae w5-S2-historical_grid_damae prosody": {
+    "baseline_adjusted_r2_gain": 0.002752365347755803,
+    "change_in_adjusted_r2_gain": 0.0014832689442628721,
+    "coefficient_difference": 0.026120792717681418,
+    "coefficient_reproduced": 0.026120792717681418,
+    "option_adjusted_r2_gain": 0.004235634292018675,
+    "score_categories": 10,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   },
+   "A5 S2 spearman w10-S2-spearman prosody": {
+    "baseline_adjusted_r2_gain": 0.0012894495237578685,
+    "change_in_adjusted_r2_gain": 0.00018709068255240435,
+    "coefficient_difference": 0.004524715308213523,
+    "coefficient_reproduced": 0.004524715308213523,
+    "option_adjusted_r2_gain": 0.0014765402063102728,
+    "score_categories": 10,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   },
+   "A5 S2 spearman w5-S2-spearman prosody": {
+    "baseline_adjusted_r2_gain": 0.0012894495237578685,
+    "change_in_adjusted_r2_gain": 0.0010604316897806498,
+    "coefficient_difference": 0.024850156160594494,
+    "coefficient_reproduced": 0.024850156160594494,
+    "option_adjusted_r2_gain": 0.0023498812135385183,
+    "score_categories": 10,
+    "what_the_gain_is": "the adjusted R squared of the regression of the error on the score categories AND the group, minus that of the regression on the score categories alone. It is the share of the error variance the group explains once the human score is accounted for, so a coefficient of a given size means more where this is larger"
+   }
+  }
+ },
+ "cells_annotated": 39,
+ "family": "results/csd-family-2026-12-06",
+ "grouping": "age",
+ "what_this_is": "the adjusted R squared gain amendment 2 asks for beside every CSD coefficient of the family, which no equivalence record carries because equivalence.py computes it and does not write it out"
+}

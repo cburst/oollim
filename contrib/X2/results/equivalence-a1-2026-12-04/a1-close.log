@@ -1,0 +1,34 @@
+######## X2: the corrected driver over the three options, and two checks ########
+start 2026-12-04T10:46:27-03:00
+equivalence.py now counts the 81 cells of the rule and not the 66 by group.
+the three equivalences run again on the same inputs, so that the only
+change is the driver and the numbers per cell can be compared leaf by leaf.
+no time figure here is a cost measurement
+
+=== A1, A2 and A4: three invocations lost to a quoting mistake ===
+the loop that built the pairs split the line on spaces and the path of the project
+holds a space in its name, so the driver was given a truncated path and the three
+equivalences failed before starting. nothing was measured and nothing was lost: they
+ran next, with the invocations written out one by one, and the log of that run is the
+a1-eq81.log beside this one. the tracebacks were moved there because they are not a result.
+
+=== the bitwise control that came out empty, now by position and not by name ===
+the two A0 stores: 6 arrays, every one bitwise equal: True
+  their three prediction columns, compared by construct and not by key name: bitwise equal True
+  the same comparison of A0 against A2 moves 3 of the 3 columns, so it is a comparison that can fail
+  and A0 against A1 moves 3 of 3, with the largest move 9.537e-07, which is the arithmetic of the attention and not an alignment
+
+=== the hypothesis about the last places: the number of threads ===
+the morning refit did not pin OMP_NUM_THREADS and the 10:42 one pinned it to 6.
+this one runs without pinning, and if the hypothesis is right it reproduces the morning leaf by leaf.
+A0 accuracy  rho 0.6821  blocks xeus+phoneticxeus+ipa
+A0 fluency   rho 0.7728  blocks xeus+xlsr
+A0 prosody   rho 0.7658  blocks xeus+xlsr
+
+written: <repo>/work/x2-products/a1-equiv-2026-12-04/refit-A0-unpinned/refit.json and <repo>/work/x2-products/a1-equiv-2026-12-04/refit-A0-unpinned/refit_predictions.npz
+python exit status: 0
+morning against the unpinned run: 70 numeric leaves move
+morning against the run pinned to 6 threads: 70 move
+  largest absolute move there: 2.144e-15
+
+end 2026-12-04T10:47:22-03:00

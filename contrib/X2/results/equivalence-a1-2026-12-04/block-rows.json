@@ -1,0 +1,23 @@
+{
+ "largest": {
+  "ipa": "2.628e-05",
+  "phoneticxeus": "3.517e-06",
+  "xeus": "7.629e-06",
+  "xlsr": null
+ },
+ "rows": {
+  "ipa": 2486,
+  "phoneticxeus": 2500,
+  "xeus": 2500,
+  "xlsr": 0
+ },
+ "store_paths_when_written": {
+  "option": "the A1 store written by the pass of 4 December 2026",
+  "release": "the release store the baseline was read from"
+ },
+ "stores": {
+  "option": "0bdad96545cecb49ff5e7d8b61b68e9a119a6595e4acc45633dbabfef8c11c72",
+  "release": "d30d35164f91e7be0e51192bb02c7f0b95a72f86484725c7b01e7f539847f5ff"
+ },
+ "what_this_is": "the four rows of the block table of EQUIVALENCE-NOTE.md, recorded because the two feature stores they are read from are not in the repository"
+}
