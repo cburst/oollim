@@ -1,0 +1,1173 @@
+{
+ "arms_without_p_are_identical_across_versions": true,
+ "by_run": {
+  "P_px, gain 1": {
+   "arms": {
+    "F0": {
+     "blocks": [
+      "xeus:2048",
+      "xlsr:2048"
+     ],
+     "by_construct": {
+      "fluency": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.7632731438987836,
+        0.9203017432194998
+       ],
+       "spearman": 0.8830763490957637
+      },
+      "prosody": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.7769410955578827,
+        0.9185306046331878
+       ],
+       "spearman": 0.8878519729123051
+      }
+     }
+    },
+    "F1": {
+     "blocks": [
+      "xeus:2048",
+      "xlsr:2048",
+      "P:7"
+     ],
+     "by_construct": {
+      "fluency": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.7631145415363775,
+        0.9202691325105581
+       ],
+       "spearman": 0.8832348828593344
+      },
+      "prosody": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.776909833287901,
+        0.9183775710154929
+       ],
+       "spearman": 0.8877689323847844
+      }
+     }
+    },
+    "F2": {
+     "blocks": [
+      "xeus:2048",
+      "xlsr:2048",
+      "ipa:17"
+     ],
+     "by_construct": {
+      "fluency": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.7633984543635014,
+        0.9205096040433169
+       ],
+       "spearman": 0.8831553435827663
+      },
+      "prosody": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.7766583106568667,
+        0.9182430213616528
+       ],
+       "spearman": 0.887454807564359
+      }
+     }
+    },
+    "F3": {
+     "blocks": [
+      "xeus:2048",
+      "xlsr:2048",
+      "ipa:17",
+      "P:7"
+     ],
+     "by_construct": {
+      "fluency": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.76346399997957,
+        0.9208574250640607
+       ],
+       "spearman": 0.8833472580888069
+      },
+      "prosody": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.7766050532368518,
+        0.9182991804706061
+       ],
+       "spearman": 0.8875957546911893
+      }
+     }
+    },
+    "F4": {
+     "blocks": [
+      "xeus:2048",
+      "P:7"
+     ],
+     "by_construct": {
+      "fluency": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.7508529598105589,
+        0.9178236907431793
+       ],
+       "spearman": 0.8779267504907077
+      },
+      "prosody": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.7641681329018127,
+        0.9149657451047468
+       ],
+       "spearman": 0.8821679596884927
+      }
+     }
+    },
+    "F5": {
+     "blocks": [
+      "P:7"
+     ],
+     "by_construct": {
+      "fluency": {
+       "alpha": 0.1,
+       "interval_95": [
+        0.6044549188548002,
+        0.8505291785837775
+       ],
+       "spearman": 0.7786390383509282
+      },
+      "prosody": {
+       "alpha": 0.1,
+       "interval_95": [
+        0.5738093543863831,
+        0.8395351381574028
+       ],
+       "spearman": 0.7615367962929731
+      }
+     }
+    },
+    "F6": {
+     "blocks": [
+      "ipa:17",
+      "P:7"
+     ],
+     "by_construct": {
+      "fluency": {
+       "alpha": 0.1,
+       "interval_95": [
+        0.6249564685860551,
+        0.8809007906872036
+       ],
+       "spearman": 0.8056201001946607
+      },
+      "prosody": {
+       "alpha": 0.1,
+       "interval_95": [
+        0.5860818415702491,
+        0.8710714493879282
+       ],
+       "spearman": 0.786559925957988
+      }
+     }
+    }
+   },
+   "gain": "one",
+   "is_a_sensitivity": true,
+   "paired_against_F0": {
+    "F1": {
+     "fluency": {
+      "difference": 0.0001585337635706674,
+      "draws": 2000,
+      "high": 0.0011405225884887,
+      "low": -0.0007057351553171608,
+      "share_of_draws_at_or_above_zero": 0.696,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     },
+     "prosody": {
+      "difference": -8.304052752072799e-05,
+      "draws": 2000,
+      "high": 0.00053873872554403,
+      "low": -0.0007431364710256429,
+      "share_of_draws_at_or_above_zero": 0.4005,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     }
+    },
+    "F2": {
+     "fluency": {
+      "difference": 7.89944870025483e-05,
+      "draws": 2000,
+      "high": 0.00259174632399515,
+      "low": -0.0024973345664271915,
+      "share_of_draws_at_or_above_zero": 0.575,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     },
+     "prosody": {
+      "difference": -0.0003971653479460935,
+      "draws": 2000,
+      "high": 0.0015294845148638731,
+      "low": -0.0031225303954222983,
+      "share_of_draws_at_or_above_zero": 0.386,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     }
+    },
+    "F3": {
+     "fluency": {
+      "difference": 0.00027090899304316185,
+      "draws": 2000,
+      "high": 0.0030156374349980817,
+      "low": -0.0026041237303141723,
+      "share_of_draws_at_or_above_zero": 0.6095,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     },
+     "prosody": {
+      "difference": -0.0002562182211157671,
+      "draws": 2000,
+      "high": 0.002040088078455514,
+      "low": -0.003313577788184898,
+      "share_of_draws_at_or_above_zero": 0.446,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     }
+    },
+    "F4": {
+     "fluency": {
+      "difference": -0.005149598605056038,
+      "draws": 2000,
+      "high": 0.006053998330580629,
+      "low": -0.018640560327493078,
+      "share_of_draws_at_or_above_zero": 0.1715,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     },
+     "prosody": {
+      "difference": -0.005684013223812401,
+      "draws": 2000,
+      "high": 0.007040345178066574,
+      "low": -0.022649960040524678,
+      "share_of_draws_at_or_above_zero": 0.1975,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     }
+    },
+    "F5": {
+     "fluency": {
+      "difference": -0.10443731074483553,
+      "draws": 2000,
+      "high": -0.05703110816618659,
+      "low": -0.17883190467686996,
+      "share_of_draws_at_or_above_zero": 0.0,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     },
+     "prosody": {
+      "difference": -0.126315176619332,
+      "draws": 2000,
+      "high": -0.06375354151520715,
+      "low": -0.22483004322813624,
+      "share_of_draws_at_or_above_zero": 0.0,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     }
+    },
+    "F6": {
+     "fluency": {
+      "difference": -0.07745624890110303,
+      "draws": 2000,
+      "high": -0.02900134941449373,
+      "low": -0.1609403362112248,
+      "share_of_draws_at_or_above_zero": 0.0005,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     },
+     "prosody": {
+      "difference": -0.10129204695431715,
+      "draws": 2000,
+      "high": -0.03752252147136339,
+      "low": -0.20378531268945532,
+      "share_of_draws_at_or_above_zero": 0.0005,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     }
+    }
+   },
+   "version": "P_px"
+  },
+  "P_px, release gain": {
+   "arms": {
+    "F0": {
+     "blocks": [
+      "xeus:2048",
+      "xlsr:2048"
+     ],
+     "by_construct": {
+      "fluency": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.7632731438987836,
+        0.9203017432194998
+       ],
+       "spearman": 0.8830763490957637
+      },
+      "prosody": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.7769410955578827,
+        0.9185306046331878
+       ],
+       "spearman": 0.8878519729123051
+      }
+     }
+    },
+    "F1": {
+     "blocks": [
+      "xeus:2048",
+      "xlsr:2048",
+      "P:7"
+     ],
+     "by_construct": {
+      "fluency": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.7594567082357627,
+        0.9188581264784793
+       ],
+       "spearman": 0.8812241140992694
+      },
+      "prosody": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.771964370214565,
+        0.917089846930773
+       ],
+       "spearman": 0.8858031635054109
+      }
+     }
+    },
+    "F2": {
+     "blocks": [
+      "xeus:2048",
+      "xlsr:2048",
+      "ipa:17"
+     ],
+     "by_construct": {
+      "fluency": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.7525317799411432,
+        0.9193344869233943
+       ],
+       "spearman": 0.8781443196326526
+      },
+      "prosody": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.7624578750892533,
+        0.9170394165011708
+       ],
+       "spearman": 0.8817887330657797
+      }
+     }
+    },
+    "F3": {
+     "blocks": [
+      "xeus:2048",
+      "xlsr:2048",
+      "ipa:17",
+      "P:7"
+     ],
+     "by_construct": {
+      "fluency": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.7513507137466969,
+        0.9172372014365847
+       ],
+       "spearman": 0.8767243999195722
+      },
+      "prosody": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.7599007581100293,
+        0.9157837612123352
+       ],
+       "spearman": 0.8800418757729027
+      }
+     }
+    },
+    "F4": {
+     "blocks": [
+      "xeus:2048",
+      "P:7"
+     ],
+     "by_construct": {
+      "fluency": {
+       "alpha": 1.0,
+       "interval_95": [
+        0.7397558627865799,
+        0.9152100117579932
+       ],
+       "spearman": 0.8737774845806218
+      },
+      "prosody": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.7496441324050829,
+        0.910442268591752
+       ],
+       "spearman": 0.8757079487517186
+      }
+     }
+    },
+    "F5": {
+     "blocks": [
+      "P:7"
+     ],
+     "by_construct": {
+      "fluency": {
+       "alpha": 100.0,
+       "interval_95": [
+        0.5980149619035099,
+        0.8478637301982513
+       ],
+       "spearman": 0.7754469180270175
+      },
+      "prosody": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.5746634724521892,
+        0.8387910477764722
+       ],
+       "spearman": 0.7609285059186807
+      }
+     }
+    },
+    "F6": {
+     "blocks": [
+      "ipa:17",
+      "P:7"
+     ],
+     "by_construct": {
+      "fluency": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.6302295826374125,
+        0.8817674369577576
+       ],
+       "spearman": 0.8077983669829656
+      },
+      "prosody": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.5909456289536754,
+        0.8719987949438893
+       ],
+       "spearman": 0.7890390183594121
+      }
+     }
+    }
+   },
+   "gain": "release",
+   "is_a_sensitivity": true,
+   "paired_against_F0": {
+    "F1": {
+     "fluency": {
+      "difference": -0.0018522349964943396,
+      "draws": 2000,
+      "high": 0.0036564179412370387,
+      "low": -0.007404397475931047,
+      "share_of_draws_at_or_above_zero": 0.265,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     },
+     "prosody": {
+      "difference": -0.0020488094068942253,
+      "draws": 2000,
+      "high": 0.0034369021891364504,
+      "low": -0.007662433373721868,
+      "share_of_draws_at_or_above_zero": 0.2205,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     }
+    },
+    "F2": {
+     "fluency": {
+      "difference": -0.0049320294631111095,
+      "draws": 2000,
+      "high": 0.006780879123675394,
+      "low": -0.0214415976159024,
+      "share_of_draws_at_or_above_zero": 0.224,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     },
+     "prosody": {
+      "difference": -0.006063239846525459,
+      "draws": 2000,
+      "high": 0.0058450168934294265,
+      "low": -0.02523457348654503,
+      "share_of_draws_at_or_above_zero": 0.1855,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     }
+    },
+    "F3": {
+     "fluency": {
+      "difference": -0.006351949176191529,
+      "draws": 2000,
+      "high": 0.0059799534407679045,
+      "low": -0.02354863095356671,
+      "share_of_draws_at_or_above_zero": 0.17,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     },
+     "prosody": {
+      "difference": -0.007810097139402394,
+      "draws": 2000,
+      "high": 0.0043281175256009155,
+      "low": -0.028208503727074282,
+      "share_of_draws_at_or_above_zero": 0.1245,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     }
+    },
+    "F4": {
+     "fluency": {
+      "difference": -0.009298864515141947,
+      "draws": 2000,
+      "high": 0.002054518210796556,
+      "low": -0.026858769092596848,
+      "share_of_draws_at_or_above_zero": 0.059,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     },
+     "prosody": {
+      "difference": -0.012144024160586464,
+      "draws": 2000,
+      "high": 0.000788031168125734,
+      "low": -0.03350324005265118,
+      "share_of_draws_at_or_above_zero": 0.0345,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     }
+    },
+    "F5": {
+     "fluency": {
+      "difference": -0.10762943106874623,
+      "draws": 2000,
+      "high": -0.06011207809048331,
+      "low": -0.18434640409869538,
+      "share_of_draws_at_or_above_zero": 0.0,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     },
+     "prosody": {
+      "difference": -0.12692346699362445,
+      "draws": 2000,
+      "high": -0.06534635573018191,
+      "low": -0.226875938751717,
+      "share_of_draws_at_or_above_zero": 0.0,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     }
+    },
+    "F6": {
+     "fluency": {
+      "difference": -0.07527798211279813,
+      "draws": 2000,
+      "high": -0.02753869210414485,
+      "low": -0.15552761615150046,
+      "share_of_draws_at_or_above_zero": 0.0005,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     },
+     "prosody": {
+      "difference": -0.09881295455289296,
+      "draws": 2000,
+      "high": -0.036490375767948044,
+      "low": -0.19777422698605956,
+      "share_of_draws_at_or_above_zero": 0.0005,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     }
+    }
+   },
+   "version": "P_px"
+  },
+  "P_ref, gain 1": {
+   "arms": {
+    "F0": {
+     "blocks": [
+      "xeus:2048",
+      "xlsr:2048"
+     ],
+     "by_construct": {
+      "fluency": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.7632731438987836,
+        0.9203017432194998
+       ],
+       "spearman": 0.8830763490957637
+      },
+      "prosody": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.7769410955578827,
+        0.9185306046331878
+       ],
+       "spearman": 0.8878519729123051
+      }
+     }
+    },
+    "F1": {
+     "blocks": [
+      "xeus:2048",
+      "xlsr:2048",
+      "P:7"
+     ],
+     "by_construct": {
+      "fluency": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.7622696330622767,
+        0.920132529717077
+       ],
+       "spearman": 0.8829063747513168
+      },
+      "prosody": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.7768891987764278,
+        0.9182906645440294
+       ],
+       "spearman": 0.887763314212596
+      }
+     }
+    },
+    "F2": {
+     "blocks": [
+      "xeus:2048",
+      "xlsr:2048",
+      "ipa:17"
+     ],
+     "by_construct": {
+      "fluency": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.7633984543635014,
+        0.9205096040433169
+       ],
+       "spearman": 0.8831553435827663
+      },
+      "prosody": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.7766583106568667,
+        0.9182430213616528
+       ],
+       "spearman": 0.887454807564359
+      }
+     }
+    },
+    "F3": {
+     "blocks": [
+      "xeus:2048",
+      "xlsr:2048",
+      "ipa:17",
+      "P:7"
+     ],
+     "by_construct": {
+      "fluency": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.7628314748770446,
+        0.9206134634497452
+       ],
+       "spearman": 0.8829751172892225
+      },
+      "prosody": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.7756784779067655,
+        0.9182991032776161
+       ],
+       "spearman": 0.8873044968172148
+      }
+     }
+    },
+    "F4": {
+     "blocks": [
+      "xeus:2048",
+      "P:7"
+     ],
+     "by_construct": {
+      "fluency": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.7500748465609104,
+        0.9181056039896639
+       ],
+       "spearman": 0.8776722347109546
+      },
+      "prosody": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.7638412828075447,
+        0.9146772662800348
+       ],
+       "spearman": 0.8818784266919444
+      }
+     }
+    },
+    "F5": {
+     "blocks": [
+      "P:7"
+     ],
+     "by_construct": {
+      "fluency": {
+       "alpha": 0.01,
+       "interval_95": [
+        0.5108123412800554,
+        0.8307773125473572
+       ],
+       "spearman": 0.7287251331250311
+      },
+      "prosody": {
+       "alpha": 0.01,
+       "interval_95": [
+        0.4835578962151152,
+        0.8239241567029927
+       ],
+       "spearman": 0.7176287972195817
+      }
+     }
+    },
+    "F6": {
+     "blocks": [
+      "ipa:17",
+      "P:7"
+     ],
+     "by_construct": {
+      "fluency": {
+       "alpha": 0.01,
+       "interval_95": [
+        0.5615159148115016,
+        0.8552187654466422
+       ],
+       "spearman": 0.7656819238295701
+      },
+      "prosody": {
+       "alpha": 0.01,
+       "interval_95": [
+        0.5336660768609532,
+        0.8449789433282477
+       ],
+       "spearman": 0.7507639389888158
+      }
+     }
+    }
+   },
+   "gain": "one",
+   "is_a_sensitivity": true,
+   "paired_against_F0": {
+    "F1": {
+     "fluency": {
+      "difference": -0.0001699743444468771,
+      "draws": 2000,
+      "high": 0.0005406331423514179,
+      "low": -0.0007866407778779198,
+      "share_of_draws_at_or_above_zero": 0.318,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     },
+     "prosody": {
+      "difference": -8.865869970908768e-05,
+      "draws": 2000,
+      "high": 0.0005358109573171782,
+      "low": -0.0007485772555520766,
+      "share_of_draws_at_or_above_zero": 0.4075,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     }
+    },
+    "F2": {
+     "fluency": {
+      "difference": 7.89944870025483e-05,
+      "draws": 2000,
+      "high": 0.00259174632399515,
+      "low": -0.0024973345664271915,
+      "share_of_draws_at_or_above_zero": 0.575,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     },
+     "prosody": {
+      "difference": -0.0003971653479460935,
+      "draws": 2000,
+      "high": 0.0015294845148638731,
+      "low": -0.0031225303954222983,
+      "share_of_draws_at_or_above_zero": 0.386,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     }
+    },
+    "F3": {
+     "fluency": {
+      "difference": -0.00010123180654120212,
+      "draws": 2000,
+      "high": 0.00247529996835323,
+      "low": -0.002850852023326646,
+      "share_of_draws_at_or_above_zero": 0.4965,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     },
+     "prosody": {
+      "difference": -0.0005474760950903157,
+      "draws": 2000,
+      "high": 0.0016073018505917156,
+      "low": -0.0037006313929666052,
+      "share_of_draws_at_or_above_zero": 0.359,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     }
+    },
+    "F4": {
+     "fluency": {
+      "difference": -0.005404114384809144,
+      "draws": 2000,
+      "high": 0.0062999567313932435,
+      "low": -0.019481345174513047,
+      "share_of_draws_at_or_above_zero": 0.1705,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     },
+     "prosody": {
+      "difference": -0.005973546220360726,
+      "draws": 2000,
+      "high": 0.006974486404910103,
+      "low": -0.023338309481316218,
+      "share_of_draws_at_or_above_zero": 0.1915,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     }
+    },
+    "F5": {
+     "fluency": {
+      "difference": -0.15435121597073265,
+      "draws": 2000,
+      "high": -0.07798223183771573,
+      "low": -0.2777106075078821,
+      "share_of_draws_at_or_above_zero": 0.0,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     },
+     "prosody": {
+      "difference": -0.17022317569272338,
+      "draws": 2000,
+      "high": -0.08563026390168017,
+      "low": -0.302976242167759,
+      "share_of_draws_at_or_above_zero": 0.0,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     }
+    },
+    "F6": {
+     "fluency": {
+      "difference": -0.11739442526619359,
+      "draws": 2000,
+      "high": -0.04943895983652919,
+      "low": -0.22677352606355297,
+      "share_of_draws_at_or_above_zero": 0.001,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     },
+     "prosody": {
+      "difference": -0.13708803392348934,
+      "draws": 2000,
+      "high": -0.06317574219952929,
+      "low": -0.2602835100746289,
+      "share_of_draws_at_or_above_zero": 0.0005,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     }
+    }
+   },
+   "version": "P_ref"
+  },
+  "P_ref, release gain": {
+   "arms": {
+    "F0": {
+     "blocks": [
+      "xeus:2048",
+      "xlsr:2048"
+     ],
+     "by_construct": {
+      "fluency": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.7632731438987836,
+        0.9203017432194998
+       ],
+       "spearman": 0.8830763490957637
+      },
+      "prosody": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.7769410955578827,
+        0.9185306046331878
+       ],
+       "spearman": 0.8878519729123051
+      }
+     }
+    },
+    "F1": {
+     "blocks": [
+      "xeus:2048",
+      "xlsr:2048",
+      "P:7"
+     ],
+     "by_construct": {
+      "fluency": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.7516427255357687,
+        0.9162164235467777
+       ],
+       "spearman": 0.8768859547889154
+      },
+      "prosody": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.7618279476828875,
+        0.9137901700726337
+       ],
+       "spearman": 0.881235638798501
+      }
+     }
+    },
+    "F2": {
+     "blocks": [
+      "xeus:2048",
+      "xlsr:2048",
+      "ipa:17"
+     ],
+     "by_construct": {
+      "fluency": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.7525317799411432,
+        0.9193344869233943
+       ],
+       "spearman": 0.8781443196326526
+      },
+      "prosody": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.7624578750892533,
+        0.9170394165011708
+       ],
+       "spearman": 0.8817887330657797
+      }
+     }
+    },
+    "F3": {
+     "blocks": [
+      "xeus:2048",
+      "xlsr:2048",
+      "ipa:17",
+      "P:7"
+     ],
+     "by_construct": {
+      "fluency": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.748877366021518,
+        0.9161181490121353
+       ],
+       "spearman": 0.8748419538653528
+      },
+      "prosody": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.755232324665976,
+        0.9141186685350885
+       ],
+       "spearman": 0.8779917357462796
+      }
+     }
+    },
+    "F4": {
+     "blocks": [
+      "xeus:2048",
+      "P:7"
+     ],
+     "by_construct": {
+      "fluency": {
+       "alpha": 1.0,
+       "interval_95": [
+        0.7430132986488686,
+        0.9148006863459507
+       ],
+       "spearman": 0.8744581248532715
+      },
+      "prosody": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.7396631897820415,
+        0.908982273531748
+       ],
+       "spearman": 0.8721977739070972
+      }
+     }
+    },
+    "F5": {
+     "blocks": [
+      "P:7"
+     ],
+     "by_construct": {
+      "fluency": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.5094826154136605,
+        0.8343879879477349
+       ],
+       "spearman": 0.7302736727019018
+      },
+      "prosody": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.48104319170192755,
+        0.8272021257163203
+       ],
+       "spearman": 0.7186641672152385
+      }
+     }
+    },
+    "F6": {
+     "blocks": [
+      "ipa:17",
+      "P:7"
+     ],
+     "by_construct": {
+      "fluency": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.5546991176063669,
+        0.8542885017603511
+       ],
+       "spearman": 0.7620134099479068
+      },
+      "prosody": {
+       "alpha": 10.0,
+       "interval_95": [
+        0.5267182639261367,
+        0.8424130329484224
+       ],
+       "spearman": 0.7461638387396559
+      }
+     }
+    }
+   },
+   "gain": "release",
+   "is_a_sensitivity": false,
+   "paired_against_F0": {
+    "F1": {
+     "fluency": {
+      "difference": -0.0061903943068483125,
+      "draws": 2000,
+      "high": -0.0005209976167782455,
+      "low": -0.015777128792048855,
+      "share_of_draws_at_or_above_zero": 0.0165,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     },
+     "prosody": {
+      "difference": -0.006616334113804134,
+      "draws": 2000,
+      "high": -0.0011606804423254682,
+      "low": -0.015648170841940874,
+      "share_of_draws_at_or_above_zero": 0.01,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     }
+    },
+    "F2": {
+     "fluency": {
+      "difference": -0.0049320294631111095,
+      "draws": 2000,
+      "high": 0.006780879123675394,
+      "low": -0.0214415976159024,
+      "share_of_draws_at_or_above_zero": 0.224,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     },
+     "prosody": {
+      "difference": -0.006063239846525459,
+      "draws": 2000,
+      "high": 0.0058450168934294265,
+      "low": -0.02523457348654503,
+      "share_of_draws_at_or_above_zero": 0.1855,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     }
+    },
+    "F3": {
+     "fluency": {
+      "difference": -0.008234395230410918,
+      "draws": 2000,
+      "high": 0.003836280919866594,
+      "low": -0.02676910117332858,
+      "share_of_draws_at_or_above_zero": 0.096,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     },
+     "prosody": {
+      "difference": -0.009860237166025465,
+      "draws": 2000,
+      "high": 0.002167976416065979,
+      "low": -0.030705467121461195,
+      "share_of_draws_at_or_above_zero": 0.06,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     }
+    },
+    "F4": {
+     "fluency": {
+      "difference": -0.008618224242492256,
+      "draws": 2000,
+      "high": 0.002003294463507411,
+      "low": -0.023213027736247418,
+      "share_of_draws_at_or_above_zero": 0.0525,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     },
+     "prosody": {
+      "difference": -0.015654199005207925,
+      "draws": 2000,
+      "high": -0.0026359785275872102,
+      "low": -0.03985025681370813,
+      "share_of_draws_at_or_above_zero": 0.0065,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     }
+    },
+    "F5": {
+     "fluency": {
+      "difference": -0.1528026763938619,
+      "draws": 2000,
+      "high": -0.0740336156635596,
+      "low": -0.27873412079403853,
+      "share_of_draws_at_or_above_zero": 0.0,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     },
+     "prosody": {
+      "difference": -0.1691878056970666,
+      "draws": 2000,
+      "high": -0.08222275880383885,
+      "low": -0.30721637569722116,
+      "share_of_draws_at_or_above_zero": 0.0,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     }
+    },
+    "F6": {
+     "fluency": {
+      "difference": -0.12106293914785693,
+      "draws": 2000,
+      "high": -0.05058873022341495,
+      "low": -0.23503405816175352,
+      "share_of_draws_at_or_above_zero": 0.001,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     },
+     "prosody": {
+      "difference": -0.14168813417264925,
+      "draws": 2000,
+      "high": -0.06754351778232871,
+      "low": -0.2696421360259055,
+      "share_of_draws_at_or_above_zero": 0.0005,
+      "what_it_is": "this arm minus F0, Spearman against the human score, on the same resampled speakers in every draw"
+     }
+    }
+   },
+   "version": "P_ref"
+  }
+ },
+ "columns_matched_by": "position, never by name",
+ "primary_setting_of_d1": "35dB_250ms",
+ "resamples": 2000,
+ "rows": {
+  "fitted_on": 1979,
+  "left_out": {
+   "development": 1,
+   "train": 21
+  },
+  "read_on": 499
+ },
+ "schema_version": "x7-arms-v1",
+ "seed": 42,
+ "selects_nothing": true,
+ "setting_of_d1_this_run_used": "35dB_250ms",
+ "why_no_selection": "the project promotion rule is decided per corpus and this reading covers one of the three"
+}
