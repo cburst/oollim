@@ -7,3 +7,10 @@ output/
 speech/resources
 *.log
 .DS_Store
+
+# Generated manuscript build files
+/paper/*.aux
+/paper/*.out
+/paper/*.fls
+/paper/*.fdb_latexmk
+/paper/*.synctex.gz

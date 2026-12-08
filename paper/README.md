@@ -1,7 +1,7 @@
-# Manuscript editions — layer comparison release
+# Manuscript editions — December public-data validation update
 
 - `oollim-arxiv.tex/pdf`: single-column paper with all appendices embedded.
-- `oollim-interspeech.tex/pdf`: two-column paper; all main content, the main table, and disclosure fit within four pages. References continue on page five.
+- `oollim-interspeech.tex/pdf`: two-column paper; all main content, the main table, and disclosure fit within four pages. References follow the main text.
 - `oollim-interspeech-supplementary.tex/pdf`: complete original family comparisons, paired contrasts, public development results, label rubrics, representation ablations, environment, and rater details, plus the new layer comparison.
 - `main.tex/pdf`: mirror of the Interspeech edition. `supplementary.tex/pdf`: mirror of the Interspeech supplement.
 
@@ -20,3 +20,9 @@ python -m reproduce.layer_leader_tables --output output/layer-leaders
 `evaluation/layer-release/summarize.py` and `paired.py` document the calculations; recomputing statistics requires authorized access to the private row-level archives. The public aggregates reproduce the printed tables but cannot independently reproduce the underlying human evaluation.
 
 Compile each named source with pdfLaTeX twice or latexmk. Sources embed tables and references; Interspeech also requires the included unmodified `Interspeech.cls`. These named-author drafts are not anonymized submissions. Neither fonts nor template margins were reduced to achieve the page limit.
+
+## December contribution update
+
+Appendix I, **Contributor-led public-data validation**, documents the six preserved contributor PRs, their earlier-version scope, the official-test/exposure analysis, runtime equivalence and memory measurements, reference coverage, pause features, segment scoring, and rater/age findings. All appendices A–I are named in the main text. The external-results table and all private-evaluation statistics are unchanged. Current-profile age analysis and full segment coverage remain follow-up work; no unperformed experiment is reported as completed.
+
+The older 22.52-GiB capacity trace remains identified in Appendix E; the newer 5.8–6.0-GiB results in Appendix I use a different host/configuration and do not replace that measurement. No change to released scoring weights or new installer is required for this documentation/research update.

@@ -172,6 +172,10 @@ python -m reproduce.train --help
 
 🔎 The portable solver is checked against direct normal equations and the historical solver, with synthetic integration tests. A complete clean-environment raw-corpus → encoder → seven-family rerun has **not** been performed for this release. Pinned source and model manifests support that verification; see [validation details](docs/VALIDATION.md).
 
+### 🧾 Contributor validation update
+
+Six contributor PRs are integrated with their histories preserved. They add official SpeechOcean test results for the earlier configuration, runtime equivalence checks, pronunciation coverage, pause features, segment scoring, and rater/age diagnostics. The current scoring heads and application predictions are unchanged. See the [review and test report](docs/reviews/december-2026-contributions.md) and Appendix I of the [updated local paper](paper/oollim-arxiv.pdf). The local manuscripts include these additions; the linked arXiv version may precede this update.
+
 ## 🧑‍🏫 Independent evaluation
 
 Evaluation runs locally through `oollim.py`. The repository provides analysis code for Spearman correlation, QWK, and paired-bootstrap comparisons, alongside aggregate results for reconstructing the published tables. Independently recomputing the external evaluation statistics requires recording-level human ratings and system predictions, which are private and not included in the release.
@@ -180,7 +184,7 @@ Evaluation runs locally through `oollim.py`. The repository provides analysis co
 
 - 🔒 No private recordings, row-level ratings, credentials, or dataset archives are included; private evaluation data are not used for training or calibration.
 - 📦 Small ridge heads for all seven families are released with permissions confirmed by the author, under the [non-commercial weight terms](models/WEIGHTS-LICENSE.md). Encoders download separately. See [rights and restrictions](docs/RIGHTS.md).
-- 🧭 Development partitions guide model choices; reserved final partitions remain excluded.
+- 🧭 Development partitions guide model choices. The original scoring-head selection excluded the official SpeechOcean test; contributor analyses subsequently evaluated an earlier configuration on that partition, as documented in Appendix I. Private evaluation recordings remain excluded from fitting and tuning.
 - 🔍 Speaker-disjoint splits do not resolve possible pretrained-model exposure to evaluation corpora.
 
 
