@@ -1,0 +1,34 @@
+######## X15: segment scores on the official test partition ########
+start 2026-12-04T11:59:19-03:00
+
+CTC graph check ok: against torch 5.68e-14 over 12 sequences, 1.42e-14 on repeated tokens, batched against single 0.00e+00, and the 4 GOP-SF values are at or below zero (max -4.50e-01)
+100 of 2500 utterances, 249 s spent, 2.490 s each, 5976 s left
+200 of 2500 utterances, 387 s spent, 1.933 s each, 4445 s left
+300 of 2500 utterances, 585 s spent, 1.949 s each, 4288 s left
+400 of 2500 utterances, 948 s spent, 2.371 s each, 4979 s left
+500 of 2500 utterances, 1388 s spent, 2.775 s each, 5550 s left
+600 of 2500 utterances, 1634 s spent, 2.723 s each, 5173 s left
+700 of 2500 utterances, 1788 s spent, 2.555 s each, 4599 s left
+800 of 2500 utterances, 2219 s spent, 2.774 s each, 4716 s left
+900 of 2500 utterances, 2496 s spent, 2.774 s each, 4438 s left
+1000 of 2500 utterances, 2823 s spent, 2.823 s each, 4234 s left
+1100 of 2500 utterances, 2992 s spent, 2.720 s each, 3808 s left
+1200 of 2500 utterances, 3200 s spent, 2.666 s each, 3466 s left
+1300 of 2500 utterances, 3523 s spent, 2.710 s each, 3252 s left
+1400 of 2500 utterances, 3822 s spent, 2.730 s each, 3003 s left
+1500 of 2500 utterances, 4088 s spent, 2.726 s each, 2726 s left
+1600 of 2500 utterances, 4272 s spent, 2.670 s each, 2403 s left
+1700 of 2500 utterances, 4417 s spent, 2.598 s each, 2079 s left
+1800 of 2500 utterances, 4647 s spent, 2.582 s each, 1807 s left
+1900 of 2500 utterances, 4951 s spent, 2.606 s each, 1563 s left
+2000 of 2500 utterances, 5260 s spent, 2.630 s each, 1315 s left
+2100 of 2500 utterances, 5673 s spent, 2.701 s each, 1081 s left
+2200 of 2500 utterances, 6197 s spent, 2.817 s each, 845 s left
+2300 of 2500 utterances, 7193 s spent, 3.127 s each, 625 s left
+2400 of 2500 utterances, 7779 s spent, 3.241 s each, 324 s left
+phones scored 47053  skipped utterances 17
+8210 s over 2500 utterances, 3.284 s each
+written: <repo>/work/x15-products/test-2026-12-04/segment_scores.json
+python exit status: 0
+
+end 2026-12-04T14:16:11-03:00

@@ -1,0 +1,19 @@
+######## X15: the evaluation of the official test partition ########
+start 2026-12-06T20:49:22-03:00
+
+P0 phone level pearson 0.2572
+paired phone level P1 minus P0 +0.1140 [+0.1006, +0.1258]
+P1 phone level pearson 0.3711  mse 0.1120  columns 108  penalty 0.001
+P1 on the fit set, out of fold by speaker: pearson 0.3712  mse 0.1276 over 34258 phones
+P0 word level pearson 0.2541 over 15416 words
+P1 word level pearson 0.3458 over 15416 words
+  affricates              357 phones  P0 +0.0567  P1 +0.0576
+  fricatives             8349 phones  P0 +0.4115  P1 +0.5025
+  liquids and glides     5207 phones  P0 +0.3856  P1 +0.4109
+  nasals                 5003 phones  P0 +0.5960  P1 +0.5935
+  stops                  9279 phones  P0 +0.1526  P1 +0.1921
+  vowels                15690 phones  P0 +0.1797  P1 +0.2408
+
+written: <scratch>/x15-reeval2/segment_evaluation.json  partition test  phones 43885  speakers 125  phone classes 6
+exit 0
+end 2026-12-06T20:50:17-03:00

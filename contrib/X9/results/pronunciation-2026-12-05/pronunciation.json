@@ -1,0 +1,900 @@
+{
+ "corpus_words": {
+  "G1": {
+   "phone_edits": 15,
+   "phone_error_rate": 0.08152173913043478,
+   "reconciled_from_the_table": {
+    "phone_edits": 15,
+    "reference_phones": 184
+   },
+   "reference_phones": 184,
+   "word_error_rate": 0.358974358974359,
+   "words": 39,
+   "words_with_any_phone_wrong": 14
+  },
+  "G2": {
+   "phone_edits": 15,
+   "phone_error_rate": 0.08152173913043478,
+   "reconciled_from_the_table": {
+    "phone_edits": 15,
+    "reference_phones": 184
+   },
+   "reference_phones": 184,
+   "word_error_rate": 0.358974358974359,
+   "words": 39,
+   "words_with_any_phone_wrong": 14
+  },
+  "distinct": 26,
+  "occurrences": 39,
+  "per_word": [
+   {
+    "G1": [
+     "HH",
+     "EH",
+     "N",
+     "IY"
+    ],
+    "G2": [
+     "HH",
+     "EH",
+     "N",
+     "IY"
+    ],
+    "canonical_forms": [
+     {
+      "occurrences": 5,
+      "phones": [
+       "HH",
+       "EH",
+       "N",
+       "IY"
+      ]
+     },
+     {
+      "occurrences": 5,
+      "phones": [
+       "HH",
+       "EH",
+       "N",
+       "IH"
+      ]
+     }
+    ],
+    "occurrences": 10,
+    "word": "henny"
+   },
+   {
+    "G1": [
+     "JH",
+     "EY",
+     "M",
+     "IY",
+     "Z"
+    ],
+    "G2": [
+     "JH",
+     "EY",
+     "M",
+     "IY",
+     "Z"
+    ],
+    "canonical_forms": [
+     {
+      "occurrences": 3,
+      "phones": [
+       "JH",
+       "EY",
+       "M",
+       "IY",
+       "Z"
+      ]
+     }
+    ],
+    "occurrences": 3,
+    "word": "jayme's"
+   },
+   {
+    "G1": [
+     "D",
+     "AO",
+     "R",
+     "AH",
+     "Z"
+    ],
+    "G2": [
+     "D",
+     "AO",
+     "R",
+     "AH",
+     "Z"
+    ],
+    "canonical_forms": [
+     {
+      "occurrences": 2,
+      "phones": [
+       "D",
+       "AO",
+       "R",
+       "AH",
+       "S"
+      ]
+     }
+    ],
+    "occurrences": 2,
+    "word": "dora's"
+   },
+   {
+    "G1": [
+     "S",
+     "T",
+     "IY",
+     "V",
+     "AH",
+     "N"
+    ],
+    "G2": [
+     "S",
+     "T",
+     "IY",
+     "V",
+     "AH",
+     "N"
+    ],
+    "canonical_forms": [
+     {
+      "occurrences": 2,
+      "phones": [
+       "S",
+       "T",
+       "IY",
+       "V",
+       "AH",
+       "N"
+      ]
+     }
+    ],
+    "occurrences": 2,
+    "word": "steeven"
+   },
+   {
+    "G1": [
+     "AH",
+     "F",
+     "EH",
+     "K",
+     "T",
+     "IY",
+     "Z"
+    ],
+    "G2": [
+     "AH",
+     "F",
+     "EH",
+     "K",
+     "T",
+     "IY",
+     "Z"
+    ],
+    "canonical_forms": [
+     {
+      "occurrences": 1,
+      "phones": [
+       "AH",
+       "F",
+       "EH",
+       "K",
+       "T",
+       "IY",
+       "Z"
+      ]
+     }
+    ],
+    "occurrences": 1,
+    "word": "affecties"
+   },
+   {
+    "G1": [
+     "B",
+     "AO",
+     "L",
+     "T"
+    ],
+    "G2": [
+     "B",
+     "AO",
+     "L",
+     "T"
+    ],
+    "canonical_forms": [
+     {
+      "occurrences": 1,
+      "phones": [
+       "B",
+       "AO",
+       "L",
+       "T"
+      ]
+     }
+    ],
+    "occurrences": 1,
+    "word": "balt"
+   },
+   {
+    "G1": [
+     "B",
+     "ER",
+     "D",
+     "B",
+     "AE",
+     "TH"
+    ],
+    "G2": [
+     "B",
+     "ER",
+     "D",
+     "B",
+     "AA",
+     "TH"
+    ],
+    "canonical_forms": [
+     {
+      "occurrences": 1,
+      "phones": [
+       "B",
+       "ER",
+       "D",
+       "B",
+       "AA",
+       "TH"
+      ]
+     }
+    ],
+    "occurrences": 1,
+    "word": "birdbath"
+   },
+   {
+    "G1": [
+     "S",
+     "EH",
+     "N",
+     "S"
+    ],
+    "G2": [
+     "S",
+     "EH",
+     "N",
+     "S"
+    ],
+    "canonical_forms": [
+     {
+      "occurrences": 1,
+      "phones": [
+       "S",
+       "EH",
+       "N",
+       "S"
+      ]
+     }
+    ],
+    "occurrences": 1,
+    "word": "cense"
+   },
+   {
+    "G1": [
+     "D",
+     "IY",
+     "P",
+     "S"
+    ],
+    "G2": [
+     "D",
+     "IY",
+     "P",
+     "S"
+    ],
+    "canonical_forms": [
+     {
+      "occurrences": 1,
+      "phones": [
+       "D",
+       "IY",
+       "P",
+       "S"
+      ]
+     }
+    ],
+    "occurrences": 1,
+    "word": "deeps"
+   },
+   {
+    "G1": [
+     "D",
+     "IY",
+     "V",
+     "IY"
+    ],
+    "G2": [
+     "D",
+     "IY",
+     "V",
+     "IY"
+    ],
+    "canonical_forms": [
+     {
+      "occurrences": 1,
+      "phones": [
+       "D",
+       "IY",
+       "V",
+       "IY"
+      ]
+     }
+    ],
+    "occurrences": 1,
+    "word": "dv"
+   },
+   {
+    "G1": [
+     "G",
+     "R",
+     "IH",
+     "F",
+     "T"
+    ],
+    "G2": [
+     "G",
+     "R",
+     "IH",
+     "F",
+     "T"
+    ],
+    "canonical_forms": [
+     {
+      "occurrences": 1,
+      "phones": [
+       "G",
+       "R",
+       "IH",
+       "F",
+       "T"
+      ]
+     }
+    ],
+    "occurrences": 1,
+    "word": "grift"
+   },
+   {
+    "G1": [
+     "HH",
+     "AA",
+     "D",
+     "IY"
+    ],
+    "G2": [
+     "HH",
+     "AA",
+     "D",
+     "IY"
+    ],
+    "canonical_forms": [
+     {
+      "occurrences": 1,
+      "phones": [
+       "HH",
+       "AA",
+       "D",
+       "IY"
+      ]
+     }
+    ],
+    "occurrences": 1,
+    "word": "hadi"
+   },
+   {
+    "G1": [
+     "HH",
+     "AE",
+     "Z",
+     "ER",
+     "D",
+     "IH",
+     "D"
+    ],
+    "G2": [
+     "HH",
+     "AE",
+     "Z",
+     "ER",
+     "D",
+     "IH",
+     "D"
+    ],
+    "canonical_forms": [
+     {
+      "occurrences": 1,
+      "phones": [
+       "HH",
+       "AE",
+       "Z",
+       "ER",
+       "D"
+      ]
+     }
+    ],
+    "occurrences": 1,
+    "word": "hazarded"
+   },
+   {
+    "G1": [
+     "JH",
+     "AH",
+     "M",
+     "P",
+     "T"
+    ],
+    "G2": [
+     "JH",
+     "AH",
+     "M",
+     "P",
+     "T"
+    ],
+    "canonical_forms": [
+     {
+      "occurrences": 1,
+      "phones": [
+       "JH",
+       "AH",
+       "M",
+       "P",
+       "T"
+      ]
+     }
+    ],
+    "occurrences": 1,
+    "word": "jumpped"
+   },
+   {
+    "G1": [
+     "K",
+     "IH",
+     "L",
+     "IH",
+     "NG",
+     "Z"
+    ],
+    "G2": [
+     "K",
+     "IH",
+     "L",
+     "IH",
+     "NG",
+     "Z"
+    ],
+    "canonical_forms": [
+     {
+      "occurrences": 1,
+      "phones": [
+       "K",
+       "IH",
+       "L",
+       "IH",
+       "NG",
+       "S"
+      ]
+     }
+    ],
+    "occurrences": 1,
+    "word": "killing's"
+   },
+   {
+    "G1": [
+     "L",
+     "EY",
+     "L",
+     "AH",
+     "Z"
+    ],
+    "G2": [
+     "L",
+     "EY",
+     "L",
+     "AH",
+     "Z"
+    ],
+    "canonical_forms": [
+     {
+      "occurrences": 1,
+      "phones": [
+       "L",
+       "EY",
+       "L",
+       "AH",
+       "Z"
+      ]
+     }
+    ],
+    "occurrences": 1,
+    "word": "layla's"
+   },
+   {
+    "G1": [
+     "L",
+     "IY",
+     "AH"
+    ],
+    "G2": [
+     "L",
+     "AY",
+     "AH"
+    ],
+    "canonical_forms": [
+     {
+      "occurrences": 1,
+      "phones": [
+       "L",
+       "IY",
+       "AH"
+      ]
+     }
+    ],
+    "occurrences": 1,
+    "word": "liya"
+   },
+   {
+    "G1": [
+     "L",
+     "OW",
+     "AH",
+     "N",
+     "Z"
+    ],
+    "G2": [
+     "L",
+     "OW",
+     "AH",
+     "N",
+     "Z"
+    ],
+    "canonical_forms": [
+     {
+      "occurrences": 1,
+      "phones": [
+       "L",
+       "OW",
+       "AH",
+       "N",
+       "Z"
+      ]
+     }
+    ],
+    "occurrences": 1,
+    "word": "lowen's"
+   },
+   {
+    "G1": [
+     "L",
+     "IH",
+     "N",
+     "D",
+     "AH",
+     "Z"
+    ],
+    "G2": [
+     "L",
+     "IH",
+     "N",
+     "D",
+     "AH",
+     "Z"
+    ],
+    "canonical_forms": [
+     {
+      "occurrences": 1,
+      "phones": [
+       "L",
+       "IH",
+       "N",
+       "D",
+       "AH",
+       "S"
+      ]
+     }
+    ],
+    "occurrences": 1,
+    "word": "lynda's"
+   },
+   {
+    "G1": [
+     "M",
+     "AE",
+     "N",
+     "D",
+     "IY",
+     "Z"
+    ],
+    "G2": [
+     "M",
+     "AE",
+     "N",
+     "D",
+     "IY",
+     "Z"
+    ],
+    "canonical_forms": [
+     {
+      "occurrences": 1,
+      "phones": [
+       "M",
+       "AE",
+       "N",
+       "D",
+       "IY",
+       "S"
+      ]
+     }
+    ],
+    "occurrences": 1,
+    "word": "mandy's"
+   },
+   {
+    "G1": [
+     "N",
+     "EY",
+     "S",
+     "IY",
+     "Z"
+    ],
+    "G2": [
+     "N",
+     "EY",
+     "S",
+     "IY",
+     "Z"
+    ],
+    "canonical_forms": [
+     {
+      "occurrences": 1,
+      "phones": [
+       "N",
+       "AA",
+       "S",
+       "IY",
+       "Z"
+      ]
+     }
+    ],
+    "occurrences": 1,
+    "word": "nacy's"
+   },
+   {
+    "G1": [
+     "K",
+     "W",
+     "ER",
+     "T"
+    ],
+    "G2": [
+     "K",
+     "W",
+     "ER",
+     "T"
+    ],
+    "canonical_forms": [
+     {
+      "occurrences": 1,
+      "phones": [
+       "K",
+       "W",
+       "ER",
+       "T"
+      ]
+     }
+    ],
+    "occurrences": 1,
+    "word": "quirt"
+   },
+   {
+    "G1": [
+     "S",
+     "IY",
+     "K"
+    ],
+    "G2": [
+     "S",
+     "IY",
+     "K"
+    ],
+    "canonical_forms": [
+     {
+      "occurrences": 1,
+      "phones": [
+       "S",
+       "IY",
+       "K"
+      ]
+     }
+    ],
+    "occurrences": 1,
+    "word": "seak"
+   },
+   {
+    "G1": [
+     "S",
+     "T",
+     "OW",
+     "P",
+     "T"
+    ],
+    "G2": [
+     "S",
+     "T",
+     "OW",
+     "P",
+     "T"
+    ],
+    "canonical_forms": [
+     {
+      "occurrences": 1,
+      "phones": [
+       "S",
+       "T",
+       "OW",
+       "P",
+       "T"
+      ]
+     }
+    ],
+    "occurrences": 1,
+    "word": "stoped"
+   },
+   {
+    "G1": [
+     "V",
+     "Y",
+     "UW",
+     "IH",
+     "NG",
+     "Z"
+    ],
+    "G2": [
+     "V",
+     "Y",
+     "UW",
+     "IH",
+     "NG",
+     "Z"
+    ],
+    "canonical_forms": [
+     {
+      "occurrences": 1,
+      "phones": [
+       "V",
+       "Y",
+       "UW",
+       "IH",
+       "NG",
+       "S"
+      ]
+     }
+    ],
+    "occurrences": 1,
+    "word": "viewings"
+   },
+   {
+    "G1": [
+     "W",
+     "UH",
+     "L",
+     "F",
+     "S"
+    ],
+    "G2": [
+     "W",
+     "UH",
+     "L",
+     "F",
+     "S"
+    ],
+    "canonical_forms": [
+     {
+      "occurrences": 1,
+      "phones": [
+       "W",
+       "UH",
+       "L",
+       "F",
+       "S"
+      ]
+     }
+    ],
+    "occurrences": 1,
+    "word": "wolfs"
+   }
+  ],
+  "words_the_corpus_gives_more_than_one_form": [
+   "henny"
+  ]
+ },
+ "dictionary": {
+  "entries": 126052,
+  "path": "cmudict.dict",
+  "sha256": "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22"
+ },
+ "fits_nothing_and_scores_no_utterance": true,
+ "held_out": {
+  "G1": {
+   "phone_edits": 2615,
+   "phone_error_rate": 0.0653096903096903,
+   "reference_phones": 40040,
+   "word_error_rate": 0.26669839758844993,
+   "words": 6303,
+   "words_with_any_phone_wrong": 1681
+  },
+  "G2": {
+   "caveat": "descriptive. g2p_en answers 6,131 of the 6,303 held-out words by lookup, see g2-lookup-share.json",
+   "phone_edits": 335,
+   "phone_error_rate": 0.008366633366633366,
+   "reference_phones": 40040,
+   "word_error_rate": 0.028557829604950024,
+   "words": 6303,
+   "words_with_any_phone_wrong": 180
+  },
+  "fraction": 0.05,
+  "seed": 42,
+  "trained_on": 119749,
+  "words": 6303
+ },
+ "models": {
+  "g1-full.fst": {
+   "alignment_refused": 28,
+   "bytes": 43551593,
+   "given": 126052,
+   "path": "g1-full.fst",
+   "read_from": "<tmp>/x9-g2p/g1-full.fst",
+   "refused_examples": [
+    "a a a",
+    "b b q",
+    "b m w",
+    "c r .",
+    "c x c",
+    "d f w",
+    "d w i",
+    "e t c",
+    "f e b",
+    "f y i",
+    "j r",
+    "k w h"
+   ],
+   "sha256": "5bb79e429143b6d60d03cc828882c88146e928855dff37f0fc358a991525b61b",
+   "trained_on": 126024
+  },
+  "g1-held-out.fst": {
+   "alignment_refused": 27,
+   "bytes": 42071164,
+   "given": 119749,
+   "path": "g1-held-out.fst",
+   "read_from": "<tmp>/x9-g2p/g1-held-out.fst",
+   "refused_examples": [
+    "a a a",
+    "b b q",
+    "b m w",
+    "c r .",
+    "c x c",
+    "d f w",
+    "d w i",
+    "e t c",
+    "f e b",
+    "f y i",
+    "j r",
+    "k w h"
+   ],
+   "sha256": "efa895f4b71489e9cd85d231d61d5e5bb16919380955213f549ffa0930d0a93f",
+   "trained_on": 119722
+  }
+ },
+ "models_read_from": "<tmp>/x9-g2p",
+ "no_space_reason": "phonetisaurus-apply returns nothing for a model whose path holds a space, without saying so",
+ "references_checked": 5000,
+ "schema_version": "x9-pronunciation-v1"
+}

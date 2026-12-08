@@ -1,0 +1,23 @@
+{
+  "recordings": 2478,
+  "by_setting": {
+    "35dB_250ms": {
+      "internal_pauses": 1715,
+      "entirely_outside_the_aligned_speech": 829,
+      "straddling_an_edge": 84,
+      "wholly_inside_the_aligned_speech": 802,
+      "recordings_with_no_pause_inside_the_speech": 2077
+    },
+    "35dB_300ms": {
+      "internal_pauses": 1301,
+      "entirely_outside_the_aligned_speech": 596,
+      "straddling_an_edge": 64,
+      "wholly_inside_the_aligned_speech": 641,
+      "recordings_with_no_pause_inside_the_speech": 2151
+    }
+  },
+  "schema_version": 1,
+  "what": "how many of D1 internal pauses fall outside the speech interval the D2 alignment gives, per setting, over the recordings both detectors could measure",
+  "speech_interval": "from the leading silence of the D2 alignment to the duration minus its trailing silence",
+  "fits_nothing": true
+}

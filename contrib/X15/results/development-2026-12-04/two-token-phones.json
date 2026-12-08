@@ -1,0 +1,33 @@
+{
+ "by_phone": {
+  "AW": 337,
+  "AY": 1231,
+  "EY": 800,
+  "OW": 771,
+  "OY": 36
+ },
+ "by_phone_with_stress": {
+  "AW0": 235,
+  "AW1": 100,
+  "AW2": 2,
+  "AY0": 1142,
+  "AY1": 87,
+  "AY2": 2,
+  "EY0": 623,
+  "EY1": 166,
+  "EY2": 11,
+  "OW0": 644,
+  "OW1": 127,
+  "OY0": 26,
+  "OY1": 10
+ },
+ "canonical_phones": 46694,
+ "phones_mapping_to_two_tokens": 3175,
+ "read_from": {
+  "name": "segment_scores.json",
+  "sha256": "f03dd5e5e7b914b7b3454c43a4389e3ec9ccb7150507f500108f9ef0dd52f791"
+ },
+ "release_mapping": "speechocean-arpabet-approx-ipa-v1",
+ "schema_version": 1,
+ "share_mapping_to_two_tokens": 0.067995888122671
+}

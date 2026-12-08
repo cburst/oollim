@@ -1,5 +1,7 @@
 # Release state
 
-The layer ablation, updated leaders, and MAE have been incorporated in all editions. Main content, table, and disclosure fit within the four-page Interspeech limit; references extend to page five. The arXiv edition includes all supplementary material.
+The layer ablation, updated leaders, MAE, and December contributor validation are incorporated in all editions. The arXiv main text, leader table, and disclosure occupy four pages; references start on page five. The Interspeech edition is four pages including references. All appendices A–I are named from the main text.
 
-Before submitting, use the conference's then-current template and review its anonymization and supplementary-material rules. Runtime timings in the paper remain explicitly archived measurements, not measurements of the newly packaged installer.
+Appendix I reports earlier-version public-corpus findings separately from current-profile runtime checks. Current-profile age analysis remains pending; no new private evaluation or scoring-model replacement was made.
+
+Before conference submission, check the then-current template, anonymization, and supplementary-material rules. See README.md for the edition contents and reproducibility scope.

@@ -1,0 +1,147 @@
+{
+ "by_construct": {
+  "accuracy": {
+   "diagonal_residual": [
+    0.014816138420280178,
+    0.05787835673310815,
+    0.03209129338659866,
+    0.046220220400656764,
+    0.01842520952797755
+   ],
+   "mean": 0.03388624369372426,
+   "misses_prefer": [
+    0,
+    3
+   ],
+   "of": 5,
+   "positive": 5,
+   "prefers": [
+    {
+     "head": 0,
+     "own": true,
+     "prefers": 0
+    },
+    {
+     "head": 1,
+     "own": false,
+     "prefers": 0
+    },
+    {
+     "head": 2,
+     "own": false,
+     "prefers": 0
+    },
+    {
+     "head": 3,
+     "own": true,
+     "prefers": 3
+    },
+    {
+     "head": 4,
+     "own": false,
+     "prefers": 3
+    }
+   ],
+   "prefers_own": 2
+  },
+  "fluency": {
+   "diagonal_residual": [
+    0.049911775705756334,
+    0.03519523341328812,
+    0.07281539101341605,
+    0.03862248933570234,
+    0.02252625189213786
+   ],
+   "mean": 0.04381422827206014,
+   "misses_prefer": [
+    2,
+    4
+   ],
+   "of": 5,
+   "positive": 5,
+   "prefers": [
+    {
+     "head": 0,
+     "own": false,
+     "prefers": 2
+    },
+    {
+     "head": 1,
+     "own": false,
+     "prefers": 4
+    },
+    {
+     "head": 2,
+     "own": true,
+     "prefers": 2
+    },
+    {
+     "head": 3,
+     "own": true,
+     "prefers": 3
+    },
+    {
+     "head": 4,
+     "own": true,
+     "prefers": 4
+    }
+   ],
+   "prefers_own": 3
+  },
+  "prosody": {
+   "diagonal_residual": [
+    0.051160995102362494,
+    0.02921764601256782,
+    0.044233175028410954,
+    0.03387099457319376,
+    0.01450460863678027
+   ],
+   "mean": 0.03459748387066306,
+   "misses_prefer": [
+    2
+   ],
+   "of": 5,
+   "positive": 5,
+   "prefers": [
+    {
+     "head": 0,
+     "own": false,
+     "prefers": 2
+    },
+    {
+     "head": 1,
+     "own": false,
+     "prefers": 2
+    },
+    {
+     "head": 2,
+     "own": true,
+     "prefers": 2
+    },
+    {
+     "head": 3,
+     "own": true,
+     "prefers": 3
+    },
+    {
+     "head": 4,
+     "own": false,
+     "prefers": 2
+    }
+   ],
+   "prefers_own": 2
+  }
+ },
+ "metric": "Spearman, on the reserved partition",
+ "over_all_three": {
+  "cells": 15,
+  "highest": 0.07281539101341605,
+  "lowest": 0.01450460863678027,
+  "mean": 0.03743265194548249,
+  "positive": 15,
+  "prefers_own": 7
+ },
+ "schema_version": "x20-own-column-v1",
+ "what_this_is": "the own-column preference with the row effect and the column effect removed from the five by five Spearman matrix, read in place of the count of heads that score highest on their own column",
+ "why_not_the_count": "a chance of one in five assumes the five columns are equally easy to predict. They are not: in prosody every head that misses prefers column 2"
+}

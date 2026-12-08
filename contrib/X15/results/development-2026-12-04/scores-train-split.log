@@ -1,0 +1,33 @@
+######## X15, P0 and P1 on the training partition ########
+start 2026-12-04T05:26:58-03:00
+
+CTC graph check ok: against torch 5.68e-14 over 12 sequences, 1.42e-14 on repeated tokens, batched against single 0.00e+00, and the 4 GOP-SF values are at or below zero (max -4.50e-01)
+100 of 2500 utterances, 154 s spent, 1.537 s each, 3690 s left
+200 of 2500 utterances, 308 s spent, 1.542 s each, 3547 s left
+300 of 2500 utterances, 560 s spent, 1.868 s each, 4109 s left
+400 of 2500 utterances, 962 s spent, 2.405 s each, 5051 s left
+500 of 2500 utterances, 1309 s spent, 2.618 s each, 5236 s left
+600 of 2500 utterances, 1551 s spent, 2.584 s each, 4910 s left
+700 of 2500 utterances, 1779 s spent, 2.541 s each, 4574 s left
+800 of 2500 utterances, 2044 s spent, 2.555 s each, 4344 s left
+900 of 2500 utterances, 2256 s spent, 2.507 s each, 4011 s left
+1000 of 2500 utterances, 2554 s spent, 2.554 s each, 3831 s left
+1100 of 2500 utterances, 2887 s spent, 2.625 s each, 3674 s left
+1200 of 2500 utterances, 3190 s spent, 2.658 s each, 3456 s left
+1300 of 2500 utterances, 3533 s spent, 2.717 s each, 3261 s left
+1400 of 2500 utterances, 3784 s spent, 2.703 s each, 2973 s left
+1500 of 2500 utterances, 3993 s spent, 2.662 s each, 2662 s left
+1600 of 2500 utterances, 4168 s spent, 2.605 s each, 2344 s left
+1700 of 2500 utterances, 4447 s spent, 2.616 s each, 2093 s left
+1800 of 2500 utterances, 4657 s spent, 2.587 s each, 1811 s left
+1900 of 2500 utterances, 4945 s spent, 2.603 s each, 1562 s left
+2000 of 2500 utterances, 5587 s spent, 2.793 s each, 1397 s left
+2100 of 2500 utterances, 6123 s spent, 2.916 s each, 1166 s left
+2200 of 2500 utterances, 6826 s spent, 3.103 s each, 931 s left
+2300 of 2500 utterances, 7637 s spent, 3.320 s each, 664 s left
+2400 of 2500 utterances, 8166 s spent, 3.403 s each, 340 s left
+phones scored 46694  skipped utterances 22
+9063 s over 2500 utterances, 3.625 s each
+written: <repo>/work/x15-products/train/segment_scores.json
+
+end 2026-12-04T07:58:03-03:00, python exited 0

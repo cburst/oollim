@@ -1,0 +1,62 @@
+{
+ "failed": [
+  4,
+  5,
+  6
+ ],
+ "predictions": [
+  {
+   "detail": "46 digest(s) compared, 0 differing",
+   "held": true,
+   "number": 1,
+   "statement": "every vector_sha256 matches its configuration 2 counterpart"
+  },
+  {
+   "detail": "[('b', 6.001190185546875), ('primary', 5.805469512939453)]",
+   "held": true,
+   "number": 2,
+   "statement": "A1 peaks at 120 s stay under 7.4506 GiB"
+  },
+  {
+   "detail": "[('b', 9.160118103027344), ('primary', 8.996253967285156)]",
+   "held": true,
+   "number": 3,
+   "statement": "A3 peaks at 120 s stay above 8.0 GiB"
+  },
+  {
+   "detail": "[('b', 8.240020751953125), ('no-ceiling', 7.708049774169922), ('primary', 8.227828979492188)]",
+   "held": false,
+   "number": 4,
+   "statement": "the release arm at 120 s stays above 8.0 GiB"
+  },
+  {
+   "detail": "46 pair(s) compared, 2 higher by more: [(('A3', ''), 90, 0.2839), (('A3', 'b'), 120, 0.146)]",
+   "held": false,
+   "number": 5,
+   "statement": "no peak reads higher than its counterpart by more than 0.1 GiB"
+  },
+  {
+   "detail": "46 rate(s) compared, 23 outside: [(('A0', ''), 15, 159.0, 140.58, 13.1), (('A0', ''), 45, 83.81, 97.17, -13.8), (('A0', ''), 60, 83.55, 95.27, -12.3), (('A0', ''), 90, 84.21, 99.31, -15.2), (('A0', ''), 120, 89.8, 102.19, -12.1), (('A0', 'b'), 30, 91.29, 103.58, -11.9), (('A0', 'b'), 45, 80.46, 94.84, -15.2), (('A0', 'b'), 60, 80.01, 92.25, -13.3), (('A0', 'b'), 90, 83.02, 95.31, -12.9), (('A0', 'b'), 120, 84.43, 100.36, -15.9), (('A0', 'no-ceiling'), 30, 90.6, 103.06, -12.1), (('A0', 'no-ceiling'), 45, 79.87, 93.74, -14.8), (('A0', 'no-ceiling'), 60, 76.37, 92.22, -17.2), (('A0', 'no-ceiling'), 90, 77.01, 95.49, -19.4), (('A1', ''), 45, 74.77, 86.33, -13.4), (('A1', ''), 60, 69.89, 81.73, -14.5), (('A1', ''), 90, 68.81, 79.1, -13.0), (('A1', ''), 120, 69.66, 78.77, -11.6), (('A1', 'b'), 45, 75.21, 84.29, -10.8), (('A1', 'b'), 60, 69.9, 80.01, -12.6), (('A1', 'b'), 90, 68.03, 77.23, -11.9), (('A1', 'b'), 120, 67.71, 75.44, -10.2), (('A3', ''), 90, 78.89, 89.26, -11.6)]",
+   "held": false,
+   "number": 6,
+   "statement": "every seconds_per_minute_of_audio is within 10 per cent"
+  },
+  {
+   "detail": "durations completed [15, 30, 45, 60], long durations completed []",
+   "held": true,
+   "number": 7,
+   "statement": "the A0-without-E1 arm again loses 90 s and 120 s"
+  }
+ ],
+ "schema_version": "x2-retake-verdict-v1",
+ "unpaired_arms": [
+  [
+   "A0",
+   "no-ceiling-swap-denied"
+  ],
+  [
+   "A0",
+   "no-ceiling-swap-denied-30s-redo"
+  ]
+ ]
+}

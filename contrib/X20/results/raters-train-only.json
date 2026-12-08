@@ -1,0 +1,237 @@
+{
+ "column_is_one_rater": "an inference stated in the card, not tested here",
+ "fits": [
+  {
+   "alpha": 10.0,
+   "blocks": [
+    "xeus",
+    "phoneticxeus",
+    "ipa"
+   ],
+   "construct": "accuracy",
+   "inner_spearman": 0.6429062451424435,
+   "target": "rater column 0"
+  },
+  {
+   "alpha": 10.0,
+   "blocks": [
+    "xeus",
+    "phoneticxeus",
+    "ipa"
+   ],
+   "construct": "accuracy",
+   "inner_spearman": 0.5274788873751082,
+   "target": "rater column 1"
+  },
+  {
+   "alpha": 10.0,
+   "blocks": [
+    "xeus",
+    "phoneticxeus",
+    "ipa"
+   ],
+   "construct": "accuracy",
+   "inner_spearman": 0.6458533755284744,
+   "target": "rater column 2"
+  },
+  {
+   "alpha": 10.0,
+   "blocks": [
+    "xeus",
+    "phoneticxeus",
+    "ipa"
+   ],
+   "construct": "accuracy",
+   "inner_spearman": 0.7127672313941835,
+   "target": "rater column 3"
+  },
+  {
+   "alpha": 10.0,
+   "blocks": [
+    "xeus",
+    "phoneticxeus",
+    "ipa"
+   ],
+   "construct": "accuracy",
+   "inner_spearman": 0.571721342171536,
+   "target": "rater column 4"
+  },
+  {
+   "alpha": 10.0,
+   "blocks": [
+    "xeus",
+    "phoneticxeus",
+    "ipa"
+   ],
+   "construct": "accuracy",
+   "inner_spearman": 0.7338449920489137,
+   "target": "mean of the five"
+  },
+  {
+   "alpha": 10.0,
+   "blocks": [
+    "xeus",
+    "phoneticxeus",
+    "ipa"
+   ],
+   "construct": "accuracy",
+   "inner_spearman": 0.6850261139266541,
+   "target": "median of the five"
+  },
+  {
+   "alpha": 10.0,
+   "blocks": [
+    "xeus",
+    "xlsr"
+   ],
+   "construct": "fluency",
+   "inner_spearman": 0.6631909018909445,
+   "target": "rater column 0"
+  },
+  {
+   "alpha": 10.0,
+   "blocks": [
+    "xeus",
+    "xlsr"
+   ],
+   "construct": "fluency",
+   "inner_spearman": 0.6560490484229439,
+   "target": "rater column 1"
+  },
+  {
+   "alpha": 10.0,
+   "blocks": [
+    "xeus",
+    "xlsr"
+   ],
+   "construct": "fluency",
+   "inner_spearman": 0.7614907189481388,
+   "target": "rater column 2"
+  },
+  {
+   "alpha": 10.0,
+   "blocks": [
+    "xeus",
+    "xlsr"
+   ],
+   "construct": "fluency",
+   "inner_spearman": 0.7425373332438098,
+   "target": "rater column 3"
+  },
+  {
+   "alpha": 10.0,
+   "blocks": [
+    "xeus",
+    "xlsr"
+   ],
+   "construct": "fluency",
+   "inner_spearman": 0.7278110486203718,
+   "target": "rater column 4"
+  },
+  {
+   "alpha": 10.0,
+   "blocks": [
+    "xeus",
+    "xlsr"
+   ],
+   "construct": "fluency",
+   "inner_spearman": 0.8428684124363073,
+   "target": "mean of the five"
+  },
+  {
+   "alpha": 10.0,
+   "blocks": [
+    "xeus",
+    "xlsr"
+   ],
+   "construct": "fluency",
+   "inner_spearman": 0.7750196604684308,
+   "target": "median of the five"
+  },
+  {
+   "alpha": 10.0,
+   "blocks": [
+    "xeus",
+    "xlsr"
+   ],
+   "construct": "prosody",
+   "inner_spearman": 0.6628167472632484,
+   "target": "rater column 0"
+  },
+  {
+   "alpha": 10.0,
+   "blocks": [
+    "xeus",
+    "xlsr"
+   ],
+   "construct": "prosody",
+   "inner_spearman": 0.6412290654441308,
+   "target": "rater column 1"
+  },
+  {
+   "alpha": 10.0,
+   "blocks": [
+    "xeus",
+    "xlsr"
+   ],
+   "construct": "prosody",
+   "inner_spearman": 0.7728386731601542,
+   "target": "rater column 2"
+  },
+  {
+   "alpha": 10.0,
+   "blocks": [
+    "xeus",
+    "xlsr"
+   ],
+   "construct": "prosody",
+   "inner_spearman": 0.7270730761058529,
+   "target": "rater column 3"
+  },
+  {
+   "alpha": 10.0,
+   "blocks": [
+    "xeus",
+    "xlsr"
+   ],
+   "construct": "prosody",
+   "inner_spearman": 0.6547231241504603,
+   "target": "rater column 4"
+  },
+  {
+   "alpha": 10.0,
+   "blocks": [
+    "xeus",
+    "xlsr"
+   ],
+   "construct": "prosody",
+   "inner_spearman": 0.839368231713933,
+   "target": "mean of the five"
+  },
+  {
+   "alpha": 10.0,
+   "blocks": [
+    "xeus",
+    "xlsr"
+   ],
+   "construct": "prosody",
+   "inner_spearman": 0.7715750973945638,
+   "target": "median of the five"
+  }
+ ],
+ "inner_folds": 5,
+ "schema_version": "x20-public-raters-v1",
+ "smoke_test": false,
+ "targets": [
+  "rater column 0",
+  "rater column 1",
+  "rater column 2",
+  "rater column 3",
+  "rater column 4",
+  "mean of the five",
+  "median of the five"
+ ],
+ "test": [],
+ "train_features_sha256": "d30d35164f91e7be0e51192bb02c7f0b95a72f86484725c7b01e7f539847f5ff",
+ "training_utterances": 2000
+}

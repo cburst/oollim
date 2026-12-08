@@ -1,0 +1,52 @@
+{
+ "dictionary": {
+  "distinct_words": 126052,
+  "path": "cmudict.dict",
+  "read_by": "pronunciation.text_reference.load_dictionary, the release function itself",
+  "sha256": "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22"
+ },
+ "draw": {
+  "fraction": 0.05,
+  "held_out": 6303,
+  "seed": 42,
+  "trained_on": 119749
+ },
+ "g1_model": {
+  "path": "g1-held-out.fst",
+  "sha256": "efa895f4b71489e9cd85d231d61d5e5bb16919380955213f549ffa0930d0a93f"
+ },
+ "g2p_en_would": {
+  "look_up_in_its_own_cmudict": 6131,
+  "predict": 172,
+  "resolve_as_a_homograph": 10,
+  "share_it_looks_up": 0.9727114072663811,
+  "share_it_predicts": 0.027288592733618913
+ },
+ "nltk_cmudict": {
+  "name": "cmudict",
+  "read": true,
+  "sha256": "cad209c39eb87677d64e93d97f8eed10b7e6f9bdd42de8e7ca8efc8e17d62e8a",
+  "what": "the copy of cmudict the NLTK data directory holds, which is what g2p_en reads and what this module does not pin"
+ },
+ "on_the_words_it_predicts": {
+  "G1": {
+   "phone_edits": 95,
+   "phone_error_rate": 0.08064516129032258,
+   "reference_phones": 1178,
+   "word_error_rate": 0.3372093023255814,
+   "words": 172,
+   "words_with_any_phone_wrong": 58
+  },
+  "G2": {
+   "phone_edits": 249,
+   "phone_error_rate": 0.21137521222410866,
+   "reference_phones": 1178,
+   "word_error_rate": 0.6395348837209303,
+   "words": 172,
+   "words_with_any_phone_wrong": 110
+  },
+  "G2_rate_over_G1_rate": 2.6210526315789475
+ },
+ "schema_version": 1,
+ "what_this_is": "the share of the G2 held-out rate that is a lookup in the NLTK cmudict corpus g2p_en downloads on first use, and both models read on the words it actually predicts"
+}

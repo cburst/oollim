@@ -1,0 +1,1339 @@
+{
+ "schema_version": "x2-equivalence-v1",
+ "label": "A3-test-partition-S1, reference group fixed on the whole sample, with the exact p",
+ "baseline": "<repo>/work/x2-products/test-equivalence-2026-12-05/stores/S1/A0",
+ "option": "<repo>/work/x2-products/test-equivalence-2026-12-05/stores/S1/A3",
+ "resamples": 2000,
+ "seed": 42,
+ "level": 0.9,
+ "margins": {
+  "spearman": 0.01,
+  "pearson": 0.01,
+  "mae": 0.08,
+  "signed_error": 0.04,
+  "csd": 0.04,
+  "smd": 0.05
+ },
+ "rule": "amendment 3: equivalent only when every measure passes in every group and construct, an intersection of tests, so no multiplicity adjustment applies",
+ "by_construct": {
+  "accuracy": {
+   "overall": {
+    "n": 2500,
+    "baseline": {
+     "pearson": 0.7165402964951864,
+     "spearman": 0.7047041235809854,
+     "mae": 0.784439399433136,
+     "signed_error": 0.06338807554244995,
+     "sd_human": 1.5385341968867627,
+     "sd_prediction": 1.0565750284793802,
+     "smd": 0.04803065459137566,
+     "n": 2500
+    },
+    "option": {
+     "pearson": 0.7162409914320573,
+     "spearman": 0.7025735999571827,
+     "mae": 0.7881378469467163,
+     "signed_error": 0.018154422187805174,
+     "sd_human": 1.5385341968867627,
+     "sd_prediction": 1.0011623731510906,
+     "smd": 0.013986861301098077,
+     "n": 2500
+    },
+    "measures": {
+     "spearman": {
+      "measure": "spearman",
+      "margin": 0.01,
+      "difference": -0.002130523623802727,
+      "low": -0.005655260508285681,
+      "high": 0.001342900734883573,
+      "verdict": "equivalent",
+      "excludes_zero": false,
+      "nan_resamples": 0
+     },
+     "pearson": {
+      "measure": "pearson",
+      "margin": 0.01,
+      "difference": -0.0002993050631290295,
+      "low": -0.0032286523246460312,
+      "high": 0.002517042333055619,
+      "verdict": "equivalent",
+      "excludes_zero": false,
+      "nan_resamples": 0
+     },
+     "mae": {
+      "measure": "mae",
+      "margin": 0.08,
+      "difference": 0.003698447513580283,
+      "low": -0.002553494987487837,
+      "high": 0.009936882138252234,
+      "verdict": "equivalent",
+      "excludes_zero": false,
+      "nan_resamples": 0
+     },
+     "signed_error": {
+      "measure": "signed_error",
+      "margin": 0.04,
+      "difference": -0.04523365335464477,
+      "low": -0.05448183355808258,
+      "high": -0.03546247615337373,
+      "verdict": "not shown, and excludes zero",
+      "excludes_zero": true,
+      "nan_resamples": 0
+     },
+     "smd": {
+      "measure": "smd",
+      "margin": 0.05,
+      "difference": -0.03404379329027758,
+      "low": -0.04394983468350859,
+      "high": -0.02523731042849139,
+      "verdict": "equivalent",
+      "excludes_zero": true,
+      "nan_resamples": 0
+     }
+    }
+   },
+   "by_group": {
+    "age": {
+     "under 18": {
+      "n": 1280,
+      "baseline": {
+       "pearson": 0.4631850329582059,
+       "spearman": 0.4787662219725405,
+       "mae": 0.7536671176552773,
+       "signed_error": -0.07837505117058755,
+       "sd_human": 1.1515551808059261,
+       "sd_prediction": 0.7348913440905144,
+       "smd": -0.08113723177323857,
+       "n": 1280
+      },
+      "option": {
+       "pearson": 0.4621710187418623,
+       "spearman": 0.4717281627379078,
+       "mae": 0.7556815907359123,
+       "signed_error": -0.12153282091021538,
+       "sd_human": 1.1515551808059261,
+       "sd_prediction": 0.6951247125971147,
+       "smd": -0.12777796317586268,
+       "n": 1280
+      },
+      "measures": {
+       "spearman": {
+        "measure": "spearman",
+        "margin": 0.01,
+        "difference": -0.007038059234632688,
+        "low": -0.015153204453963507,
+        "high": 0.0007296797277137749,
+        "verdict": "not shown",
+        "excludes_zero": false,
+        "nan_resamples": 0
+       },
+       "pearson": {
+        "measure": "pearson",
+        "margin": 0.01,
+        "difference": -0.0010140142163436172,
+        "low": -0.009588081274126704,
+        "high": 0.00582529710825701,
+        "verdict": "equivalent",
+        "excludes_zero": false,
+        "nan_resamples": 0
+       },
+       "mae": {
+        "measure": "mae",
+        "margin": 0.08,
+        "difference": 0.002014473080635071,
+        "low": -0.005767455603927291,
+        "high": 0.009782510269433265,
+        "verdict": "equivalent",
+        "excludes_zero": false,
+        "nan_resamples": 0
+       },
+       "signed_error": {
+        "measure": "signed_error",
+        "margin": 0.04,
+        "difference": -0.04315776973962783,
+        "low": -0.05393179912120104,
+        "high": -0.032058511432260274,
+        "verdict": "not shown, and excludes zero",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       },
+       "smd": {
+        "measure": "smd",
+        "margin": 0.05,
+        "difference": -0.046640731402624105,
+        "low": -0.06303692944707845,
+        "high": -0.03380560185649774,
+        "verdict": "not shown, and excludes zero",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       }
+      }
+     },
+     "18 and over": {
+      "n": 1220,
+      "baseline": {
+       "pearson": 0.8097455244599255,
+       "spearman": 0.822658561103307,
+       "mae": 0.8167250721181025,
+       "signed_error": 0.2121231593069483,
+       "sd_human": 1.8320394179270467,
+       "sd_prediction": 1.3070859481916481,
+       "smd": 0.13329692447086394,
+       "n": 1220
+      },
+      "option": {
+       "pearson": 0.8087829098524236,
+       "spearman": 0.8213912706096704,
+       "mae": 0.8221903124793631,
+       "signed_error": 0.16471152970048247,
+       "sd_human": 1.8320394179270467,
+       "sd_prediction": 1.2384138753464424,
+       "smd": 0.10533747649494406,
+       "n": 1220
+      },
+      "measures": {
+       "spearman": {
+        "measure": "spearman",
+        "margin": 0.01,
+        "difference": -0.001267290493636608,
+        "low": -0.004480319058626408,
+        "high": 0.002276687649245861,
+        "verdict": "equivalent",
+        "excludes_zero": false,
+        "nan_resamples": 0
+       },
+       "pearson": {
+        "measure": "pearson",
+        "margin": 0.01,
+        "difference": -0.0009626146075019104,
+        "low": -0.0035439920709362752,
+        "high": 0.0013238822707075488,
+        "verdict": "equivalent",
+        "excludes_zero": false,
+        "nan_resamples": 0
+       },
+       "mae": {
+        "measure": "mae",
+        "margin": 0.08,
+        "difference": 0.005465240361260615,
+        "low": -0.004284404398965053,
+        "high": 0.015024971619981252,
+        "verdict": "equivalent",
+        "excludes_zero": false,
+        "nan_resamples": 0
+       },
+       "signed_error": {
+        "measure": "signed_error",
+        "margin": 0.04,
+        "difference": -0.04741162960646583,
+        "low": -0.06263302514787582,
+        "high": -0.03078674356468388,
+        "verdict": "not shown, and excludes zero",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       },
+       "smd": {
+        "measure": "smd",
+        "margin": 0.05,
+        "difference": -0.027959447975919885,
+        "low": -0.04210829997370299,
+        "high": -0.015794499607782637,
+        "verdict": "equivalent",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       }
+      }
+     },
+     "csd_change": {
+      "measure": "csd",
+      "margin": 0.04,
+      "difference": -0.020778533686184097,
+      "low": -0.03357304308602678,
+      "high": -0.007448388577353174,
+      "verdict": "equivalent",
+      "excludes_zero": true,
+      "nan_resamples": 0,
+      "reference_group": "under 18",
+      "coefficient_group": "18 and over",
+      "baseline_coefficient": 0.08686472470408013,
+      "option_coefficient": 0.06608619101789603,
+      "what_a_positive_change_means": "the option scores the coefficient group further above its human score, relative to the reference group, than the baseline does. Whether that WIDENS a gap or closes one depends on the sign of baseline_coefficient, which is recorded beside it",
+      "p": 0.0079960019990005,
+      "p_usable": 2000,
+      "p_is": "twice the share of resamples on the far side of zero, with the usual plus one on both parts, capped at 1, and exactly 1 when the point is 0"
+     }
+    },
+    "gender": {
+     "f": {
+      "n": 1160,
+      "baseline": {
+       "pearson": 0.7510336335671344,
+       "spearman": 0.7441488122407687,
+       "mae": 0.7816529995408551,
+       "signed_error": 0.1241724353412102,
+       "sd_human": 1.6062137141773993,
+       "sd_prediction": 1.1724143381926004,
+       "smd": 0.08830709975582915,
+       "n": 1160
+      },
+      "option": {
+       "pearson": 0.7504602519534584,
+       "spearman": 0.7417186582513475,
+       "mae": 0.7828598930917937,
+       "signed_error": 0.07383963362923984,
+       "sd_human": 1.6062137141773993,
+       "sd_prediction": 1.1059922616677658,
+       "smd": 0.05354677210327122,
+       "n": 1160
+      },
+      "measures": {
+       "spearman": {
+        "measure": "spearman",
+        "margin": 0.01,
+        "difference": -0.0024301539894211466,
+        "low": -0.007522022825261471,
+        "high": 0.0018484384546906647,
+        "verdict": "equivalent",
+        "excludes_zero": false,
+        "nan_resamples": 0
+       },
+       "pearson": {
+        "measure": "pearson",
+        "margin": 0.01,
+        "difference": -0.0005733816136759273,
+        "low": -0.004288881034384073,
+        "high": 0.002292340333789805,
+        "verdict": "equivalent",
+        "excludes_zero": false,
+        "nan_resamples": 0
+       },
+       "mae": {
+        "measure": "mae",
+        "margin": 0.08,
+        "difference": 0.0012068935509386147,
+        "low": -0.007071197372058358,
+        "high": 0.009234083962851613,
+        "verdict": "equivalent",
+        "excludes_zero": false,
+        "nan_resamples": 0
+       },
+       "signed_error": {
+        "measure": "signed_error",
+        "margin": 0.04,
+        "difference": -0.050332801711970354,
+        "low": -0.06585114533531254,
+        "high": -0.03393687225621321,
+        "verdict": "not shown, and excludes zero",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       },
+       "smd": {
+        "measure": "smd",
+        "margin": 0.05,
+        "difference": -0.03476032765255793,
+        "low": -0.051586178606424726,
+        "high": -0.021237700794566675,
+        "verdict": "not shown, and excludes zero",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       }
+      }
+     },
+     "m": {
+      "n": 1340,
+      "baseline": {
+       "pearson": 0.6783743195728502,
+       "spearman": 0.6621503736516217,
+       "mae": 0.7868515068025731,
+       "signed_error": 0.010768779000239585,
+       "sd_human": 1.4721972758168533,
+       "sd_prediction": 0.943801055613394,
+       "smd": 0.008708709979531166,
+       "n": 1340
+      },
+      "option": {
+       "pearson": 0.6778124921904419,
+       "spearman": 0.6597474350310965,
+       "mae": 0.7927068219256045,
+       "signed_error": -0.03005068622418304,
+       "sd_human": 1.4721972758168533,
+       "sd_prediction": 0.8990010162245937,
+       "smd": -0.02463681019655158,
+       "n": 1340
+      },
+      "measures": {
+       "spearman": {
+        "measure": "spearman",
+        "margin": 0.01,
+        "difference": -0.002402938620525208,
+        "low": -0.008092047758947684,
+        "high": 0.0036230631512137114,
+        "verdict": "equivalent",
+        "excludes_zero": false,
+        "nan_resamples": 0
+       },
+       "pearson": {
+        "measure": "pearson",
+        "margin": 0.01,
+        "difference": -0.0005618273824082864,
+        "low": -0.005585525347488757,
+        "high": 0.004676045381579768,
+        "verdict": "equivalent",
+        "excludes_zero": false,
+        "nan_resamples": 0
+       },
+       "mae": {
+        "measure": "mae",
+        "margin": 0.08,
+        "difference": 0.0058553151230313905,
+        "low": -0.003375607319732238,
+        "high": 0.014491231708384303,
+        "verdict": "equivalent",
+        "excludes_zero": false,
+        "nan_resamples": 0
+       },
+       "signed_error": {
+        "measure": "signed_error",
+        "margin": 0.04,
+        "difference": -0.040819465224422626,
+        "low": -0.05211815383896901,
+        "high": -0.029459836910020062,
+        "verdict": "not shown, and excludes zero",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       },
+       "smd": {
+        "measure": "smd",
+        "margin": 0.05,
+        "difference": -0.03334552017608275,
+        "low": -0.04772300662795262,
+        "high": -0.022456247932451868,
+        "verdict": "equivalent",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       }
+      }
+     },
+     "csd_change": {
+      "measure": "csd",
+      "margin": 0.04,
+      "difference": -0.015181793772422125,
+      "low": -0.029131076465811256,
+      "high": -0.0008419816097039241,
+      "verdict": "equivalent",
+      "excludes_zero": true,
+      "nan_resamples": 0,
+      "reference_group": "m",
+      "coefficient_group": "f",
+      "baseline_coefficient": 0.02364897622926776,
+      "option_coefficient": 0.008467182456845634,
+      "what_a_positive_change_means": "the option scores the coefficient group further above its human score, relative to the reference group, than the baseline does. Whether that WIDENS a gap or closes one depends on the sign of baseline_coefficient, which is recorded beside it",
+      "p": 0.08295852073963018,
+      "p_usable": 2000,
+      "p_is": "twice the share of resamples on the far side of zero, with the usual plus one on both parts, capped at 1, and exactly 1 when the point is 0"
+     }
+    }
+   }
+  },
+  "fluency": {
+   "overall": {
+    "n": 2500,
+    "baseline": {
+     "pearson": 0.7881997051361302,
+     "spearman": 0.7882356895831123,
+     "mae": 0.6207347717285157,
+     "signed_error": 0.0037913162231445314,
+     "sd_human": 1.4253015238094393,
+     "sd_prediction": 1.1086113732090743,
+     "smd": 0.002969358703944165,
+     "n": 2500
+    },
+    "option": {
+     "pearson": 0.7828413113675863,
+     "spearman": 0.7777234359353149,
+     "mae": 0.6358331821441651,
+     "signed_error": 0.11549650421142578,
+     "sd_human": 1.4253015238094393,
+     "sd_prediction": 1.047090069841472,
+     "smd": 0.09235462590733791,
+     "n": 2500
+    },
+    "measures": {
+     "spearman": {
+      "measure": "spearman",
+      "margin": 0.01,
+      "difference": -0.010512253647797398,
+      "low": -0.01521125661726951,
+      "high": -0.00612028651545346,
+      "verdict": "not shown, and excludes zero",
+      "excludes_zero": true,
+      "nan_resamples": 0
+     },
+     "pearson": {
+      "measure": "pearson",
+      "margin": 0.01,
+      "difference": -0.0053583937685439675,
+      "low": -0.009316278440123716,
+      "high": -0.001808997638537258,
+      "verdict": "equivalent",
+      "excludes_zero": true,
+      "nan_resamples": 0
+     },
+     "mae": {
+      "measure": "mae",
+      "margin": 0.08,
+      "difference": 0.01509841041564941,
+      "low": 0.005511629991531352,
+      "high": 0.02587467048645025,
+      "verdict": "equivalent",
+      "excludes_zero": true,
+      "nan_resamples": 0
+     },
+     "signed_error": {
+      "measure": "signed_error",
+      "margin": 0.04,
+      "difference": 0.11170518798828125,
+      "low": 0.10023276914596559,
+      "high": 0.12356863130569457,
+      "verdict": "not shown, and excludes zero",
+      "excludes_zero": true,
+      "nan_resamples": 0
+     },
+     "smd": {
+      "measure": "smd",
+      "margin": 0.05,
+      "difference": 0.08938526720339374,
+      "low": 0.08028918330106351,
+      "high": 0.10000563155836488,
+      "verdict": "not shown, and excludes zero",
+      "excludes_zero": true,
+      "nan_resamples": 0
+     }
+    }
+   },
+   "by_group": {
+    "age": {
+     "under 18": {
+      "n": 1280,
+      "baseline": {
+       "pearson": 0.571562805730562,
+       "spearman": 0.5995502343338047,
+       "mae": 0.6155089661478996,
+       "signed_error": -0.017182374000549318,
+       "sd_human": 1.1421580536626796,
+       "sd_prediction": 0.7570276716734122,
+       "smd": -0.01773351337429432,
+       "n": 1280
+      },
+      "option": {
+       "pearson": 0.5671876330887228,
+       "spearman": 0.5873691405475903,
+       "mae": 0.6194966122508049,
+       "signed_error": 0.096541029214859,
+       "sd_human": 1.1421580536626796,
+       "sd_prediction": 0.7221314410744386,
+       "smd": 0.10103612323032982,
+       "n": 1280
+      },
+      "measures": {
+       "spearman": {
+        "measure": "spearman",
+        "margin": 0.01,
+        "difference": -0.012181093786214459,
+        "low": -0.021679573776649835,
+        "high": -0.0025995067466384647,
+        "verdict": "not shown, and excludes zero",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       },
+       "pearson": {
+        "measure": "pearson",
+        "margin": 0.01,
+        "difference": -0.004375172641839176,
+        "low": -0.016422263995084205,
+        "high": 0.00456882459113415,
+        "verdict": "not shown",
+        "excludes_zero": false,
+        "nan_resamples": 0
+       },
+       "mae": {
+        "measure": "mae",
+        "margin": 0.08,
+        "difference": 0.003987646102905251,
+        "low": -0.007162999622523765,
+        "high": 0.015307347308844328,
+        "verdict": "equivalent",
+        "excludes_zero": false,
+        "nan_resamples": 0
+       },
+       "signed_error": {
+        "measure": "signed_error",
+        "margin": 0.04,
+        "difference": 0.11372340321540833,
+        "low": 0.10192322727292775,
+        "high": 0.1253002688102424,
+        "verdict": "not shown, and excludes zero",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       },
+       "smd": {
+        "measure": "smd",
+        "margin": 0.05,
+        "difference": 0.11876963660462414,
+        "low": 0.09734814804516337,
+        "high": 0.1458172192764688,
+        "verdict": "not shown, and excludes zero",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       }
+      }
+     },
+     "18 and over": {
+      "n": 1220,
+      "baseline": {
+       "pearson": 0.8778014628520842,
+       "spearman": 0.8714848239047057,
+       "mae": 0.6262175841409652,
+       "signed_error": 0.025796499408659388,
+       "sd_human": 1.6663026046160454,
+       "sd_prediction": 1.380768358556028,
+       "smd": 0.01685814265158485,
+       "n": 1220
+      },
+      "option": {
+       "pearson": 0.8724319698397247,
+       "spearman": 0.8643644936640535,
+       "mae": 0.6529731899011331,
+       "signed_error": 0.13538421568323356,
+       "sd_human": 1.6663026046160454,
+       "sd_prediction": 1.2992881021581255,
+       "smd": 0.0906121033944348,
+       "n": 1220
+      },
+      "measures": {
+       "spearman": {
+        "measure": "spearman",
+        "margin": 0.01,
+        "difference": -0.007120330240652173,
+        "low": -0.012078187365503564,
+        "high": -0.003145965526506822,
+        "verdict": "not shown, and excludes zero",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       },
+       "pearson": {
+        "measure": "pearson",
+        "margin": 0.01,
+        "difference": -0.00536949301235945,
+        "low": -0.009158573567574718,
+        "high": -0.0017546970147589056,
+        "verdict": "equivalent",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       },
+       "mae": {
+        "measure": "mae",
+        "margin": 0.08,
+        "difference": 0.02675560576016789,
+        "low": 0.009906481484897728,
+        "high": 0.04392275223966506,
+        "verdict": "equivalent",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       },
+       "signed_error": {
+        "measure": "signed_error",
+        "margin": 0.04,
+        "difference": 0.10958771627457417,
+        "low": 0.08938570378256624,
+        "high": 0.13106712593406927,
+        "verdict": "not shown, and excludes zero",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       },
+       "smd": {
+        "measure": "smd",
+        "margin": 0.05,
+        "difference": 0.07375396074284996,
+        "low": 0.06270847330652214,
+        "high": 0.08683539922451465,
+        "verdict": "not shown, and excludes zero",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       }
+      }
+     },
+     "csd_change": {
+      "measure": "csd",
+      "margin": 0.04,
+      "difference": -0.020393323885541825,
+      "low": -0.036921430201892445,
+      "high": -0.0046320609411020465,
+      "verdict": "equivalent",
+      "excludes_zero": true,
+      "nan_resamples": 0,
+      "reference_group": "under 18",
+      "coefficient_group": "18 and over",
+      "baseline_coefficient": 0.07819311377294191,
+      "option_coefficient": 0.05779978988740009,
+      "what_a_positive_change_means": "the option scores the coefficient group further above its human score, relative to the reference group, than the baseline does. Whether that WIDENS a gap or closes one depends on the sign of baseline_coefficient, which is recorded beside it",
+      "p": 0.031984007996002,
+      "p_usable": 2000,
+      "p_is": "twice the share of resamples on the far side of zero, with the usual plus one on both parts, capped at 1, and exactly 1 when the point is 0"
+     }
+    },
+    "gender": {
+     "f": {
+      "n": 1160,
+      "baseline": {
+       "pearson": 0.8450198174639018,
+       "spearman": 0.8213903718318231,
+       "mae": 0.5799190767880144,
+       "signed_error": 0.02554191720896754,
+       "sd_human": 1.411522350783535,
+       "sd_prediction": 1.174408007714612,
+       "smd": 0.019672002330379985,
+       "n": 1160
+      },
+      "option": {
+       "pearson": 0.8390779016427327,
+       "spearman": 0.8102895864704267,
+       "mae": 0.6014633540449471,
+       "signed_error": 0.1345893070615571,
+       "sd_human": 1.411522350783535,
+       "sd_prediction": 1.1153808339645315,
+       "smd": 0.10580100151975043,
+       "n": 1160
+      },
+      "measures": {
+       "spearman": {
+        "measure": "spearman",
+        "margin": 0.01,
+        "difference": -0.01110078536139636,
+        "low": -0.0183785691881869,
+        "high": -0.0050501957955970634,
+        "verdict": "not shown, and excludes zero",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       },
+       "pearson": {
+        "measure": "pearson",
+        "margin": 0.01,
+        "difference": -0.005941915821169097,
+        "low": -0.011254806128569222,
+        "high": -0.0015546026038510369,
+        "verdict": "not shown, and excludes zero",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       },
+       "mae": {
+        "measure": "mae",
+        "margin": 0.08,
+        "difference": 0.021544277256932753,
+        "low": 0.007659500631792815,
+        "high": 0.03449577089013725,
+        "verdict": "equivalent",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       },
+       "signed_error": {
+        "measure": "signed_error",
+        "margin": 0.04,
+        "difference": 0.10904738985258958,
+        "low": 0.0920115602016449,
+        "high": 0.12637578088661722,
+        "verdict": "not shown, and excludes zero",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       },
+       "smd": {
+        "measure": "smd",
+        "margin": 0.05,
+        "difference": 0.08612899918937045,
+        "low": 0.07583491776146692,
+        "high": 0.09911584602109882,
+        "verdict": "not shown, and excludes zero",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       }
+      }
+     },
+     "m": {
+      "n": 1340,
+      "baseline": {
+       "pearson": 0.7373816329404042,
+       "spearman": 0.7558520310152483,
+       "mae": 0.6560677613785018,
+       "signed_error": -0.015037562242194788,
+       "sd_human": 1.4369146177315428,
+       "sd_prediction": 1.048608625864993,
+       "smd": -0.011955103997156942,
+       "n": 1340
+      },
+      "option": {
+       "pearson": 0.7324798529121218,
+       "spearman": 0.744877481697482,
+       "mae": 0.665586167662891,
+       "signed_error": 0.09896840622175986,
+       "sd_human": 1.4369146177315428,
+       "sd_prediction": 0.9843379977154046,
+       "smd": 0.08035801525193326,
+       "n": 1340
+      },
+      "measures": {
+       "spearman": {
+        "measure": "spearman",
+        "margin": 0.01,
+        "difference": -0.010974549317766313,
+        "low": -0.01804606931342682,
+        "high": -0.004503708246860372,
+        "verdict": "not shown, and excludes zero",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       },
+       "pearson": {
+        "measure": "pearson",
+        "margin": 0.01,
+        "difference": -0.004901780028282343,
+        "low": -0.012007624006209767,
+        "high": 0.0010255416955093355,
+        "verdict": "not shown",
+        "excludes_zero": false,
+        "nan_resamples": 0
+       },
+       "mae": {
+        "measure": "mae",
+        "margin": 0.08,
+        "difference": 0.00951840628438927,
+        "low": -0.0036832941823931385,
+        "high": 0.02449759358790389,
+        "verdict": "equivalent",
+        "excludes_zero": false,
+        "nan_resamples": 0
+       },
+       "signed_error": {
+        "measure": "signed_error",
+        "margin": 0.04,
+        "difference": 0.11400596846395464,
+        "low": 0.09877227941555765,
+        "high": 0.12982983078529584,
+        "verdict": "not shown, and excludes zero",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       },
+       "smd": {
+        "measure": "smd",
+        "margin": 0.05,
+        "difference": 0.09231311924909019,
+        "low": 0.07906662580275993,
+        "high": 0.11001786429032094,
+        "verdict": "not shown, and excludes zero",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       }
+      }
+     },
+     "csd_change": {
+      "measure": "csd",
+      "margin": 0.04,
+      "difference": -0.010718175914976591,
+      "low": -0.02381335917838752,
+      "high": 0.004293657558775796,
+      "verdict": "equivalent",
+      "excludes_zero": false,
+      "nan_resamples": 0,
+      "reference_group": "m",
+      "coefficient_group": "f",
+      "baseline_coefficient": 0.056333727992142535,
+      "option_coefficient": 0.045615552077165944,
+      "what_a_positive_change_means": "the option scores the coefficient group further above its human score, relative to the reference group, than the baseline does. Whether that WIDENS a gap or closes one depends on the sign of baseline_coefficient, which is recorded beside it",
+      "p": 0.2518740629685157,
+      "p_usable": 2000,
+      "p_is": "twice the share of resamples on the far side of zero, with the usual plus one on both parts, capped at 1, and exactly 1 when the point is 0"
+     }
+    }
+   }
+  },
+  "prosody": {
+   "overall": {
+    "n": 2500,
+    "baseline": {
+     "pearson": 0.7887406101540467,
+     "spearman": 0.7859027986607281,
+     "mae": 0.6319392112731934,
+     "signed_error": 0.04402020263671875,
+     "sd_human": 1.433464114565516,
+     "sd_prediction": 1.056367263132085,
+     "smd": 0.034961280011365864,
+     "n": 2500
+    },
+    "option": {
+     "pearson": 0.7824718623486798,
+     "spearman": 0.775110090989061,
+     "mae": 0.6467573677062989,
+     "signed_error": 0.09961394653320313,
+     "sd_human": 1.433464114565516,
+     "sd_prediction": 1.0254362334698186,
+     "smd": 0.07993016897005947,
+     "n": 2500
+    },
+    "measures": {
+     "spearman": {
+      "measure": "spearman",
+      "margin": 0.01,
+      "difference": -0.010792707671667068,
+      "low": -0.015618495999565085,
+      "high": -0.006098638269538781,
+      "verdict": "not shown, and excludes zero",
+      "excludes_zero": true,
+      "nan_resamples": 0
+     },
+     "pearson": {
+      "measure": "pearson",
+      "margin": 0.01,
+      "difference": -0.006268747805366903,
+      "low": -0.010495056659115222,
+      "high": -0.0026809280354966104,
+      "verdict": "not shown, and excludes zero",
+      "excludes_zero": true,
+      "nan_resamples": 0
+     },
+     "mae": {
+      "measure": "mae",
+      "margin": 0.08,
+      "difference": 0.014818156433105467,
+      "low": 0.007908066062927254,
+      "high": 0.02178549338340755,
+      "verdict": "equivalent",
+      "excludes_zero": true,
+      "nan_resamples": 0
+     },
+     "signed_error": {
+      "measure": "signed_error",
+      "margin": 0.04,
+      "difference": 0.05559374389648438,
+      "low": 0.04671881233215332,
+      "high": 0.0648641042804718,
+      "verdict": "not shown, and excludes zero",
+      "excludes_zero": true,
+      "nan_resamples": 0
+     },
+     "smd": {
+      "measure": "smd",
+      "margin": 0.05,
+      "difference": 0.04496888895869361,
+      "low": 0.0381984451774033,
+      "high": 0.052760192551236464,
+      "verdict": "not shown, and excludes zero",
+      "excludes_zero": true,
+      "nan_resamples": 0
+     }
+    }
+   },
+   "by_group": {
+    "age": {
+     "under 18": {
+      "n": 1280,
+      "baseline": {
+       "pearson": 0.6029901617675832,
+       "spearman": 0.6216032697953906,
+       "mae": 0.6020005080848932,
+       "signed_error": -0.01957373581826687,
+       "sd_human": 1.1417320041550743,
+       "sd_prediction": 0.706364803605083,
+       "smd": -0.02061819759975261,
+       "n": 1280
+      },
+      "option": {
+       "pearson": 0.595685484812634,
+       "spearman": 0.6044816492052558,
+       "mae": 0.6077538739889861,
+       "signed_error": 0.030283681675791742,
+       "sd_human": 1.1417320041550743,
+       "sd_prediction": 0.6954266535608948,
+       "smd": 0.032036179121095604,
+       "n": 1280
+      },
+      "measures": {
+       "spearman": {
+        "measure": "spearman",
+        "margin": 0.01,
+        "difference": -0.01712162059013478,
+        "low": -0.02721867286207489,
+        "high": -0.0072291229297536085,
+        "verdict": "not shown, and excludes zero",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       },
+       "pearson": {
+        "measure": "pearson",
+        "margin": 0.01,
+        "difference": -0.007304676954949296,
+        "low": -0.019065149653019746,
+        "high": 0.0006138054131386171,
+        "verdict": "not shown",
+        "excludes_zero": false,
+        "nan_resamples": 0
+       },
+       "mae": {
+        "measure": "mae",
+        "margin": 0.08,
+        "difference": 0.005753365904092811,
+        "low": -0.0017780944146216348,
+        "high": 0.013247232045978241,
+        "verdict": "equivalent",
+        "excludes_zero": false,
+        "nan_resamples": 0
+       },
+       "signed_error": {
+        "measure": "signed_error",
+        "margin": 0.04,
+        "difference": 0.049857417494058615,
+        "low": 0.039306853413581845,
+        "high": 0.060036712829023606,
+        "verdict": "not shown, and excludes zero",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       },
+       "smd": {
+        "measure": "smd",
+        "margin": 0.05,
+        "difference": 0.05265437672084822,
+        "low": 0.03840633948102738,
+        "high": 0.06916449027301172,
+        "verdict": "not shown, and excludes zero",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       }
+      }
+     },
+     "18 and over": {
+      "n": 1220,
+      "baseline": {
+       "pearson": 0.8649171958407191,
+       "spearman": 0.8488995721327869,
+       "mae": 0.6633503097002623,
+       "signed_error": 0.11074171183539219,
+       "sd_human": 1.6765226984355242,
+       "sd_prediction": 1.3250825463122198,
+       "smd": 0.07328769626704046,
+       "n": 1220
+      },
+      "option": {
+       "pearson": 0.8596261453025673,
+       "spearman": 0.8444623492175853,
+       "mae": 0.6876790660326598,
+       "signed_error": 0.17235389654753638,
+       "sd_human": 1.6765226984355242,
+       "sd_prediction": 1.28116664688564,
+       "smd": 0.11551884874722941,
+       "n": 1220
+      },
+      "measures": {
+       "spearman": {
+        "measure": "spearman",
+        "margin": 0.01,
+        "difference": -0.004437222915201544,
+        "low": -0.009432682638511037,
+        "high": 0.0002843301602127421,
+        "verdict": "equivalent",
+        "excludes_zero": false,
+        "nan_resamples": 0
+       },
+       "pearson": {
+        "measure": "pearson",
+        "margin": 0.01,
+        "difference": -0.00529105053815182,
+        "low": -0.009134713815029366,
+        "high": -0.0019157076222172168,
+        "verdict": "equivalent",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       },
+       "mae": {
+        "measure": "mae",
+        "margin": 0.08,
+        "difference": 0.024328756332397505,
+        "low": 0.012766807978270534,
+        "high": 0.036005577161663825,
+        "verdict": "equivalent",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       },
+       "signed_error": {
+        "measure": "signed_error",
+        "margin": 0.04,
+        "difference": 0.06161218471214419,
+        "low": 0.04711967970504137,
+        "high": 0.07661873053331844,
+        "verdict": "not shown, and excludes zero",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       },
+       "smd": {
+        "measure": "smd",
+        "margin": 0.05,
+        "difference": 0.04223115248018895,
+        "low": 0.03364888233308263,
+        "high": 0.052169148342374516,
+        "verdict": "not shown, and excludes zero",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       }
+      }
+     },
+     "csd_change": {
+      "measure": "csd",
+      "margin": 0.04,
+      "difference": 0.0012026372051110457,
+      "low": -0.015442855230546915,
+      "high": 0.017346119175551067,
+      "verdict": "equivalent",
+      "excludes_zero": false,
+      "nan_resamples": 0,
+      "reference_group": "under 18",
+      "coefficient_group": "18 and over",
+      "baseline_coefficient": 0.13018533374477226,
+      "option_coefficient": 0.1313879709498833,
+      "what_a_positive_change_means": "the option scores the coefficient group further above its human score, relative to the reference group, than the baseline does. Whether that WIDENS a gap or closes one depends on the sign of baseline_coefficient, which is recorded beside it",
+      "p": 0.9165417291354323,
+      "p_usable": 2000,
+      "p_is": "twice the share of resamples on the far side of zero, with the usual plus one on both parts, capped at 1, and exactly 1 when the point is 0"
+     }
+    },
+    "gender": {
+     "f": {
+      "n": 1160,
+      "baseline": {
+       "pearson": 0.84352430972325,
+       "spearman": 0.8199213971895961,
+       "mae": 0.5970342282591194,
+       "signed_error": 0.09777271007669383,
+       "sd_human": 1.4323529179073238,
+       "sd_prediction": 1.1337304906604309,
+       "smd": 0.07569302612678651,
+       "n": 1160
+      },
+      "option": {
+       "pearson": 0.8380924617126778,
+       "spearman": 0.812533980562606,
+       "mae": 0.6114408608140617,
+       "signed_error": 0.15075482828863737,
+       "sd_human": 1.4323529179073238,
+       "sd_prediction": 1.104812454666293,
+       "smd": 0.11785914671079671,
+       "n": 1160
+      },
+      "measures": {
+       "spearman": {
+        "measure": "spearman",
+        "margin": 0.01,
+        "difference": -0.007387416626990162,
+        "low": -0.014860081892212825,
+        "high": -0.000932611137710283,
+        "verdict": "not shown, and excludes zero",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       },
+       "pearson": {
+        "measure": "pearson",
+        "margin": 0.01,
+        "difference": -0.005431848010572171,
+        "low": -0.010390763712083962,
+        "high": -0.0015724325267846566,
+        "verdict": "not shown, and excludes zero",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       },
+       "mae": {
+        "measure": "mae",
+        "margin": 0.08,
+        "difference": 0.014406632554942234,
+        "low": 0.004488321049460135,
+        "high": 0.02437348565150958,
+        "verdict": "equivalent",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       },
+       "signed_error": {
+        "measure": "signed_error",
+        "margin": 0.04,
+        "difference": 0.05298211821194354,
+        "low": 0.04049165565392067,
+        "high": 0.0650068019381885,
+        "verdict": "not shown, and excludes zero",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       },
+       "smd": {
+        "measure": "smd",
+        "margin": 0.05,
+        "difference": 0.0421661205840102,
+        "low": 0.03369386044700435,
+        "high": 0.05132082627750711,
+        "verdict": "not shown, and excludes zero",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       }
+      }
+     },
+     "m": {
+      "n": 1340,
+      "baseline": {
+       "pearson": 0.7393454569854384,
+       "spearman": 0.7501700351239039,
+       "mae": 0.6621554652256753,
+       "signed_error": -0.0025118187292298274,
+       "sd_human": 1.4338341670738708,
+       "sd_prediction": 0.984863678606222,
+       "smd": -0.0020421166016255554,
+       "n": 1340
+      },
+      "option": {
+       "pearson": 0.7320947231417597,
+       "spearman": 0.7360021237016141,
+       "mae": 0.6773298662100266,
+       "signed_error": 0.05534273546133468,
+       "sd_human": 1.4338341670738708,
+       "sd_prediction": 0.9517759152466385,
+       "smd": 0.04547794666848852,
+       "n": 1340
+      },
+      "measures": {
+       "spearman": {
+        "measure": "spearman",
+        "margin": 0.01,
+        "difference": -0.014167911422289792,
+        "low": -0.022116830030443263,
+        "high": -0.006830400455924722,
+        "verdict": "not shown, and excludes zero",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       },
+       "pearson": {
+        "measure": "pearson",
+        "margin": 0.01,
+        "difference": -0.007250733843678692,
+        "low": -0.014738175083832173,
+        "high": -0.0011671543977942846,
+        "verdict": "not shown, and excludes zero",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       },
+       "mae": {
+        "measure": "mae",
+        "margin": 0.08,
+        "difference": 0.0151744009843513,
+        "low": 0.006175115998111491,
+        "high": 0.024755343679171933,
+        "verdict": "equivalent",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       },
+       "signed_error": {
+        "measure": "signed_error",
+        "margin": 0.04,
+        "difference": 0.05785455419056451,
+        "low": 0.04544615272265761,
+        "high": 0.07102177931301629,
+        "verdict": "not shown, and excludes zero",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       },
+       "smd": {
+        "measure": "smd",
+        "margin": 0.05,
+        "difference": 0.04752006327011408,
+        "low": 0.03704047638846001,
+        "high": 0.0602106769860489,
+        "verdict": "not shown, and excludes zero",
+        "excludes_zero": true,
+        "nan_resamples": 0
+       }
+      }
+     },
+     "csd_change": {
+      "measure": "csd",
+      "margin": 0.04,
+      "difference": -0.00890867916908622,
+      "low": -0.022202822836337434,
+      "high": 0.005568714105262538,
+      "verdict": "equivalent",
+      "excludes_zero": false,
+      "nan_resamples": 0,
+      "reference_group": "m",
+      "coefficient_group": "f",
+      "baseline_coefficient": 0.10423427519075723,
+      "option_coefficient": 0.09532559602167101,
+      "what_a_positive_change_means": "the option scores the coefficient group further above its human score, relative to the reference group, than the baseline does. Whether that WIDENS a gap or closes one depends on the sign of baseline_coefficient, which is recorded beside it",
+      "p": 0.3098450774612694,
+      "p_usable": 2000,
+      "p_is": "twice the share of resamples on the far side of zero, with the usual plus one on both parts, capped at 1, and exactly 1 when the point is 0"
+     }
+    }
+   }
+  }
+ },
+ "baseline_option": "A0",
+ "option_name": "A3",
+ "cells": {
+  "overall": 15,
+  "group": 66,
+  "total": 81
+ },
+ "failures": [
+  "accuracy/overall/signed_error: not shown, and excludes zero",
+  "accuracy/age/under 18/spearman: not shown",
+  "accuracy/age/under 18/signed_error: not shown, and excludes zero",
+  "accuracy/age/under 18/smd: not shown, and excludes zero",
+  "accuracy/age/18 and over/signed_error: not shown, and excludes zero",
+  "accuracy/gender/f/signed_error: not shown, and excludes zero",
+  "accuracy/gender/f/smd: not shown, and excludes zero",
+  "accuracy/gender/m/signed_error: not shown, and excludes zero",
+  "fluency/overall/spearman: not shown, and excludes zero",
+  "fluency/overall/signed_error: not shown, and excludes zero",
+  "fluency/overall/smd: not shown, and excludes zero",
+  "fluency/age/under 18/spearman: not shown, and excludes zero",
+  "fluency/age/under 18/pearson: not shown",
+  "fluency/age/under 18/signed_error: not shown, and excludes zero",
+  "fluency/age/under 18/smd: not shown, and excludes zero",
+  "fluency/age/18 and over/spearman: not shown, and excludes zero",
+  "fluency/age/18 and over/signed_error: not shown, and excludes zero",
+  "fluency/age/18 and over/smd: not shown, and excludes zero",
+  "fluency/gender/f/spearman: not shown, and excludes zero",
+  "fluency/gender/f/pearson: not shown, and excludes zero",
+  "fluency/gender/f/signed_error: not shown, and excludes zero",
+  "fluency/gender/f/smd: not shown, and excludes zero",
+  "fluency/gender/m/spearman: not shown, and excludes zero",
+  "fluency/gender/m/pearson: not shown",
+  "fluency/gender/m/signed_error: not shown, and excludes zero",
+  "fluency/gender/m/smd: not shown, and excludes zero",
+  "prosody/overall/spearman: not shown, and excludes zero",
+  "prosody/overall/pearson: not shown, and excludes zero",
+  "prosody/overall/signed_error: not shown, and excludes zero",
+  "prosody/overall/smd: not shown, and excludes zero",
+  "prosody/age/under 18/spearman: not shown, and excludes zero",
+  "prosody/age/under 18/pearson: not shown",
+  "prosody/age/under 18/signed_error: not shown, and excludes zero",
+  "prosody/age/under 18/smd: not shown, and excludes zero",
+  "prosody/age/18 and over/signed_error: not shown, and excludes zero",
+  "prosody/age/18 and over/smd: not shown, and excludes zero",
+  "prosody/gender/f/spearman: not shown, and excludes zero",
+  "prosody/gender/f/pearson: not shown, and excludes zero",
+  "prosody/gender/f/signed_error: not shown, and excludes zero",
+  "prosody/gender/f/smd: not shown, and excludes zero",
+  "prosody/gender/m/spearman: not shown, and excludes zero",
+  "prosody/gender/m/pearson: not shown, and excludes zero",
+  "prosody/gender/m/signed_error: not shown, and excludes zero",
+  "prosody/gender/m/smd: not shown, and excludes zero"
+ ],
+ "failures_by_half": {
+  "overall": 8,
+  "group": 36
+ },
+ "failures_excluding_zero_by_half": {
+  "overall": 8,
+  "group": 32
+ },
+ "equivalent": false
+}

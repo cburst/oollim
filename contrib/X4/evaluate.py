@@ -58,7 +58,28 @@ def exposed(blocks):return any(b in EXPOSED_BLOCKS for b in blocks)
 def fast_pearson(a,b):
  # float64 throughout: the S4 network returns float32, and accumulating in it
  # loses enough precision to disagree with scipy.
- a=np.asarray(a,float);b=np.asarray(b,float)
+ #
+ # Both sides are flattened and a length mismatch stops the run. Without the
+ # flatten, a column of shape (n,1) against a vector of shape (n,) broadcasts to
+ # an n by n outer difference, and a correlation computed from that comes back
+ # near zero while raising nothing: on the pair planted by the self-check of
+ # results/check_card.py, the flattened form returns 0.9948 and the
+ # unflattened form returns 0.0. A fit
+ # that returns predictions as a column and scores held as a vector is enough
+ # to produce it.
+ #
+ # The caller below cross-checks pearson against scipy.pearsonr and spearman
+ # against scipy.spearmanr and refuses a disagreement above 1e-10. That is a
+ # separate guard from the one speech/pronunciation/development.py applies,
+ # which refuses an input whose ndim is not 1 instead of flattening it.
+ # The cross-check does not reach pearson_clipped,
+ # which calls this function too, nor the resampled draws inside intervals(), so
+ # the flatten belongs here rather than in the caller.
+ a=np.asarray(a,float).ravel();b=np.asarray(b,float).ravel()
+ if a.shape!=b.shape:
+  raise ValueError(f'a correlation needs two sequences of the same length, and '
+                   f'these have {a.size} and {b.size} values. Broadcasting them '
+                   f'would return a number near zero rather than fail')
  a=a-a.mean();b=b-b.mean();d=np.sqrt(float((a*a).sum())*float((b*b).sum()))
  return float((a*b).sum()/d) if d>0 else float('nan')
 

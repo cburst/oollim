@@ -1,0 +1,457 @@
+{
+ "schema_version": "x2-sdpa-comparison-v1",
+ "what_this_reads": "the released attention path against this module's A1 patch, over the same recordings, with one head fitted on the baseline and applied to both, so a prediction difference is the feature difference carried through a fixed linear map",
+ "baseline": "<products>/a1-train-2026-12-04/features-A1.npz",
+ "release": "<products>/a1rel-train-2026-12-04/features-A1.npz",
+ "recordings": 2500,
+ "alpha": 1.0,
+ "release_acceptance_threshold": 0.0001,
+ "release_own_points": [
+  {
+   "seconds": 8.21,
+   "largest_difference": 6.62e-07
+  },
+  {
+   "seconds": 120.0,
+   "largest_difference": 1.31e-05
+  }
+ ],
+ "by_block": {
+  "xeus": {
+   "columns": 2048,
+   "difference": {
+    "n": 2500,
+    "max": 0.0,
+    "mean": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "p99": 0.0,
+    "zero_rows": 2500
+   },
+   "against_duration": {
+    "bands": [
+     {
+      "from_seconds": 0,
+      "to_seconds": 2,
+      "recordings": 12,
+      "max": 0.0,
+      "median": 0.0
+     },
+     {
+      "from_seconds": 2,
+      "to_seconds": 3,
+      "recordings": 633,
+      "max": 0.0,
+      "median": 0.0
+     },
+     {
+      "from_seconds": 3,
+      "to_seconds": 4,
+      "recordings": 971,
+      "max": 0.0,
+      "median": 0.0
+     },
+     {
+      "from_seconds": 4,
+      "to_seconds": 5,
+      "recordings": 429,
+      "max": 0.0,
+      "median": 0.0
+     },
+     {
+      "from_seconds": 5,
+      "to_seconds": 10,
+      "recordings": 388,
+      "max": 0.0,
+      "median": 0.0
+     },
+     {
+      "from_seconds": 10,
+      "to_seconds": null,
+      "recordings": 67,
+      "max": 0.0,
+      "median": 0.0
+     }
+    ],
+    "spearman_difference_against_duration": null
+   }
+  },
+  "xlsr": {
+   "columns": 2048,
+   "difference": {
+    "n": 2500,
+    "max": 0.0,
+    "mean": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "p99": 0.0,
+    "zero_rows": 2500
+   },
+   "against_duration": {
+    "bands": [
+     {
+      "from_seconds": 0,
+      "to_seconds": 2,
+      "recordings": 12,
+      "max": 0.0,
+      "median": 0.0
+     },
+     {
+      "from_seconds": 2,
+      "to_seconds": 3,
+      "recordings": 633,
+      "max": 0.0,
+      "median": 0.0
+     },
+     {
+      "from_seconds": 3,
+      "to_seconds": 4,
+      "recordings": 971,
+      "max": 0.0,
+      "median": 0.0
+     },
+     {
+      "from_seconds": 4,
+      "to_seconds": 5,
+      "recordings": 429,
+      "max": 0.0,
+      "median": 0.0
+     },
+     {
+      "from_seconds": 5,
+      "to_seconds": 10,
+      "recordings": 388,
+      "max": 0.0,
+      "median": 0.0
+     },
+     {
+      "from_seconds": 10,
+      "to_seconds": null,
+      "recordings": 67,
+      "max": 0.0,
+      "median": 0.0
+     }
+    ],
+    "spearman_difference_against_duration": null
+   }
+  },
+  "phoneticxeus": {
+   "columns": 2048,
+   "difference": {
+    "n": 2500,
+    "max": 0.0,
+    "mean": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "p99": 0.0,
+    "zero_rows": 2500
+   },
+   "against_duration": {
+    "bands": [
+     {
+      "from_seconds": 0,
+      "to_seconds": 2,
+      "recordings": 12,
+      "max": 0.0,
+      "median": 0.0
+     },
+     {
+      "from_seconds": 2,
+      "to_seconds": 3,
+      "recordings": 633,
+      "max": 0.0,
+      "median": 0.0
+     },
+     {
+      "from_seconds": 3,
+      "to_seconds": 4,
+      "recordings": 971,
+      "max": 0.0,
+      "median": 0.0
+     },
+     {
+      "from_seconds": 4,
+      "to_seconds": 5,
+      "recordings": 429,
+      "max": 0.0,
+      "median": 0.0
+     },
+     {
+      "from_seconds": 5,
+      "to_seconds": 10,
+      "recordings": 388,
+      "max": 0.0,
+      "median": 0.0
+     },
+     {
+      "from_seconds": 10,
+      "to_seconds": null,
+      "recordings": 67,
+      "max": 0.0,
+      "median": 0.0
+     }
+    ],
+    "spearman_difference_against_duration": null
+   }
+  },
+  "ipa": {
+   "columns": 17,
+   "difference": {
+    "n": 2500,
+    "max": 0.0,
+    "mean": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "p99": 0.0,
+    "zero_rows": 2500
+   },
+   "against_duration": {
+    "bands": [
+     {
+      "from_seconds": 0,
+      "to_seconds": 2,
+      "recordings": 12,
+      "max": 0.0,
+      "median": 0.0
+     },
+     {
+      "from_seconds": 2,
+      "to_seconds": 3,
+      "recordings": 633,
+      "max": 0.0,
+      "median": 0.0
+     },
+     {
+      "from_seconds": 3,
+      "to_seconds": 4,
+      "recordings": 971,
+      "max": 0.0,
+      "median": 0.0
+     },
+     {
+      "from_seconds": 4,
+      "to_seconds": 5,
+      "recordings": 429,
+      "max": 0.0,
+      "median": 0.0
+     },
+     {
+      "from_seconds": 5,
+      "to_seconds": 10,
+      "recordings": 388,
+      "max": 0.0,
+      "median": 0.0
+     },
+     {
+      "from_seconds": 10,
+      "to_seconds": null,
+      "recordings": 67,
+      "max": 0.0,
+      "median": 0.0
+     }
+    ],
+    "spearman_difference_against_duration": null
+   }
+  }
+ },
+ "control": {
+  "block": "xlsr",
+  "largest": 0.0,
+  "why": "neither path touches this model, so the protocol names it the control and a non-zero reading means the comparison or a pass is wrong"
+ },
+ "by_construct": {
+  "accuracy": {
+   "blocks_fitted": [
+    "xeus",
+    "phoneticxeus",
+    "ipa"
+   ],
+   "difference": {
+    "n": 2500,
+    "max": 0.0,
+    "mean": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "p99": 0.0,
+    "zero_rows": 2500
+   },
+   "over_release_threshold": 0,
+   "largest_as_fraction_of_release_threshold": 0.0,
+   "against_duration": {
+    "bands": [
+     {
+      "from_seconds": 0,
+      "to_seconds": 2,
+      "recordings": 12,
+      "max": 0.0,
+      "median": 0.0
+     },
+     {
+      "from_seconds": 2,
+      "to_seconds": 3,
+      "recordings": 633,
+      "max": 0.0,
+      "median": 0.0
+     },
+     {
+      "from_seconds": 3,
+      "to_seconds": 4,
+      "recordings": 971,
+      "max": 0.0,
+      "median": 0.0
+     },
+     {
+      "from_seconds": 4,
+      "to_seconds": 5,
+      "recordings": 429,
+      "max": 0.0,
+      "median": 0.0
+     },
+     {
+      "from_seconds": 5,
+      "to_seconds": 10,
+      "recordings": 388,
+      "max": 0.0,
+      "median": 0.0
+     },
+     {
+      "from_seconds": 10,
+      "to_seconds": null,
+      "recordings": 67,
+      "max": 0.0,
+      "median": 0.0
+     }
+    ],
+    "spearman_difference_against_duration": null
+   }
+  },
+  "fluency": {
+   "blocks_fitted": [
+    "xeus",
+    "xlsr"
+   ],
+   "difference": {
+    "n": 2500,
+    "max": 0.0,
+    "mean": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "p99": 0.0,
+    "zero_rows": 2500
+   },
+   "over_release_threshold": 0,
+   "largest_as_fraction_of_release_threshold": 0.0,
+   "against_duration": {
+    "bands": [
+     {
+      "from_seconds": 0,
+      "to_seconds": 2,
+      "recordings": 12,
+      "max": 0.0,
+      "median": 0.0
+     },
+     {
+      "from_seconds": 2,
+      "to_seconds": 3,
+      "recordings": 633,
+      "max": 0.0,
+      "median": 0.0
+     },
+     {
+      "from_seconds": 3,
+      "to_seconds": 4,
+      "recordings": 971,
+      "max": 0.0,
+      "median": 0.0
+     },
+     {
+      "from_seconds": 4,
+      "to_seconds": 5,
+      "recordings": 429,
+      "max": 0.0,
+      "median": 0.0
+     },
+     {
+      "from_seconds": 5,
+      "to_seconds": 10,
+      "recordings": 388,
+      "max": 0.0,
+      "median": 0.0
+     },
+     {
+      "from_seconds": 10,
+      "to_seconds": null,
+      "recordings": 67,
+      "max": 0.0,
+      "median": 0.0
+     }
+    ],
+    "spearman_difference_against_duration": null
+   }
+  },
+  "prosody": {
+   "blocks_fitted": [
+    "xeus",
+    "xlsr"
+   ],
+   "difference": {
+    "n": 2500,
+    "max": 0.0,
+    "mean": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "p99": 0.0,
+    "zero_rows": 2500
+   },
+   "over_release_threshold": 0,
+   "largest_as_fraction_of_release_threshold": 0.0,
+   "against_duration": {
+    "bands": [
+     {
+      "from_seconds": 0,
+      "to_seconds": 2,
+      "recordings": 12,
+      "max": 0.0,
+      "median": 0.0
+     },
+     {
+      "from_seconds": 2,
+      "to_seconds": 3,
+      "recordings": 633,
+      "max": 0.0,
+      "median": 0.0
+     },
+     {
+      "from_seconds": 3,
+      "to_seconds": 4,
+      "recordings": 971,
+      "max": 0.0,
+      "median": 0.0
+     },
+     {
+      "from_seconds": 4,
+      "to_seconds": 5,
+      "recordings": 429,
+      "max": 0.0,
+      "median": 0.0
+     },
+     {
+      "from_seconds": 5,
+      "to_seconds": 10,
+      "recordings": 388,
+      "max": 0.0,
+      "median": 0.0
+     },
+     {
+      "from_seconds": 10,
+      "to_seconds": null,
+      "recordings": 67,
+      "max": 0.0,
+      "median": 0.0
+     }
+    ],
+    "spearman_difference_against_duration": null
+   }
+  }
+ }
+}

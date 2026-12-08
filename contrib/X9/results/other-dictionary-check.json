@@ -1,0 +1,48 @@
+{
+ "carried_by_the_other_dictionary": [],
+ "how_many_carried": 0,
+ "how_many_unknown": 26,
+ "other_dictionary": {
+  "entries": 123455,
+  "name": "cmudict as it ships with the NLTK data",
+  "path_tail": "corpora/cmudict/cmudict",
+  "sha256": "cad209c39eb87677d64e93d97f8eed10b7e6f9bdd42de8e7ca8efc8e17d62e8a"
+ },
+ "pinned_dictionary": {
+  "entries": 126052,
+  "path": "cmudict.dict",
+  "sha256": "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22"
+ },
+ "read_on": "2026-12-06",
+ "schema_version": 1,
+ "unknown_words": [
+  "affecties",
+  "balt",
+  "birdbath",
+  "cense",
+  "deeps",
+  "dora's",
+  "dv",
+  "grift",
+  "hadi",
+  "hazarded",
+  "henny",
+  "jayme's",
+  "jumpped",
+  "killing's",
+  "layla's",
+  "liya",
+  "lowen's",
+  "lynda's",
+  "mandy's",
+  "nacy's",
+  "quirt",
+  "seak",
+  "steeven",
+  "stoped",
+  "viewings",
+  "wolfs"
+ ],
+ "what": "whether another English pronunciation dictionary carries the words the pinned one does not",
+ "what_this_means": "a swap of the pinned dictionary for this one closes 0 of the 26 gaps. This dictionary is SMALLER than the pinned one, by 2597 entries, so this reading says nothing about whether a larger one would close them. No larger dictionary was read"
+}
