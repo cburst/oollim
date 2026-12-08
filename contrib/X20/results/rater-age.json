@@ -1,0 +1,388 @@
+{
+ "bootstrap_seed": 42,
+ "bootstrap_unit": "speaker",
+ "columns": {
+  "accuracy": {
+   "median of the five": {
+    "difference": 0.4524718237704919,
+    "draws_usable": 2000,
+    "excludes_zero": true,
+    "high": 0.8833461341525863,
+    "low": 0.0019871794871795245,
+    "rows_other": 1220,
+    "rows_under": 1280
+   },
+   "rater column 0": {
+    "difference": 0.7122054303278684,
+    "draws_usable": 2000,
+    "excludes_zero": true,
+    "high": 1.2153432377049187,
+    "low": 0.19311688311688346,
+    "mean": 8.1376,
+    "rows_other": 1220,
+    "rows_under": 1280,
+    "sd": 1.8755975687764153
+   },
+   "rater column 1": {
+    "difference": 0.7240778688524587,
+    "draws_usable": 2000,
+    "excludes_zero": true,
+    "high": 1.1408218125960063,
+    "low": 0.2916111680327864,
+    "mean": 7.4904,
+    "rows_other": 1220,
+    "rows_under": 1280,
+    "sd": 1.8687717463617648
+   },
+   "rater column 2": {
+    "difference": 0.6822489754098369,
+    "draws_usable": 2000,
+    "excludes_zero": true,
+    "high": 1.1783766233766233,
+    "low": 0.16679707876890948,
+    "mean": 8.178,
+    "rows_other": 1220,
+    "rows_under": 1280,
+    "sd": 1.9609987251398202
+   },
+   "rater column 3": {
+    "difference": -0.21098872950819647,
+    "draws_usable": 2000,
+    "excludes_zero": false,
+    "high": 0.22419144496609356,
+    "low": -0.6714138286893698,
+    "mean": 6.8764,
+    "rows_other": 1220,
+    "rows_under": 1280,
+    "sd": 1.5282418133266737
+   },
+   "rater column 4": {
+    "difference": 0.2512423155737711,
+    "draws_usable": 2000,
+    "excludes_zero": false,
+    "high": 0.6379429892141761,
+    "low": -0.12287699433865118,
+    "mean": 7.5188,
+    "rows_other": 1220,
+    "rows_under": 1280,
+    "sd": 1.4846031658325398
+   }
+  },
+  "fluency": {
+   "median of the five": {
+    "difference": 0.19421106557377055,
+    "draws_usable": 2000,
+    "excludes_zero": false,
+    "high": 0.6146542827657377,
+    "low": -0.23324161425576406,
+    "rows_other": 1220,
+    "rows_under": 1280
+   },
+   "rater column 0": {
+    "difference": 0.5578637295081972,
+    "draws_usable": 2000,
+    "excludes_zero": true,
+    "high": 1.0043966450216457,
+    "low": 0.09793801229508148,
+    "mean": 8.3512,
+    "rows_other": 1220,
+    "rows_under": 1280,
+    "sd": 1.582105736036628
+   },
+   "rater column 1": {
+    "difference": 0.16787909836065573,
+    "draws_usable": 2000,
+    "excludes_zero": false,
+    "high": 0.5328431372549023,
+    "low": -0.18123376623376686,
+    "mean": 8.1712,
+    "rows_other": 1220,
+    "rows_under": 1280,
+    "sd": 1.2766716727491059
+   },
+   "rater column 2": {
+    "difference": 0.3752817622950815,
+    "draws_usable": 2000,
+    "excludes_zero": false,
+    "high": 0.8828637295081965,
+    "low": -0.12330084299262367,
+    "mean": 8.6528,
+    "rows_other": 1220,
+    "rows_under": 1280,
+    "sd": 1.6938276653780335
+   },
+   "rater column 3": {
+    "difference": -0.36206454918032804,
+    "draws_usable": 2000,
+    "excludes_zero": false,
+    "high": 0.13057275541795654,
+    "low": -0.8710885229027276,
+    "mean": 6.722,
+    "rows_other": 1220,
+    "rows_under": 1280,
+    "sd": 1.6101912929835387
+   },
+   "rater column 4": {
+    "difference": -0.05379098360655732,
+    "draws_usable": 2000,
+    "excludes_zero": false,
+    "high": 0.4100235849056606,
+    "low": -0.5058883768561184,
+    "mean": 6.67,
+    "rows_other": 1220,
+    "rows_under": 1280,
+    "sd": 1.5034294130420622
+   }
+  },
+  "prosody": {
+   "median of the five": {
+    "difference": 0.2576716188524584,
+    "draws_usable": 2000,
+    "excludes_zero": false,
+    "high": 0.6921153846153842,
+    "low": -0.17656651258346212,
+    "rows_other": 1220,
+    "rows_under": 1280
+   },
+   "rater column 0": {
+    "difference": 0.5373975409836058,
+    "draws_usable": 2000,
+    "excludes_zero": true,
+    "high": 0.975707668553782,
+    "low": 0.1104166666666675,
+    "mean": 8.244,
+    "rows_other": 1220,
+    "rows_under": 1280,
+    "sd": 1.5000213331816319
+   },
+   "rater column 1": {
+    "difference": 0.16061731557377001,
+    "draws_usable": 2000,
+    "excludes_zero": false,
+    "high": 0.5307692307692307,
+    "low": -0.2017289959016395,
+    "mean": 7.7724,
+    "rows_other": 1220,
+    "rows_under": 1280,
+    "sd": 1.3235551518542776
+   },
+   "rater column 2": {
+    "difference": 0.19497950819672027,
+    "draws_usable": 2000,
+    "excludes_zero": false,
+    "high": 0.6869047619047626,
+    "low": -0.2934637159032416,
+    "mean": 8.0736,
+    "rows_other": 1220,
+    "rows_under": 1280,
+    "sd": 1.6424929345357928
+   },
+   "rater column 3": {
+    "difference": -0.2381659836065575,
+    "draws_usable": 2000,
+    "excludes_zero": false,
+    "high": 0.28265568708183153,
+    "low": -0.7814293032786885,
+    "mean": 6.3256,
+    "rows_other": 1220,
+    "rows_under": 1280,
+    "sd": 1.7039907980972198
+   },
+   "rater column 4": {
+    "difference": 0.2856557377049178,
+    "draws_usable": 2000,
+    "excludes_zero": false,
+    "high": 0.7586705942622958,
+    "low": -0.174329205366357,
+    "mean": 6.5356,
+    "rows_other": 1220,
+    "rows_under": 1280,
+    "sd": 1.546587417509919
+   }
+  }
+ },
+ "corpus": "speechocean762",
+ "metric": "mean score given to speakers under 18 minus the mean given to the rest, on the 0 to 10 scale of the corpus",
+ "partition": "the reserved partition, by test/spk2age",
+ "relation": {
+  "cells": 15,
+  "identity": "the gap is the head's own age difference minus the rater's, because the signed error is prediction minus score, so pearson below correlates P against H - P",
+  "no_interval_because": "the fifteen cells are not independent: all three constructs are the same speakers and the same utterances, and the five columns are five judgments of each one. An interval would also need the head's own predictions per utterance resampled with the rater's, and raters.json does not carry them, so the claim rests on the sign agreeing in every cell and on the size of the slope, not on a p",
+  "opposite_signs": 15,
+  "own_pearson": 0.9452094567909596,
+  "own_same_sign": 15,
+  "own_slope": 0.44302964042670057,
+  "pairs": [
+   {
+    "column": 0,
+    "construct": "accuracy",
+    "head_gap": -0.5306382518267885,
+    "head_own_difference": 0.18156717850107995,
+    "rater_difference": 0.7122054303278684,
+    "share_of_the_rater": 0.25493652641414755
+   },
+   {
+    "column": 1,
+    "construct": "accuracy",
+    "head_gap": -0.4010408162796349,
+    "head_own_difference": 0.32303705257282384,
+    "rater_difference": 0.7240778688524587,
+    "share_of_the_rater": 0.4461357907330921
+   },
+   {
+    "column": 2,
+    "construct": "accuracy",
+    "head_gap": -0.5143648096085984,
+    "head_own_difference": 0.16788416580123844,
+    "rater_difference": 0.6822489754098369,
+    "share_of_the_rater": 0.24607463235893903
+   },
+   {
+    "column": 3,
+    "construct": "accuracy",
+    "head_gap": 0.06514282787415494,
+    "head_own_difference": -0.14584590163404154,
+    "rater_difference": -0.21098872950819647,
+    "share_of_the_rater": 0.691249726817165
+   },
+   {
+    "column": 4,
+    "construct": "accuracy",
+    "head_gap": -0.1098673339896173,
+    "head_own_difference": 0.1413749815841538,
+    "rater_difference": 0.2512423155737711,
+    "share_of_the_rater": 0.5627037040368406
+   },
+   {
+    "column": 0,
+    "construct": "fluency",
+    "head_gap": -0.32411432145759833,
+    "head_own_difference": 0.23374940805059885,
+    "rater_difference": 0.5578637295081972,
+    "share_of_the_rater": 0.41900807614194274
+   },
+   {
+    "column": 1,
+    "construct": "fluency",
+    "head_gap": -0.1022590570934066,
+    "head_own_difference": 0.06562004126724913,
+    "rater_difference": 0.16787909836065573,
+    "share_of_the_rater": 0.39087677922999786
+   },
+   {
+    "column": 2,
+    "construct": "fluency",
+    "head_gap": -0.1840844928371462,
+    "head_own_difference": 0.19119726945793528,
+    "rater_difference": 0.3752817622950815,
+    "share_of_the_rater": 0.5094765817785682
+   },
+   {
+    "column": 3,
+    "construct": "fluency",
+    "head_gap": 0.15844557379563984,
+    "head_own_difference": -0.2036189753846882,
+    "rater_difference": -0.36206454918032804,
+    "share_of_the_rater": 0.5623830773978227
+   },
+   {
+    "column": 4,
+    "construct": "fluency",
+    "head_gap": 0.01496315041364292,
+    "head_own_difference": -0.0388278331929144,
+    "rater_difference": -0.05379098360655732,
+    "share_of_the_rater": 0.721827908500657
+   },
+   {
+    "column": 0,
+    "construct": "prosody",
+    "head_gap": -0.2748128990623831,
+    "head_own_difference": 0.2625846419212227,
+    "rater_difference": 0.5373975409836058,
+    "share_of_the_rater": 0.48862270832242843
+   },
+   {
+    "column": 1,
+    "construct": "prosody",
+    "head_gap": -0.14007265200148156,
+    "head_own_difference": 0.020544663572288457,
+    "rater_difference": 0.16061731557377001,
+    "share_of_the_rater": 0.12791063963992405
+   },
+   {
+    "column": 2,
+    "construct": "prosody",
+    "head_gap": -0.10806678593449774,
+    "head_own_difference": 0.08691272226222253,
+    "rater_difference": 0.19497950819672027,
+    "share_of_the_rater": 0.44575311049884203
+   },
+   {
+    "column": 3,
+    "construct": "prosody",
+    "head_gap": 0.025256276157186657,
+    "head_own_difference": -0.21290970744937085,
+    "rater_difference": -0.2381659836065575,
+    "share_of_the_rater": 0.8939551493679753
+   },
+   {
+    "column": 4,
+    "construct": "prosody",
+    "head_gap": -0.18989475578154397,
+    "head_own_difference": 0.09576098192337384,
+    "rater_difference": 0.2856557377049178,
+    "share_of_the_rater": 0.3352321318407925
+   }
+  ],
+  "pearson": -0.9642715292947046,
+  "pearson_if_heads_had_no_age_difference": -1.0,
+  "pearson_is_largely_definitional": "a head with no age difference of its own would give exactly -1.0000 here, with opposite signs in every cell, so this figure does not separate a head that follows its rater from one that ignores age",
+  "share_highest": 0.8939551493679753,
+  "share_lowest": 0.12791063963992405,
+  "share_median": 0.4461357907330921,
+  "slope": -0.5569703595732997,
+  "what_the_own_side_says": "each head reproduces part of its rater's age difference and not all of it, which is partial following with the rest regressed towards the pooled mean"
+ },
+ "released": {
+  "accuracy": {
+   "head_gap": -0.29049817577976605,
+   "head_own_difference": 0.16197364799072583,
+   "how_to_read_it": "the humans score the younger speakers +0.4525 higher and the head +0.1620 higher, so the head leans the SAME way and by less, and the gap of -0.2905 is that shortfall. The gap being negative does not mean the head scores the young below the old",
+   "human_difference": 0.4524718237704919,
+   "human_excludes_zero": true,
+   "human_high": 0.8833461341525863,
+   "human_low": 0.0019871794871795245,
+   "share_of_the_humans": 0.3579751036008908,
+   "target": "median of the five"
+  },
+  "fluency": {
+   "head_gap": -0.08911713677153588,
+   "head_own_difference": 0.10509392880223467,
+   "how_to_read_it": "the humans score the younger speakers +0.1942 higher and the head +0.1051 higher, so the head leans the SAME way and by less, and the gap of -0.0891 is that shortfall. The gap being negative does not mean the head scores the young below the old",
+   "human_difference": 0.19421106557377055,
+   "human_excludes_zero": false,
+   "human_high": 0.6146542827657377,
+   "human_low": -0.23324161425576406,
+   "share_of_the_humans": 0.5411325481982644,
+   "target": "median of the five"
+  },
+  "prosody": {
+   "head_gap": -0.15837456504992528,
+   "head_own_difference": 0.09929705380253309,
+   "how_to_read_it": "the humans score the younger speakers +0.2577 higher and the head +0.0993 higher, so the head leans the SAME way and by less, and the gap of -0.1584 is that shortfall. The gap being negative does not mean the head scores the young below the old",
+   "human_difference": 0.2576716188524584,
+   "human_excludes_zero": false,
+   "human_high": 0.6921153846153842,
+   "human_low": -0.17656651258346212,
+   "share_of_the_humans": 0.3853627894478753,
+   "target": "median of the five"
+  }
+ },
+ "resamples": 2000,
+ "schema_version": "x20-rater-age-v1",
+ "speakers": 125,
+ "speakers_under_18": 64,
+ "split_at": 18,
+ "utterances": 2500,
+ "what_this_is": "the age difference of each RATER COLUMN itself, and of each released head, which PROTOCOL.md asks for"
+}
