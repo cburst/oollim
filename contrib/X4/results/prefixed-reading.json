@@ -1,0 +1,86 @@
+{
+ "block_sets_in_the_store": 15,
+ "bootstrap_unit": "speaker",
+ "exposed_blocks": [
+  "phoneticxeus",
+  "ipa"
+ ],
+ "exposure": {
+  "accuracy": {
+   "difference": 0.03300183871545437,
+   "draws_usable": 2000,
+   "high": 0.05699449766531565,
+   "low": 0.01528187248395781,
+   "p": 0.0009995002498750624,
+   "paired": "the same resampled rows go to both arms in every draw, so this is the difference and not two marginal intervals",
+   "rule": "S3|development-selected",
+   "why_this_rule": "the only rule in the store holding both arms, derived from the keys, because the released rule was run on the shipped block set alone",
+   "with_exposed": "xeus+phoneticxeus+ipa",
+   "with_pearson": 0.7165403170071938,
+   "without_exposed": "xeus",
+   "without_pearson": 0.6835384782917394
+  },
+  "fluency": {
+   "blocks": "xeus+xlsr",
+   "why": "the released set 'xeus+xlsr' holds no exposed block, so there is no exposure to remove and no comparison to make for this construct"
+  },
+  "prosody": {
+   "blocks": "xeus+xlsr",
+   "why": "the released set 'xeus+xlsr' holds no exposed block, so there is no exposure to remove and no comparison to make for this construct"
+  }
+ },
+ "metric": "pearson on T-all",
+ "released": {
+  "accuracy": {
+   "blocks": "xeus+phoneticxeus+ipa",
+   "draws_usable": 2000,
+   "high": 0.7624586445732973,
+   "low": 0.6541016128592952,
+   "pearson": 0.7165402964951864
+  },
+  "fluency": {
+   "blocks": "xeus+xlsr",
+   "draws_usable": 2000,
+   "high": 0.8397070629386304,
+   "low": 0.7220905918469602,
+   "pearson": 0.7881997051361302
+  },
+  "prosody": {
+   "blocks": "xeus+xlsr",
+   "draws_usable": 2000,
+   "high": 0.8347957338738373,
+   "low": 0.731687508486732,
+   "pearson": 0.7887406101540467
+  }
+ },
+ "released_blocks": {
+  "accuracy": "xeus+phoneticxeus+ipa",
+  "fluency": "xeus+xlsr",
+  "prosody": "xeus+xlsr"
+ },
+ "released_match_the_record": {
+  "accuracy": {
+   "agree_to": "four decimals, which is what the card states",
+   "largest_difference_in_float": 5.094301203101281e-09,
+   "record": "S1|spearman|xeus+phoneticxeus+ipa|accuracy"
+  },
+  "fluency": {
+   "agree_to": "four decimals, which is what the card states",
+   "largest_difference_in_float": 9.83141568156043e-10,
+   "record": "S1|spearman|xeus+xlsr|fluency"
+  },
+  "prosody": {
+   "agree_to": "four decimals, which is what the card states",
+   "largest_difference_in_float": 6.038876620984013e-09,
+   "record": "S1|spearman|xeus+xlsr|prosody"
+  }
+ },
+ "resamples": 2000,
+ "rows": 2500,
+ "rule": "S1|spearman",
+ "schema_version": "x4-prefixed-reading-v1",
+ "seed": 42,
+ "speakers": 125,
+ "what": "the released heads as distributed, with intervals, and an exposure comparison on a pair fixed in advance",
+ "why": "the pair is fixed by what the release ships, not by the size of the difference"
+}
