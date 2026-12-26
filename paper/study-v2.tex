@@ -79,16 +79,20 @@ Prosody & Human benchmark & -- & 0.807 [0.765, 0.842] & 0.742 [0.699, 0.777] & 6
 \end{table*}
 
 \section{Results}
-The three-source family led public development for every construct in each mode. Its raw heads used all three encoders and phone diagnostics, with different layers for each target. Mean development correlations were .849 for accuracy, .878 for fluency, and .881 for prosody. Nested recalibration reduced the corresponding MAEs from .787, .721, and .726 to .785, .716, and .719 on the 0--10 scale.
+The three-corpus family (AKS) led public development for every construct in each calibration mode. Nested recalibration slightly reduced its mean absolute error across all three constructs.
 
-The highest Stella composite depended on the construct (Table~\ref{tab:main}). AS led accuracy, the AS ensemble led fluency, and AKS led prosody. The AS fluency head used XEUS and PhoneticXeus with phone diagnostics. Its ensemble scored higher on rank correlation than the AKS ensemble, whereas the latter had lower absolute error.
+On Stella, the highest composite score came from AS for accuracy, the AS ensemble for fluency, and AKS for prosody (Table~\ref{tab:main}). For both AS and AKS, averaging \textit{oollim} and OpenPronounce scores reduced absolute error for fluency but increased it for accuracy and prosody. The scoring unit also mattered. For AKS prosody, averaging sentence scores substantially improved numerical agreement over whole-passage scoring with little change in rank correlation (Supplement B).
 
-The scoring unit had a larger effect on some errors than the choice of training family. For AKS prosody, moving from whole passages to sentence means changed $\rho$ from .883 to .888, QWK from .534 to .872, and MAE from 13.21 to 4.50. Azure accuracy likewise illustrates the distinction between ranking and agreement. Its correlation was .765, yet its mean absolute discrepancy exceeded 25 points.
+In the exploratory Stella analysis, local recalibration reduced mean absolute error for accuracy, fluency, and prosody in both standalone \textit{oollim} families shown in Table~\ref{tab:main}. The largest reductions were in fluency. Rank correlations changed little, and QWK improved for some comparisons but declined for others (Supplement C).
 
 \section{Discussion}
-A system can preserve the ordering of speakers while placing their scores on a different part of the rating scale. Passage duration and the distribution of pauses change when a recording is segmented. Averaging sentence predictions also changes the influence of long sentences. Our comparison measures their combined effect. It cannot isolate the contribution of either mechanism.
+Scorer selection depends on construct and intended use \cite{williamson,kane}. For summative assessment, scorers that rank learners similarly may place the same performance on opposite sides of a grade boundary. Local calibration could help align fluency scores with teachers' judgments. Grading would still require validation near the relevant boundaries across tasks and learner groups.
 
-The ensemble improved numerical fluency agreement for AKS, but standalone \textit{oollim} gave better accuracy and prosody results. In a separate exploratory analysis, a linear mapping learned from other Stella recordings brought standalone AS fluency MAE to 4.43 (Supplement C). This result estimates performance with access to local ratings. These comparisons measure agreement with the same two-rater references, rather than agreement with an error-free ground truth. Agreement with human ratings supports a particular score interpretation, rather than every educational use of the scores \cite{kane}. The software, trained scoring weights, model configurations, and reproduction materials are available at \url{https://github.com/cburst/oollim}.
+For formative assessment, separate scores could guide a teacher and learner as they replay a recording. A low fluency score might prompt them to listen for pauses that interrupt phrasing. The score alone cannot diagnose the difficulty or establish whether feedback improves learning.
+
+Ipsative assessment compares a learner's current performance with earlier work. Changing how recordings are segmented could mimic progress in prosody. Repeated readings of comparable passages under consistent scoring conditions would help distinguish improvement from ordinary within-learner variation.
+
+The software, trained scoring weights, model configurations, and reproduction materials are available at \url{https://github.com/cburst/oollim}.
 
 \section{Limitations}
 The three public sets differ in size, rubric, and language background. Equal weighting gives the 36-item J-AESOP development set considerable influence. The private sample covers a single read passage and three raters. Agreement with a two-rater mean cannot establish suitability for high-stakes decisions or spontaneous speech \cite{kane}. The paired comparisons in Supplement D condition on the selected systems and observed raters. A new task and panel would provide a stronger test of transfer.
