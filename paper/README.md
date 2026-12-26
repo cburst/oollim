@@ -1,4 +1,4 @@
-# Oollim 0.6.0 manuscripts
+# *oollim* 0.6.0 manuscripts
 
 [Combined preprint](oollim-arxiv.pdf) and [standalone LaTeX](oollim-arxiv.tex) follow the earlier arXiv edition. The main text reports public selection and Stella passage assessment. Appendices include all 21 profiles, controlled omissions, whole and sentence comparisons, local recalibration and paired bootstrap results. These local drafts have not been submitted.
 

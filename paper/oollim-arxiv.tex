@@ -14,7 +14,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Oollim evaluates L2 English pronunciation accuracy, fluency, and prosody with frozen speech encoders and separate ridge regressions. To promote generalization to new speakers and corpora, we selected each scalar penalty by speaker-disjoint cross-validation on mean squared error and compared 1,456 feature configurations for each of seven training families. Training on all three public corpora yielded the highest development scores for every construct. On 305 private passage readings, this family's uncalibrated sentence means correlated .865, .866, and .888 with two-rater means, respectively. Mean absolute errors were 4.99, 6.55, and 4.50 points on a 100-point scale, compared with 7.81, 6.72, and 6.64 for individual raters. Averaging Oollim with OpenPronounce reduced fluency error to 5.01 but increased accuracy and prosody error. Whole-passage scoring preserved much of the rank association while increasing absolute error. \href{https://github.com/cburst/oollim}{Oollim} supports CPU inference. We evaluated version 0.6.0 with CUDA on a consumer GPU.
+\textit{oollim} evaluates L2 English pronunciation accuracy, fluency, and prosody with frozen speech encoders and separate ridge regressions. To promote generalization to new speakers and corpora, we selected each scalar penalty by speaker-disjoint cross-validation on mean squared error and compared 1,456 feature configurations for each of seven training families. Training on all three public corpora yielded the highest development scores for every construct. On 305 private passage readings, this family's uncalibrated sentence means correlated .865, .866, and .888 with two-rater means, respectively. Mean absolute errors were 4.99, 6.55, and 4.50 points on a 100-point scale, compared with 7.81, 6.72, and 6.64 for individual raters. Averaging \textit{oollim} with OpenPronounce reduced fluency error to 5.01 but increased accuracy and prosody error. Whole-passage scoring preserved much of the rank association while increasing absolute error. \href{https://github.com/cburst/oollim}{\textit{oollim}} supports CPU inference. We evaluated version 0.6.0 with CUDA on a consumer GPU.
 \end{abstract}
 
 \section{Introduction}
@@ -47,16 +47,16 @@ For each fit we evaluated the raw prediction and two linear recalibrations learn
 We evaluated every candidate on the same three public development sets, including sources absent from its training family. Within each construct and corpus, we mapped Spearman's $\rho$, quadratic weighted kappa (QWK), and reversed mean absolute error (MAE) linearly from the worst (0) to the best (100) observed value across families, configurations, and modes. We averaged the three corpus totals with equal weights. MSE selected the penalty within a representation. The score out of 300 selected the representation within each family and mode. We retained 21 profiles with three construct-specific regressions each. Development scores can be optimistic after this search \cite{cawley}.
 
 \subsection{Local execution}
-\href{https://github.com/cburst/oollim}{Oollim} supports CPU inference and optional CUDA acceleration with the same fitted coefficients. We ran the public ridge solves in double precision with CUDA and computed calibration maps and metrics on the CPU. We generated fresh Stella predictions on an NVIDIA GeForce RTX 3080 under Windows Subsystem for Linux using the 0.6.0 CUDA service. The service shares encoder activations across profiles.
+\href{https://github.com/cburst/oollim}{\textit{oollim}} supports CPU inference and optional CUDA acceleration with the same fitted coefficients. We ran the public ridge solves in double precision with CUDA and computed calibration maps and metrics on the CPU. We generated fresh Stella predictions on an NVIDIA GeForce RTX 3080 under Windows Subsystem for Linux using the 0.6.0 CUDA service. The service shares encoder activations across profiles.
 
 \section{External evaluation}
 \subsection{Independent recordings and ratings}
 University EFL learners in China ($n=98$), Korea ($n=101$), and Japan ($n=107$) read \textit{Please Call Stella} on smartphones. Excluding one overlength recording left 305 readings. Three university instructors independently rated each reading on 0--100 scales (Appendix~\ref{app:raters}). Earlier work examined Stella with previous models. We used only public data to select and fit the present profiles. We distinguish the public winner from exploratory comparisons among those profiles on Stella.
 
-We scored passages whole and averaged scorable sentences with equal weight. All 305 whole recordings and 1,212 of 1,216 assigned clips returned verified Oollim scores. Four missing clips affected two sentence means. We retained available scores without imputing zeros. We reused OpenPronounce 1.1.0 results \cite{op} and the December 17, 2026 Azure export \cite{azure}. The fixed ensemble averages unrounded Oollim and OpenPronounce scores on matched units before sentence aggregation.
+We scored passages whole and averaged scorable sentences with equal weight. All 305 whole recordings and 1,212 of 1,216 assigned clips returned verified \textit{oollim} scores. Four missing clips affected two sentence means. We retained available scores without imputing zeros. We reused OpenPronounce 1.1.0 results \cite{op} and the December 17, 2026 Azure export \cite{azure}. The fixed ensemble averages unrounded \textit{oollim} and OpenPronounce scores on matched units before sentence aggregation.
 
 \subsection{Metrics and human benchmark}
-For each rater we compared that rater with the mean of the other two. Each system was evaluated against the same three two-rater means. We averaged the three values of each statistic \cite{spearman,cohen,stemler}. We multiplied Oollim scores by ten. QWK used integer scores bounded to 0--100 with half points rounded up. Rank correlation and MAE used unrounded scores. We resampled identical audio together for confidence intervals \cite{efron,field}.
+For each rater we compared that rater with the mean of the other two. Each system was evaluated against the same three two-rater means. We averaged the three values of each statistic \cite{spearman,cohen,stemler}. We multiplied \textit{oollim} scores by ten. QWK used integer scores bounded to 0--100 with half points rounded up. Rank correlation and MAE used unrounded scores. We resampled identical audio together for confidence intervals \cite{efron,field}.
 
 \begin{table}[H]
 \centering\small\setlength{\tabcolsep}{3.1pt}
@@ -66,30 +66,30 @@ Construct & System & Family & $\rho$ [95\% CI] & QWK [95\% CI] & MAE & Score/300
 Accuracy & Human benchmark & -- & 0.809 [0.768, 0.841] & 0.704 [0.656, 0.744] & 7.81 & --\\
  & Azure & -- & 0.765 [0.712, 0.807] & 0.111 [0.086, 0.140] & 25.87 & 86.0\\
  & OpenPronounce & -- & 0.581 [0.487, 0.659] & 0.470 [0.397, 0.536] & 7.64 & 184.1\\
- & Oollim & AKS & 0.865 [0.829, 0.892] & 0.852 [0.825, 0.874] & 4.99 & 298.1\\
- & Oollim + OpenPronounce & AKS & 0.831 [0.789, 0.865] & 0.764 [0.724, 0.797] & 5.46 & 278.3\\
- & Oollim & AS & 0.875 [0.843, 0.899] & 0.839 [0.810, 0.864] & 4.98 & 298.3\\
- & Oollim + OpenPronounce & AS & 0.833 [0.790, 0.866] & 0.740 [0.699, 0.775] & 5.56 & 274.9\\
+ & \textit{oollim} & AKS & 0.865 [0.829, 0.892] & 0.852 [0.825, 0.874] & 4.99 & 298.1\\
+ & \textit{oollim} + OpenPronounce & AKS & 0.831 [0.789, 0.865] & 0.764 [0.724, 0.797] & 5.46 & 278.3\\
+ & \textit{oollim} & AS & 0.875 [0.843, 0.899] & 0.839 [0.810, 0.864] & 4.98 & 298.3\\
+ & \textit{oollim} + OpenPronounce & AS & 0.833 [0.790, 0.866] & 0.740 [0.699, 0.775] & 5.56 & 274.9\\
 \midrule
 Fluency & Human benchmark & -- & 0.807 [0.767, 0.840] & 0.739 [0.693, 0.779] & 6.72 & --\\
  & Azure & -- & 0.656 [0.585, 0.722] & 0.084 [0.063, 0.109] & 27.50 & 102.8\\
  & OpenPronounce & -- & 0.703 [0.633, 0.762] & 0.614 [0.551, 0.670] & 6.57 & 251.2\\
- & Oollim & AKS & 0.866 [0.829, 0.896] & 0.784 [0.743, 0.819] & 6.55 & 288.0\\
- & Oollim + OpenPronounce & AKS & 0.839 [0.795, 0.874] & 0.815 [0.776, 0.847] & 5.01 & 294.8\\
- & Oollim & AS & 0.890 [0.862, 0.913] & 0.743 [0.697, 0.781] & 7.29 & 282.7\\
- & Oollim + OpenPronounce & AS & 0.851 [0.811, 0.883] & 0.809 [0.770, 0.841] & 5.11 & 294.9\\
+ & \textit{oollim} & AKS & 0.866 [0.829, 0.896] & 0.784 [0.743, 0.819] & 6.55 & 288.0\\
+ & \textit{oollim} + OpenPronounce & AKS & 0.839 [0.795, 0.874] & 0.815 [0.776, 0.847] & 5.01 & 294.8\\
+ & \textit{oollim} & AS & 0.890 [0.862, 0.913] & 0.743 [0.697, 0.781] & 7.29 & 282.7\\
+ & \textit{oollim} + OpenPronounce & AS & 0.851 [0.811, 0.883] & 0.809 [0.770, 0.841] & 5.11 & 294.9\\
 \midrule
 Prosody & Human benchmark & -- & 0.807 [0.765, 0.842] & 0.742 [0.699, 0.777] & 6.64 & --\\
  & Azure & -- & 0.732 [0.665, 0.791] & 0.346 [0.294, 0.395] & 11.45 & 176.1\\
  & OpenPronounce & -- & 0.682 [0.608, 0.747] & 0.525 [0.465, 0.581] & 7.66 & 207.0\\
- & Oollim & AKS & 0.888 [0.858, 0.912] & 0.872 [0.848, 0.891] & 4.50 & 298.3\\
- & Oollim + OpenPronounce & AKS & 0.853 [0.812, 0.884] & 0.794 [0.760, 0.823] & 5.12 & 280.1\\
- & Oollim & AS & 0.898 [0.871, 0.919] & 0.858 [0.829, 0.881] & 4.65 & 297.5\\
- & Oollim + OpenPronounce & AS & 0.861 [0.822, 0.890] & 0.804 [0.772, 0.831] & 4.86 & 283.9\\
+ & \textit{oollim} & AKS & 0.888 [0.858, 0.912] & 0.872 [0.848, 0.891] & 4.50 & 298.3\\
+ & \textit{oollim} + OpenPronounce & AKS & 0.853 [0.812, 0.884] & 0.794 [0.760, 0.823] & 5.12 & 280.1\\
+ & \textit{oollim} & AS & 0.898 [0.871, 0.919] & 0.858 [0.829, 0.881] & 4.65 & 297.5\\
+ & \textit{oollim} + OpenPronounce & AS & 0.861 [0.822, 0.890] & 0.804 [0.772, 0.831] & 4.86 & 283.9\\
 \bottomrule
 \end{tabular}
 \par\smallskip\begin{minipage}{.98\linewidth}\footnotesize
-Oollim and OpenPronounce use sentence means. Azure uses archived passage scores. Each metric contributes up to 100 points using the full Stella comparison range (Appendix~\ref{app:external}). Human ratings supply the benchmark and do not enter the scaling. Higher is better except for MAE.
+\textit{oollim} and OpenPronounce use sentence means. Azure uses archived passage scores. Each metric contributes up to 100 points using the full Stella comparison range (Appendix~\ref{app:external}). Human ratings supply the benchmark and do not enter the scaling. Higher is better except for MAE.
 \end{minipage}
 \end{table}
 
@@ -103,7 +103,7 @@ The scoring unit had a larger effect on some errors than the choice of training 
 \section{Discussion}
 A system can preserve the ordering of speakers while placing their scores on a different part of the rating scale. Passage duration and the distribution of pauses change when a recording is segmented. Averaging sentence predictions also changes the influence of long sentences. Our comparison measures their combined effect. It cannot isolate the contribution of either mechanism.
 
-The ensemble improved numerical fluency agreement for AKS, but standalone Oollim gave better accuracy and prosody results. In a separate exploratory analysis, a linear mapping learned from other Stella recordings brought standalone AS fluency MAE to 4.43 (Appendix~\ref{app:cal}). This result estimates performance with access to local ratings.
+The ensemble improved numerical fluency agreement for AKS, but standalone \textit{oollim} gave better accuracy and prosody results. In a separate exploratory analysis, a linear mapping learned from other Stella recordings brought standalone AS fluency MAE to 4.43 (Appendix~\ref{app:cal}). This result estimates performance with access to local ratings.
 
 \section{Limitations}
 The three public sets differ in size, rubric, and language background. Equal weighting gives the 36-item J-AESOP development set considerable influence. The private sample covers a single read passage and three raters. Agreement with a two-rater mean cannot establish suitability for high-stakes decisions or spontaneous speech \cite{kane}. The paired comparisons in Appendix~\ref{app:paired} condition on the selected systems and observed raters. A new task and panel would provide a stronger test of transfer.
@@ -219,57 +219,57 @@ Removing XLS-R produced the largest decline in the composite for each construct,
 \clearpage
 \section{Stella scores by training family and scoring unit}\label{app:external}
 \begin{table}[H]\centering\small\setlength{\tabcolsep}{5pt}
-\caption{Raw profiles, $N=305$. Blend denotes the equal-weight average of the named Oollim family and OpenPronounce. Each system contributes a whole-passage score and an unweighted mean of sentence scores.}
+\caption{Raw profiles, $N=305$. Blend denotes the equal-weight average of the named \textit{oollim} family and OpenPronounce. Each system contributes a whole-passage score and an unweighted mean of sentence scores.}
 \begin{tabular}{@{}llrrrrrrrr@{}}\toprule
 &&\multicolumn{4}{c}{Whole passage}&\multicolumn{4}{c}{Sentence mean}\\
 \cmidrule(lr){3-6}\cmidrule(lr){7-10}
 Target & System & $\rho$ & QWK & MAE & /300 & $\rho$ & QWK & MAE & /300\\\midrule
 Accuracy & OpenPronounce  & 0.642 & 0.463 & 8.91 & 188.4 & 0.581 & 0.470 & 7.64 & 184.1\\
- & Oollim A & 0.796 & 0.347 & 18.54 & 156.6 & 0.781 & 0.438 & 13.53 & 189.2\\
+ & \textit{oollim} A & 0.796 & 0.347 & 18.54 & 156.6 & 0.781 & 0.438 & 13.53 & 189.2\\
  & Blend A & 0.811 & 0.612 & 7.99 & 242.9 & 0.811 & 0.541 & 8.60 & 231.1\\
- & Oollim K & 0.790 & 0.585 & 10.64 & 223.2 & 0.768 & 0.560 & 10.45 & 216.9\\
+ & \textit{oollim} K & 0.790 & 0.585 & 10.64 & 223.2 & 0.768 & 0.560 & 10.45 & 216.9\\
  & Blend K & 0.796 & 0.732 & 6.19 & 264.2 & 0.768 & 0.606 & 7.65 & 235.9\\
- & Oollim S & 0.822 & 0.655 & 6.28 & 258.6 & 0.833 & 0.487 & 9.36 & 224.7\\
+ & \textit{oollim} S & 0.822 & 0.655 & 6.28 & 258.6 & 0.833 & 0.487 & 9.36 & 224.7\\
  & Blend S & 0.796 & 0.588 & 7.27 & 240.5 & 0.747 & 0.563 & 7.40 & 227.7\\
- & Oollim AK & 0.850 & 0.468 & 16.15 & 193.5 & 0.853 & 0.589 & 11.46 & 231.6\\
+ & \textit{oollim} AK & 0.850 & 0.468 & 16.15 & 193.5 & 0.853 & 0.589 & 11.46 & 231.6\\
  & Blend AK & 0.843 & 0.709 & 7.06 & 265.8 & 0.829 & 0.656 & 7.76 & 253.0\\
- & Oollim AS & 0.870 & 0.546 & 12.58 & 223.8 & 0.875 & 0.839 & 4.98 & 298.3\\
+ & \textit{oollim} AS & 0.870 & 0.546 & 12.58 & 223.8 & 0.875 & 0.839 & 4.98 & 298.3\\
  & Blend AS & 0.855 & 0.736 & 6.12 & 275.8 & 0.833 & 0.740 & 5.56 & 274.9\\
- & Oollim KS & 0.797 & 0.606 & 9.68 & 231.7 & 0.794 & 0.748 & 6.28 & 265.4\\
+ & \textit{oollim} KS & 0.797 & 0.606 & 9.68 & 231.7 & 0.794 & 0.748 & 6.28 & 265.4\\
  & Blend KS & 0.805 & 0.721 & 6.00 & 265.3 & 0.784 & 0.701 & 6.01 & 258.8\\
- & Oollim AKS & 0.859 & 0.578 & 12.09 & 228.2 & 0.865 & 0.852 & 4.99 & 298.1\\
+ & \textit{oollim} AKS & 0.859 & 0.578 & 12.09 & 228.2 & 0.865 & 0.852 & 4.99 & 298.1\\
  & Blend AKS & 0.848 & 0.760 & 5.96 & 278.6 & 0.831 & 0.764 & 5.46 & 278.3\\
 \midrule
 Fluency & OpenPronounce  & 0.784 & 0.719 & 5.72 & 275.1 & 0.703 & 0.614 & 6.57 & 251.2\\
- & Oollim A & 0.839 & 0.502 & 13.26 & 226.1 & 0.836 & 0.574 & 10.36 & 245.4\\
+ & \textit{oollim} A & 0.839 & 0.502 & 13.26 & 226.1 & 0.836 & 0.574 & 10.36 & 245.4\\
  & Blend A & 0.851 & 0.668 & 8.03 & 267.1 & 0.847 & 0.654 & 7.38 & 267.6\\
- & Oollim K & 0.850 & 0.476 & 15.02 & 217.3 & 0.833 & 0.622 & 9.97 & 252.2\\
+ & \textit{oollim} K & 0.850 & 0.476 & 15.02 & 217.3 & 0.833 & 0.622 & 9.97 & 252.2\\
  & Blend K & 0.862 & 0.660 & 8.59 & 265.1 & 0.821 & 0.684 & 7.38 & 268.3\\
- & Oollim S & 0.866 & 0.717 & 5.72 & 283.4 & 0.879 & 0.481 & 10.86 & 237.2\\
+ & \textit{oollim} S & 0.866 & 0.717 & 5.72 & 283.4 & 0.879 & 0.481 & 10.86 & 237.2\\
  & Blend S & 0.851 & 0.741 & 5.42 & 285.8 & 0.831 & 0.690 & 6.52 & 273.4\\
- & Oollim AK & 0.871 & 0.457 & 16.42 & 211.7 & 0.860 & 0.607 & 10.63 & 250.7\\
+ & \textit{oollim} AK & 0.871 & 0.457 & 16.42 & 211.7 & 0.860 & 0.607 & 10.63 & 250.7\\
  & Blend AK & 0.869 & 0.648 & 9.19 & 262.1 & 0.836 & 0.677 & 7.61 & 268.2\\
- & Oollim AS & 0.886 & 0.684 & 8.96 & 268.9 & 0.890 & 0.743 & 7.29 & 282.7\\
+ & \textit{oollim} AS & 0.886 & 0.684 & 8.96 & 268.9 & 0.890 & 0.743 & 7.29 & 282.7\\
  & Blend AS & 0.873 & 0.775 & 6.26 & 288.7 & 0.851 & 0.809 & 5.11 & 294.9\\
- & Oollim KS & 0.846 & 0.656 & 9.15 & 260.8 & 0.857 & 0.716 & 7.81 & 274.1\\
+ & \textit{oollim} KS & 0.846 & 0.656 & 9.15 & 260.8 & 0.857 & 0.716 & 7.81 & 274.1\\
  & Blend KS & 0.856 & 0.755 & 6.28 & 284.6 & 0.837 & 0.798 & 5.29 & 291.4\\
- & Oollim AKS & 0.870 & 0.639 & 10.25 & 256.9 & 0.866 & 0.784 & 6.55 & 288.0\\
+ & \textit{oollim} AKS & 0.870 & 0.639 & 10.25 & 256.9 & 0.866 & 0.784 & 6.55 & 288.0\\
  & Blend AKS & 0.867 & 0.757 & 6.72 & 284.1 & 0.839 & 0.815 & 5.01 & 294.8\\
 \midrule
 Prosody & OpenPronounce  & 0.764 & 0.569 & 6.63 & 231.0 & 0.682 & 0.525 & 7.66 & 207.0\\
- & Oollim A & 0.821 & 0.443 & 14.70 & 187.2 & 0.824 & 0.503 & 11.82 & 208.6\\
+ & \textit{oollim} A & 0.821 & 0.443 & 14.70 & 187.2 & 0.824 & 0.503 & 11.82 & 208.6\\
  & Blend A & 0.841 & 0.554 & 9.58 & 228.1 & 0.838 & 0.558 & 9.05 & 230.6\\
- & Oollim K & 0.858 & 0.468 & 15.24 & 193.8 & 0.846 & 0.617 & 10.11 & 234.0\\
+ & \textit{oollim} K & 0.858 & 0.468 & 15.24 & 193.8 & 0.846 & 0.617 & 10.11 & 234.0\\
  & Blend K & 0.861 & 0.583 & 9.79 & 234.0 & 0.825 & 0.635 & 8.33 & 241.0\\
- & Oollim S & 0.856 & 0.558 & 8.17 & 237.6 & 0.871 & 0.615 & 7.56 & 249.9\\
+ & \textit{oollim} S & 0.856 & 0.558 & 8.17 & 237.6 & 0.871 & 0.615 & 7.56 & 249.9\\
  & Blend S & 0.859 & 0.583 & 6.89 & 247.2 & 0.830 & 0.719 & 5.57 & 265.0\\
- & Oollim AK & 0.883 & 0.464 & 16.30 & 192.6 & 0.884 & 0.628 & 10.29 & 240.9\\
+ & \textit{oollim} AK & 0.883 & 0.464 & 16.30 & 192.6 & 0.884 & 0.628 & 10.29 & 240.9\\
  & Blend AK & 0.880 & 0.590 & 10.24 & 235.9 & 0.855 & 0.646 & 8.32 & 247.4\\
- & Oollim AS & 0.892 & 0.600 & 11.07 & 235.2 & 0.898 & 0.858 & 4.65 & 297.5\\
+ & \textit{oollim} AS & 0.892 & 0.600 & 11.07 & 235.2 & 0.898 & 0.858 & 4.65 & 297.5\\
  & Blend AS & 0.888 & 0.662 & 7.85 & 257.0 & 0.861 & 0.804 & 4.86 & 283.9\\
- & Oollim KS & 0.843 & 0.607 & 10.16 & 232.1 & 0.851 & 0.796 & 5.87 & 276.4\\
+ & \textit{oollim} KS & 0.843 & 0.607 & 10.16 & 232.1 & 0.851 & 0.796 & 5.87 & 276.4\\
  & Blend KS & 0.853 & 0.658 & 7.48 & 252.4 & 0.835 & 0.801 & 5.00 & 278.6\\
- & Oollim AKS & 0.883 & 0.534 & 13.21 & 215.7 & 0.888 & 0.872 & 4.50 & 298.3\\
+ & \textit{oollim} AKS & 0.883 & 0.534 & 13.21 & 215.7 & 0.888 & 0.872 & 4.50 & 298.3\\
  & Blend AKS & 0.879 & 0.626 & 8.79 & 246.9 & 0.853 & 0.794 & 5.12 & 280.1\\
 \bottomrule\end{tabular}\end{table}
 Within each Stella construct and comparison, for a metric $m$ with observed extrema $L$ and $U$, the component is $100(m-L)/(U-L)$ for correlation and kappa, and $100(U-m)/(U-L)$ for MAE. The sum uses unrounded values. We retained the original comparison ranges so that omitting rows from the paper would not change the scores. The raw comparison covered 40 entries for accuracy and fluency and 35 for prosody, including the two units above, Azure, and eligible archived services. The calibrated comparison added 14 joint regressions. Extrema were computed separately by mode. Totals describe relative standing within a comparison. They cannot measure absolute gains between comparisons.
@@ -277,7 +277,7 @@ Within each Stella construct and comparison, for a metric $m$ with observed extr
 \endgroup\section{Local recalibration and combinations}\label{app:cal}
 The public calibration modes in Appendix~\ref{app:grid} require no Stella ratings. Here we instead start with raw public profiles and ask what could be achieved with ratings from the target task. We grouped 305 rows by identical decoded mono 16-kHz audio, leaving 285 groups. For each group, we fitted least squares on all other groups to predict the three-rater mean, then bounded held-out predictions to 0--100. No held-out rating contributed to its own fit. Each construct and system received its own coefficients.
 
-For standalone score $x$ the mapping was $a+bx$. For the fixed blend of Oollim $x_1$ and OpenPronounce $x_2$ it was $a+b(x_1+x_2)/2$. Joint regression used $a+b_1x_1+b_2x_2$, a supervised ensemble that can assign the inputs different weights. We used the same matched clips for the two combinations.
+For standalone score $x$ the mapping was $a+bx$. For the fixed blend of \textit{oollim} $x_1$ and OpenPronounce $x_2$ it was $a+b(x_1+x_2)/2$. Joint regression used $a+b_1x_1+b_2x_2$, a supervised ensemble that can assign the inputs different weights. We used the same matched clips for the two combinations.
 \begin{table}[H]\centering\small\setlength{\tabcolsep}{3.1pt}
 \caption{Exploratory Stella recalibration with grouped held-out predictions. The plus sign denotes the recalibrated 50/50 average. Units match Table~\ref{tab:main}.}\label{tab:cal}
 \begin{tabular}{@{}lllcccc@{}}\toprule
@@ -285,30 +285,30 @@ Construct & System & Family & $\rho$ [95\% CI] & QWK [95\% CI] & MAE & Score/300
 Accuracy & Human benchmark & -- & 0.809 [0.768, 0.841] & 0.704 [0.656, 0.744] & 7.81 & --\\
  & Azure & -- & 0.755 [0.701, 0.798] & 0.573 [0.512, 0.627] & 7.55 & 179.2\\
  & OpenPronounce & -- & 0.576 [0.481, 0.654] & 0.494 [0.419, 0.561] & 7.61 & 135.5\\
- & Oollim & AKS & 0.864 [0.828, 0.891] & 0.841 [0.812, 0.865] & 4.84 & 298.3\\
- & Oollim + OpenPronounce & AKS & 0.830 [0.787, 0.863] & 0.799 [0.760, 0.830] & 5.35 & 274.6\\
- & Oollim & AS & 0.874 [0.841, 0.898] & 0.838 [0.811, 0.861] & 4.87 & 299.0\\
- & Oollim + OpenPronounce & AS & 0.831 [0.788, 0.865] & 0.791 [0.752, 0.823] & 5.40 & 272.5\\
+ & \textit{oollim} & AKS & 0.864 [0.828, 0.891] & 0.841 [0.812, 0.865] & 4.84 & 298.3\\
+ & \textit{oollim} + OpenPronounce & AKS & 0.830 [0.787, 0.863] & 0.799 [0.760, 0.830] & 5.35 & 274.6\\
+ & \textit{oollim} & AS & 0.874 [0.841, 0.898] & 0.838 [0.811, 0.861] & 4.87 & 299.0\\
+ & \textit{oollim} + OpenPronounce & AS & 0.831 [0.788, 0.865] & 0.791 [0.752, 0.823] & 5.40 & 272.5\\
  & Joint regression & AKS & 0.863 [0.826, 0.890] & 0.839 [0.809, 0.864] & 4.86 & 297.4\\
  & Joint regression & AS & 0.874 [0.841, 0.898] & 0.837 [0.809, 0.860] & 4.88 & 298.3\\
 \midrule
 Fluency & Human benchmark & -- & 0.807 [0.767, 0.840] & 0.739 [0.693, 0.779] & 6.72 & --\\
  & Azure & -- & 0.638 [0.565, 0.706] & 0.490 [0.414, 0.560] & 7.71 & 156.4\\
  & OpenPronounce & -- & 0.699 [0.629, 0.759] & 0.644 [0.582, 0.699] & 6.38 & 210.9\\
- & Oollim & AKS & 0.865 [0.828, 0.895] & 0.843 [0.813, 0.869] & 4.67 & 290.2\\
- & Oollim + OpenPronounce & AKS & 0.838 [0.793, 0.873] & 0.815 [0.776, 0.847] & 4.93 & 278.2\\
- & Oollim & AS & 0.889 [0.860, 0.912] & 0.860 [0.834, 0.881] & 4.43 & 300.0\\
- & Oollim + OpenPronounce & AS & 0.850 [0.809, 0.882] & 0.825 [0.789, 0.855] & 4.81 & 283.3\\
+ & \textit{oollim} & AKS & 0.865 [0.828, 0.895] & 0.843 [0.813, 0.869] & 4.67 & 290.2\\
+ & \textit{oollim} + OpenPronounce & AKS & 0.838 [0.793, 0.873] & 0.815 [0.776, 0.847] & 4.93 & 278.2\\
+ & \textit{oollim} & AS & 0.889 [0.860, 0.912] & 0.860 [0.834, 0.881] & 4.43 & 300.0\\
+ & \textit{oollim} + OpenPronounce & AS & 0.850 [0.809, 0.882] & 0.825 [0.789, 0.855] & 4.81 & 283.3\\
  & Joint regression & AKS & 0.864 [0.827, 0.894] & 0.840 [0.808, 0.866] & 4.68 & 289.4\\
  & Joint regression & AS & 0.888 [0.859, 0.912] & 0.860 [0.834, 0.881] & 4.45 & 299.6\\
 \midrule
 Prosody & Human benchmark & -- & 0.807 [0.765, 0.842] & 0.742 [0.699, 0.777] & 6.64 & --\\
  & Azure & -- & 0.730 [0.662, 0.789] & 0.679 [0.611, 0.734] & 6.13 & 205.4\\
  & OpenPronounce & -- & 0.678 [0.604, 0.744] & 0.623 [0.561, 0.679] & 6.50 & 181.4\\
- & Oollim & AKS & 0.887 [0.857, 0.911] & 0.865 [0.841, 0.885] & 4.26 & 297.6\\
- & Oollim + OpenPronounce & AKS & 0.852 [0.811, 0.883] & 0.830 [0.798, 0.857] & 4.75 & 276.2\\
- & Oollim & AS & 0.897 [0.869, 0.918] & 0.866 [0.843, 0.886] & 4.23 & 300.0\\
- & Oollim + OpenPronounce & AS & 0.860 [0.821, 0.890] & 0.837 [0.806, 0.861] & 4.68 & 279.9\\
+ & \textit{oollim} & AKS & 0.887 [0.857, 0.911] & 0.865 [0.841, 0.885] & 4.26 & 297.6\\
+ & \textit{oollim} + OpenPronounce & AKS & 0.852 [0.811, 0.883] & 0.830 [0.798, 0.857] & 4.75 & 276.2\\
+ & \textit{oollim} & AS & 0.897 [0.869, 0.918] & 0.866 [0.843, 0.886] & 4.23 & 300.0\\
+ & \textit{oollim} + OpenPronounce & AS & 0.860 [0.821, 0.890] & 0.837 [0.806, 0.861] & 4.68 & 279.9\\
  & Joint regression & AKS & 0.887 [0.856, 0.910] & 0.865 [0.840, 0.885] & 4.28 & 297.1\\
  & Joint regression & AS & 0.897 [0.869, 0.919] & 0.867 [0.844, 0.886] & 4.24 & 299.9\\
 \bottomrule\end{tabular}\end{table}
@@ -357,7 +357,7 @@ The original human-evaluation study reports three experienced university raters.
 Before evaluating the source recordings, the raters jointly assessed separate Stella recordings spanning proficiency levels and discussed discrepancies to establish shared criteria for segmental accuracy, fluency, and prosody. They then scored the 306 source recordings independently in randomized order, blinded to participant identity and automated scores. Ratings used a 0--100 scale in five-point increments, with communicative-effectiveness anchors labelled ``High Intelligibility'' above 85 and ``Low Intelligibility'' below 40. These are the documented general scale anchors, not a newly constructed analytic rubric for each dimension. The original study's authors served as its raters; their ratings were reused as the external reference for the present model evaluation. One recording was subsequently excluded for excessive duration, leaving the matched 305-recording cohort. Human calibration used separate recordings and did not fit or calibrate any automated scorer.
 
 Each encoder returns 1,024-dimensional frame representations and valid-frame lengths or masks. Masked temporal means and population standard deviations, adding $10^{-5}$ to the variance before the square root, produce 2,048-dimensional vectors \cite{pooling}. Model revisions, implementation checksums, and the CMU dictionary are pinned. The versioned ARPAbet-to-IPA mapping converts dictionary phones to the PhoneticXeus inventory, including diphthong splitting and unstressed-vowel handling \cite{cmudict,cmutools}.  Seventeen diagnostics summarize phone probabilities and entropy \cite{shannon}, CTC blank behavior, predicted and expected phone rates, reference coverage, relative sequence length, edit operations \cite{editdistance}, and CTC negative log-likelihoods normalized by frame and reference-token counts \cite{ctc}. CTC sums valid paths for the expected sequence rather than assigning one forced alignment; the diagnostics are not error-free phonetic diagnoses.
-Oollim 0.6.0 first consults its pinned pronunciation dictionary. The default fallback permits text normalization, compound processing, and predicted pronunciations, with unresolved cases flagged for review. Strict dictionary lookup remains available. The private recordings and individual ratings are excluded from the software distribution.
+\textit{oollim} 0.6.0 first consults its pinned pronunciation dictionary. The default fallback permits text normalization, compound processing, and predicted pronunciations, with unresolved cases flagged for review. Strict dictionary lookup remains available. The private recordings and individual ratings are excluded from the software distribution.
 \section{Replication and reporting}
 The release separates publicly reproducible development from evaluation on private speech. The repository supplies the feature grid, speaker-fold procedure, ridge solver, and per-corpus development metrics. Corpus access and model licenses apply. The script \texttt{experiments/scalar-v2/exhaustive.py} runs the search from prepared feature caches. The leader register retains ties. Each deployed profile freezes one head per target, with any training-derived affine transformation incorporated into its coefficients and intercept.
 
