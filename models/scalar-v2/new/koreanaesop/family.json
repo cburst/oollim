@@ -1,0 +1,22 @@
+{
+  "schema_version": "oollim-family-v2",
+  "feature_protocol": "pinned-layers-v1",
+  "family": "koreanaesop",
+  "selection": "scalar_mse",
+  "model_version": "scalar-v2-new-koreanaesop",
+  "heads": {
+    "accuracy": "accuracy.npz",
+    "fluency": "fluency.npz",
+    "prosody": "prosody.npz"
+  },
+  "files": {
+    "accuracy.npz": "da22f8fdf2be930dd6757b5eb82ea4a0e6f392d97160ee1cd459f17f62840ed1",
+    "accuracy.json": "60c51eba5769d1dc132b42c0c16d1d1e22d833e5a7dfd12d11f9fcc7bd78716e",
+    "fluency.npz": "7a82d7a5abbfe41d292fba8a5499b5ef06a7fffcd8e1f89d815d69e371129555",
+    "fluency.json": "571949f93781618889a1a979aa3c9cdd0945072a20344055c6223f6252b21fae",
+    "prosody.npz": "498e28f49e4340094a321517f0840591e1f8c15b62907c63857ab386373274ad",
+    "prosody.json": "7bdb36644c2fbb22851811f61cc9d16728408ed1f962f429b99ce4e7ce4af1ed"
+  },
+  "reference_required": true,
+  "max_duration_seconds": 120
+}

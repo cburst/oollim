@@ -84,7 +84,7 @@ def test_gui_routes_current_and_custom_heads(window,tmp_path,monkeypatch):
         assert args[args.index('--'+construct+'-model')+1]==str(construct_bundle_path(construct,family,method,layers))
     window.timer.stop();window.finished(130)
     window.options.click()
-    assert window.advanced_panel.isHidden() and window.scoring.currentText()=='Current leaders'
+    assert window.advanced_panel.isHidden() and window.scoring.currentText()=='Public CV default'
     assert window.options.text()=='Advanced options'
 
 
@@ -95,6 +95,6 @@ def test_gui_representation_choices_stay_trained(window):
     assert fields['layers'].currentData()=='new'
     fields['layers'].setCurrentIndex(fields['layers'].findData('old'))
     assert fields['group'].currentIndex()==0
-    assert window.construct_controls['prosody']['layers'].count()==1
-    assert window.construct_controls['fluency']['group'].count()==1
+    assert window.construct_controls['prosody']['layers'].count()==2
+    assert window.construct_controls['fluency']['group'].count()==2
     assert len({button.width() for button in (window.start,window.options,window.stop,window.open_pdf)})==1

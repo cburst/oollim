@@ -1,0 +1,23 @@
+{
+  "raw-speechocean": "a1843595007cfea0954287fddf1c9e7ba2b5e95d9bf38332c236da312cb6b5d3",
+  "raw-korean": "1e6d4ee890d9ba928095bea3f4f810d32e52dad938bf21488b9151c817cc8574",
+  "raw-aesop": "fc4b7fd355d872ed0a7089f3103f915bd4ef5850c66f8b4562df8c24854ebea0",
+  "raw-koreanocean": "7ee2673bddd77939ee52baeca511e6bb8b1cddb343aa3bb6f0d52b3de90f2f59",
+  "raw-aesopocean": "e51f26ae91c8ba91802fde8ba9947c3f4a983ffabfef065c2650604212aaaf90",
+  "raw-koreanaesop": "fcd49c4438988f9c0f369efdcb17215bcc8d29b3feb2907c2742f7ac4e2c030f",
+  "raw-aesopkoreanocean": "9d0336fffe2bdd9afb3c29b221a5be5e5614d7b4e6ef9477d002856543dd9935",
+  "calibrated-speechocean": "c5399325bc6476dc0903e2868ce5eb3aae1a303832fabfdf06ba1d892a42f8d7",
+  "calibrated-korean": "1adaf1c0ff68b31b5b6923488042fd60409deaa3659e3918333280c5cb16d98e",
+  "calibrated-aesop": "aec55717bc720e6b0281671da87b676e4195b54f6fc752065bb85c642d28be4a",
+  "calibrated-koreanocean": "dd77204c7d9c5af3ef68f32b0e4089069a12811f2f7924d74538705ea20fa0b0",
+  "calibrated-aesopocean": "785bc5c385c4922b22fbcc64ae576d81ddabba858a30be5ba7ca6dca4db7a7f2",
+  "calibrated-koreanaesop": "1644ac0db75935fe367be399c64b247940d445688f5689f8bc31035da0d41362",
+  "calibrated-aesopkoreanocean": "7caab633e7d2d290b12d0224313f3dfab64dd2a9389bb0af25fc17f7ce1f0d4c",
+  "nested-speechocean": "eb1d72c8e46f0bb0592b31a92108e859d10066254641f8b2c37aeedd66b3a949",
+  "nested-korean": "c6330acd130ea013ef9e2279e322641b3588681c18641e31d1c730ae03a334bb",
+  "nested-aesop": "f30ab38c29d23b26a09fec79db1f65a256f396ce665ec075f2e07c26270a659c",
+  "nested-koreanocean": "9dca188efb2d1c0cf224002b9681f8f7483835ce0e823f46c80b0e6de61a27e8",
+  "nested-aesopocean": "0654df808520413497f06135e60c0473718397c12c6853d64f15a990405ad3ab",
+  "nested-koreanaesop": "6dc5a992f3911b95ac417708b415eae1f825585e7e41629254dce188627e03a9",
+  "nested-aesopkoreanocean": "809512b49d40fafa5bff8215ce417e09def47597edbf2ed446d4d03f5ff4a9f9"
+}

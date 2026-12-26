@@ -1,0 +1,16 @@
+corpus,fold,train_rows,test_rows,train_speakers,test_speakers,speaker_overlap
+speechocean,1,2000,500,100,25,0
+speechocean,2,2000,500,100,25,0
+speechocean,3,2000,500,100,25,0
+speechocean,4,2000,500,100,25,0
+speechocean,5,2000,500,100,25,0
+korean,1,2667,668,587,147,0
+korean,2,2668,667,587,147,0
+korean,3,2668,667,587,147,0
+korean,4,2668,667,587,147,0
+korean,5,2669,666,588,146,0
+aesop,1,115,29,115,29,0
+aesop,2,115,29,115,29,0
+aesop,3,115,29,115,29,0
+aesop,4,115,29,115,29,0
+aesop,5,116,28,116,28,0

@@ -46,14 +46,15 @@ def align_ctc(logp, tokens, blank):
     return [np.flatnonzero(path == 2*i+1) for i in range(len(tokens))]
 
 
-def _assess_segments(decoded, reference, bundle_path, temp, event):
+def _assess_segments(decoded, reference, bundle_path, temp, event, *, strict_reference=False):
     from .common import ROOT, RESOURCES, imports_path
     imports_path()
     import torch
     import soundfile as sf
     from pronunciation.audio import read_audio, batch_audio
     from pronunciation.phonetic import PhoneticXeus
-    from pronunciation.text_reference import load_dictionary, text_to_phones
+    from pronunciation.text_reference import load_dictionary
+    from pronunciation.reference_lookup import TOKEN, lookup
     from pronunciation.phone_features import reference_tokens
     from pronunciation.fusion import UnifiedScorer, DIMENSIONS
     from .engine import load_bundle
@@ -65,14 +66,16 @@ def _assess_segments(decoded, reference, bundle_path, temp, event):
         dictionary = load_dictionary(RESOURCES/'text-reference-v1/cmudict.dict')
         word_rows = []
         for sentence_index, (start,end) in enumerate(spans):
-            for match in re.finditer(r"[A-Za-z]+(?:['’][A-Za-z]+)*|[^\W_]+", reference[start:end]):
+            pattern = re.compile(r"[A-Za-z]+(?:['’][A-Za-z]+)*|[^\W_]+") if strict_reference else TOKEN
+            for match in pattern.finditer(reference[start:end]):
                 word_rows.append(dict(text=match.group(), char_start=start+match.start(), char_end=start+match.end(), sentence_index=sentence_index))
         event(4,'running','Aligning reference phones for word accuracy and sentence timing')
         model = PhoneticXeus(RESOURCES/'phoneticxeus').eval()
         with torch.inference_mode(): out = model(batch_audio([waveform]))[0]
         token_ids=[]; word_ranges=[]
         for word in word_rows:
-            phones,status=text_to_phones(word['text'],dictionary)
+            phones,status=lookup(word['text'],dictionary,strict_reference)
+            if status.get('inferred'):word['reference_method']=status['inferred'][0]['method']
             tokens,unknown=reference_tokens(phones,out.vocabulary)
             if not status['complete'] or unknown or not tokens:
                 raise ValueError('Cannot align reference word: '+word['text'])
@@ -112,9 +115,9 @@ def _assess_segments(decoded, reference, bundle_path, temp, event):
                 if cfg['schema_version']=='oollim-family-v2':
                     from .layer_features import extract_blocks
                     needed=set(b for head in heads.values() for b in head.blocks)
-                    blocks=extract_blocks(clip,sentence['text'],needed,RESOURCES)
+                    blocks=extract_blocks(clip,sentence['text'],needed,RESOURCES,strict_reference=strict_reference)
                 else:
-                    features,_=extractor.extract(clip,sentence['text'],RESOURCES)
+                    features,_=extractor.extract(clip,sentence['text'],RESOURCES,strict_reference=strict_reference)
                     blocks={};offset=0
                     for name in extractor.blocks:
                         blocks[name]=features[:,offset:offset+extractor.widths[name]];offset+=extractor.widths[name]
@@ -132,7 +135,7 @@ def _assess_segments(decoded, reference, bundle_path, temp, event):
     finally: cleanup.remove()
 
 
-def assess_segments(decoded, reference, bundle_path, temp, event):
+def assess_segments(decoded, reference, bundle_path, temp, event, *, strict_reference=False):
     import os
     from contextlib import nullcontext
     from .attention_runtime import AttentionRuntime
@@ -141,4 +144,4 @@ def assess_segments(decoded, reference, bundle_path, temp, event):
     imports_path(); install_encoder_cache()
     context = AttentionRuntime() if os.environ.get('OOLLIM_ATTENTION', 'sdpa') == 'sdpa' else nullcontext()
     with inference_verification(), context:
-        return _assess_segments(decoded, reference, bundle_path, temp, event)
+        return _assess_segments(decoded, reference, bundle_path, temp, event, strict_reference=strict_reference)

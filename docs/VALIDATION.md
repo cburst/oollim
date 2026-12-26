@@ -1,6 +1,6 @@
 # Release verification
 
-For version 0.5.0, see [current validation](VALIDATION-0.5.0.md). The dated records below document earlier releases and their original defaults.
+For 0.6.0 see [public development results](../results/exhaustive/LEADERS.md). For version 0.5.0, see [historical validation](VALIDATION-0.5.0.md). The dated records below document earlier releases and their original defaults.
 
 ## Checked locally
 

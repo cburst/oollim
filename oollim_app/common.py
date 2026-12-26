@@ -14,9 +14,11 @@ def atomic_json(path,value):
  path=Path(path);path.parent.mkdir(parents=True,exist_ok=True);temp=path.with_name(path.name+'.tmp')
  with temp.open('w',encoding='utf-8') as f:json.dump(value,f,indent=2,ensure_ascii=False,allow_nan=False);f.flush();os.fsync(f.fileno())
  temp.replace(path)
-def platform_check(system=None,machine=None):
+def platform_check(system=None,machine=None,*,cuda=False):
  system=system or platform.system();machine=(machine or platform.machine()).lower()
- if (system,machine) not in [('Darwin','arm64'),('Windows','amd64'),('Windows','x86_64')]:
+ if cuda and (system not in ('Linux','Windows') or machine not in ('amd64','x86_64')):
+  raise OollimError('E_CUDA_PLATFORM','CUDA requires x86-64 Windows or Linux.','Use --device cpu on Apple Silicon.')
+ if not cuda and (system,machine) not in [('Darwin','arm64'),('Windows','amd64'),('Windows','x86_64')]:
   raise OollimError('E_PLATFORM',f'Unsupported platform: {system} {machine}.','Use native ARM64 Python on Apple Silicon macOS, or AMD64 Python on Windows 11. Rosetta, Intel Macs and WSL are not the initial supported targets.')
  if struct.calcsize('P')!=8:raise OollimError('E_PYTHON_ARCH','Python is not 64-bit.','Install a native 64-bit Python 3.11 interpreter.')
 def imports_path():

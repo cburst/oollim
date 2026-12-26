@@ -1,0 +1,22 @@
+{
+  "schema_version": "oollim-family-v2",
+  "feature_protocol": "pinned-layers-v1",
+  "family": "nested-speechocean",
+  "selection": "nested",
+  "model_version": "exhaustive-v1-nested-speechocean",
+  "heads": {
+    "accuracy": "accuracy.npz",
+    "fluency": "fluency.npz",
+    "prosody": "prosody.npz"
+  },
+  "files": {
+    "accuracy.npz": "1b057b2262b154592e18009eb406f8f279c4a92b862e9a8058ecd9eb9271fb94",
+    "accuracy.json": "99a7bf6d62786fb23ba1df7b72982fdfeffe0f490b1dcf6b767728251b8e5abc",
+    "fluency.npz": "817d8258747b7cc9eb9994b875d56c72cd0e6385f147ac69ee9b8c91dfc01b11",
+    "fluency.json": "b94d8d20e29f1d432393f6b363e7dabf84085b2623f4358f138c7b35a8e8a10c",
+    "prosody.npz": "697f60f5511327729aa7f233dd8abb30b2a8d95a3af3e77e8bde8ab5ef119472",
+    "prosody.json": "cac7a3b509e6c7807ea9510037a77777116ac5ab86a33bc5ff2c3419f8b46511"
+  },
+  "reference_required": true,
+  "max_duration_seconds": 120
+}

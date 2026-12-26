@@ -1,0 +1,22 @@
+{
+  "schema_version": "oollim-family-v2",
+  "feature_protocol": "pinned-layers-v1",
+  "family": "calibrated-speechocean",
+  "selection": "calibrated",
+  "model_version": "exhaustive-v1-calibrated-speechocean",
+  "heads": {
+    "accuracy": "accuracy.npz",
+    "fluency": "fluency.npz",
+    "prosody": "prosody.npz"
+  },
+  "files": {
+    "accuracy.npz": "f37a3c38ad1defe52dc7ea373ff5449741807c274ecf9f5ec87426e4f78a5c2c",
+    "accuracy.json": "a215bf9391defd2cbc7d23ce2445beffba8cebd72647d8c4e443ee296836b594",
+    "fluency.npz": "250d97cdac7544d2738df261aa4042e14ea5914048a950b56add8af5c53d15c8",
+    "fluency.json": "0fd7d371aefb948a7a62f3f8a90a80e731b77bc8e61452500bf125bad397ade5",
+    "prosody.npz": "5c601264555e25574b2a1a8ec2b80cef73a7cb2c46365adadaf193a605a84af1",
+    "prosody.json": "f4643c745fb53543daa4d7914e16d5bc8d24375533c03dcac0737236139aa0e5"
+  },
+  "reference_required": true,
+  "max_duration_seconds": 120
+}

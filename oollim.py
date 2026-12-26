@@ -15,6 +15,7 @@ if __name__=='__main__':
    raise SystemExit(subprocess.call([str(target),str(Path(__file__).resolve()),*sys.argv[1:]],env={**os.environ,'OOLLiM_SELECTED':'1'}))
  try:
   if '--gui' in sys.argv:
+   if any(x.split('=')[0]=='--device' for x in sys.argv):raise SystemExit('--device is CLI-only. The GUI uses CPU.')
    from oollim_app.gui import main
    raise SystemExit(main())
   from oollim_app.cli import main

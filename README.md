@@ -2,12 +2,20 @@
 
 **Expert L2 English speech evaluation on a gaming PC**
 
+## Oollim 0.6.0 · Speech assessment and validation
+
+[All 21 profiles](results/exhaustive/LEADERS.md) · [First places including ties](results/exhaustive/all-leaders.csv) · [Reproduction protocol](experiments/scalar-v2/PROTOCOL.md)
+
+The default whole-recording model uses the raw three-source leaders. Choose a training subset with `--family` and add `--selection calibrated` or `--selection nested` for the two public-training calibration procedures. The earlier 52-configuration comparison remains available with `--selection scalar_mse`. Advanced per-construct menus retain historical options. Each current profile has separate accuracy, fluency and prosody heads. Calibration is embedded in the weights and applied once. CPU and CUDA use the same checkpoints.
+
+The public development sets served for selection. We report the three modes separately because the small differences between them need independent validation.
+
 *oollim* takes its name from the Korean **울림**: the resonance of a voice and the impression that remains.
 
 ![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
 ![Apple Silicon](https://img.shields.io/badge/macOS-Apple_Silicon-000000?logo=apple&logoColor=white)
 ![Windows AMD64](https://img.shields.io/badge/Windows-AMD64-0078D4)
-![Local inference](https://img.shields.io/badge/Inference-local_CPU-success)
+![Local inference](https://img.shields.io/badge/Inference-CPU_and_CUDA-success)
 [![License](https://img.shields.io/badge/License-source--available-orange)](LICENSE.md)
 
 [![Paper DOI](https://img.shields.io/badge/Paper_DOI-10.48550%2FarXiv.2610.26406-blue)](https://doi.org/10.48550/arXiv.2610.26406)
@@ -88,128 +96,56 @@ python3.11 oollim.py --folder "audio" --transcript "reference.txt" --output scor
 # 📝 A folder with a matching .txt transcript beside each recording
 python3.11 oollim.py --folder "audio" --recursive --output scores.csv
 
-# 🧪 Choose any family and public-development selection rule
-python3.11 oollim.py --folder "audio" --transcript "reference.txt" --family korean --selection historical_grid_damae --output korean-historical.csv
+# 🧪 Choose a training family
+python3.11 oollim.py --folder "audio" --transcript "reference.txt" --family korean --output korean.csv
 ```
 
 🪟 On Windows, replace `python3.11` with `py -3.11` in these commands.
 
 - 🎬 FFmpeg decodes supported audio and video containers automatically.
 - ⏱️ Whole recordings must be **0.25–120 seconds** and no larger than **400 MiB**.
-- 📊 Output includes accuracy, fluency, and prosody scores on the trained **0–10 scale**. Raw ridge predictions can exceed those endpoints; no silent clipping or calibration is applied.
+- 📊 Output includes accuracy, fluency, and prosody scores on the trained **0–10 scale**. Raw ridge predictions can exceed those endpoints; the selected profile determines calibration.
 - 🔄 Keep the CSV and its `.state.json` companion to resume. Rerun the same command; add `--retry-failed` to retry failures.
 - 🩺 Run `oollim.py --doctor` with the same Python launcher to check dependencies and model assets.
 
-## 🧠 What produces the scores?
+## Public-corpus models
 
-Frozen **XLS-R**, **XEUS**, and **PhoneticXeus** representations combine with reference-phone diagnostics and supervised **ridge regression**. The encoders remain fixed; the scoring coefficients are trained. Each construct can use its own representation combination and training family.
+This branch uses one scalar ridge penalty per construct. Five speaker-disjoint folds select the penalty by mean squared error. The three public source corpora receive equal weight in representation selection and in the pooled default. The seven nonempty training subsets are available through `--family`. Previously released installers may still use earlier heads. Install from this checkout to reproduce these scores.
 
-| 🎯 Construct | 🧩 Current-leaders representation |
+| Target | Selected features |
 |---|---|
-| Accuracy | XEUS + PhoneticXeus + 17 reference-phone diagnostics |
-| Fluency | XEUS block 17 + XLS-R block 16 |
-| Prosody | XEUS + XLS-R |
+| Accuracy | XLS-R 16, XEUS final, PhoneticXeus 15, phone diagnostics |
+| Fluency | XEUS 17, PhoneticXeus final |
+| Prosody | XLS-R final, XEUS final, PhoneticXeus 17, phone diagnostics |
 
-👪 Seven training families are available: `speechocean`, `korean`, `aesop`, `koreanocean`, `aesopocean`, `koreanaesop`, and `aesopkoreanocean`. The five ridge methods are retained with final-layer and supported intermediate-layer alternatives. Prosody uses final layers. Advanced choices select existing weights; changing a menu does not retrain a model.
+The pinned dictionary is consulted first. The fallback handles normalization, compounds and predicted pronunciations. Use `--strict-reference` for dictionary-only assessment. Check reference status when interpreting unfamiliar words.
 
-| Method | Selection on public development data | Legacy CLI selection |
-|---|---|---|
-| **1G-S** | 1-grid, construct-specific Spearman | `spearman` |
-| **1G-AMAE** | 1-grid, pronunciation-accuracy MAE | `damae` |
-| **5G-AMAE** | 5-grid, pronunciation-accuracy MAE | `historical_grid_damae` |
-| **3RB-C** | Three-ratio banded, construct-specific correlation | `banded_3ratio_spearman` |
-| **3RB-A** | Three-ratio banded, pronunciation-accuracy MAE | `banded_3ratio_accuracy_mae` |
+For NVIDIA whole-recording inference on x86-64 Windows or Linux, use `python install.py --cuda` and add `--device cuda` to a CLI scoring command. The GUI and granular analysis use CPU. The [API adapter](service_current/README.md) provides CPU and CUDA workers with the same heads.
 
-**Version 0.5.0 defaults to Current leaders:** final-layer **koreanocean / 1G-S** accuracy, intermediate-layer **aesopocean / 3RB-C** fluency, and final-layer **koreanocean / 5G-AMAE** prosody. The layer experiment improved fluency agreement and error; the previous accuracy model is retained because the proposed replacement increased error.
+## Reproduction and papers
 
-The versioned default is `models/current-leaders-v1/family.json`; portable advanced bundles are in `models/layer-options-v1/`. Evaluated coefficients are copied unchanged. Earlier bundles remain available in `models/selection-comparison-v1/`, `models/banded-3ratio-v1/`, and `models/<family>/`. To reproduce the original deployed SpeechOcean model, use `--model models/speechocean/family.json`. CSVs and resume fingerprints distinguish model versions. Use a separate output filename for each configuration.
+- [Source preparation](docs/REPRODUCE.md) and [current analysis protocol](experiments/scalar-v2/PROTOCOL.md)
+- [Full ablation CSV](results/exhaustive/full-ablation.csv) · [All 275,184 source evaluations and column definitions](results/exhaustive/README.md)
+- [Interspeech manuscript](paper/oollim-interspeech.pdf), [supplement](paper/oollim-interspeech-supplementary.pdf) and [combined manuscript](paper/oollim-arxiv.pdf)
 
-“Construct-wise correlation” means development Spearman for each construct. “Pronunciation-accuracy error” means development accuracy-construct MAE; fluency and prosody retain their own output coefficients.
+[Stella as deployed](results/stella-060/Stella305-0.6.0-out-of-box-profiles.html) · [Stella with local recalibration](results/stella-060/Stella305-0.6.0-calibrated-profiles.html) · [Paired bootstrap](results/stella-060/Stella305-0.6.0-paired-bootstrap.csv)
 
-The **1-grid** is `[0.001, 0.01, 0.1, 1, 10, 100]`; the **5-grid** is `[0.00005, 0.0005, 0.005, 0.05, 0.5, 5]`. **Three-ratio banded ridge** tests XLS-R/XEUS penalty ratios `1/4, 1, 4` for fluency and prosody. Its accuracy head is the corresponding refined scalar-ridge head, not a banded accuracy fit. See [the full protocol](experiments/grid-options-v1/PROTOCOL.md) for the scalar search and equal-penalty fallback.
+Open the HTML files locally. Each contains three separate public selection modes. The paired analysis covers the raw mode with and without subsequent Stella calibration. Historical model files remain available for replication. The paper and current profiles use the exhaustive scalar ridge analysis.
 
-For accuracy-MAE conditions, accuracy selects the penalty for each representation combination; fluency and prosody share the penalty chosen for their common features but retain separate output coefficients. These rules describe training-time selection, not live adaptation to your recording.
+## Paired English scoring
 
-## 🔬 Reproduce the work
-
-### ⚡ Fast tests and published tables
-
-These checks require **no corpus, encoder weights, API credential, GPU, or paid service**. From the repository folder on macOS:
+OpenPronounce 1.1.0 is a declared dependency of the 0.6.0 project and runtime installer. After installation, run the following from the repository root in the Oollim environment.
 
 ```sh
-python3.11 -m venv .venv
-.venv/bin/python -m pip install -e '.[test,evaluation]'
-.venv/bin/python -m pytest -q
-.venv/bin/python -m reproduce.tables
-.venv/bin/python -m reproduce.layer_leader_tables --output output/leaders
+python -m oollim_app.ensemble recording.wav reference.txt
 ```
 
-On Windows PowerShell:
+The command takes one English audio unit and its UTF-8 reference. It emits JSON with both scores and their unrounded equal mean on the 100-point scale. It reports reliability and reference coverage. Use the same command per sentence to reproduce clip-level scoring. Average matched clips for a recording. The standalone CLI and API continue to score with Oollim alone. No local Stella calibration is embedded.
 
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -e '.[test,evaluation]'
-.\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe -m reproduce.tables
-.\.venv\Scripts\python.exe -m reproduce.layer_leader_tables --output output/leaders
-```
+Select a public profile with `--family aesopocean --selection nested`, or use the raw three-corpus default. Add `--cuda` to accelerate Oollim on a supported GPU. The separate OpenPronounce scorer may need to download its pretrained weights on first use. Its fastdtw dependency may require a native compiler. The comparison used the English scripted scores at OpenPronounce revision d1be23a959205150433f8282983b7251fa62c9ec. The installer uses PyPI 1.1.0.
 
-📊 [Completed development tables](results/seven-families-v1.md) report all 63 aggregate comparisons; the underlying data are in `results/seven-families-v1.json`.
-
-### 🏋️ Corpus preparation, extraction, and training
-
-Follow the [experiment reproduction guide](docs/REPRODUCE.md) for acquisition, corpus preparation, feature extraction, training, and evaluation. Using your environment’s Python:
-
-```sh
-python -m reproduce.prepare --help
-python -m reproduce.extract --help
-python -m reproduce.train --help
-```
-
-🗂️ `reproduce/` provides portable entry points, `speech/pronunciation/` contains encoder and scoring implementations, and `models/` holds the trained ridge bundles. `speech/scripts/` preserves historical research runners with their experiment-specific layouts.
-
-✅ The original five-method comparison contains **35 family/selection configurations**. The layer update compares these with **35 intermediate-layer alternatives** for accuracy and fluency, while prosody retains its final-layer configurations. [Layer evaluation aggregates](results/layer-release-v1/two-reference-all.csv) include Spearman, QWK and MAE against the matched two-rater references. The revised main table reports construct-specific leaders and ties, with uncertainty documented in the supplementary tables. The expanded paired analysis covers **510 contrasts**, including all banded configurations versus human and Azure baselines and previous S/D/H leaders. See [four-approach results](results/four-ridges-v1/README.md) and [paired protocol](results/paired-four-ridges-v1/PROTOCOL.md). The separate **315-configuration representation ablation** retains its **.01 promotion threshold** and public-development selections; see `results/ablation-mac-v1/`.
-
-🔎 The portable solver is checked against direct normal equations and the historical solver, with synthetic integration tests. A complete clean-environment raw-corpus → encoder → seven-family rerun has **not** been performed for this release. Pinned source and model manifests support that verification; see [validation details](docs/VALIDATION.md).
-
-### 🧾 Contributor validation update
-
-Six contributor PRs are integrated with their histories preserved. They add official SpeechOcean test results for the earlier configuration, runtime equivalence checks, pronunciation coverage, pause features, segment scoring, and rater/age diagnostics. The current scoring heads and application predictions are unchanged. See the [review and test report](docs/reviews/december-2026-contributions.md) and Appendix I of the [updated local paper](paper/oollim-arxiv.pdf). The local manuscripts include these additions; the linked arXiv version may precede this update.
-
-## 🧑‍🏫 Independent evaluation
-
-Evaluation runs locally through `oollim.py`. The repository provides analysis code for Spearman correlation, QWK, and paired-bootstrap comparisons, alongside aggregate results for reconstructing the published tables. Independently recomputing the external evaluation statistics requires recording-level human ratings and system predictions, which are private and not included in the release.
-
-## 📌 Scope and provenance
-
-- 🔒 No private recordings, row-level ratings, credentials, or dataset archives are included; private evaluation data are not used for training or calibration.
-- 📦 Small ridge heads for all seven families are released with permissions confirmed by the author, under the [non-commercial weight terms](models/WEIGHTS-LICENSE.md). Encoders download separately. See [rights and restrictions](docs/RIGHTS.md).
-- 🧭 Development partitions guide model choices. The original scoring-head selection excluded the official SpeechOcean test; contributor analyses subsequently evaluated an earlier configuration on that partition, as documented in Appendix I. Private evaluation recordings remain excluded from fitting and tuning.
-- 🔍 Speaker-disjoint splits do not resolve possible pretrained-model exposure to evaluation corpora.
-
-
-## 📄 Paper and supplementary materials
-
-- 📚 [arXiv paper with all appendices](https://arxiv.org/abs/2610.26406) · [PDF](https://arxiv.org/pdf/2610.26406) · [LaTeX source](paper/oollim-arxiv.tex)
-- 🎤 [Interspeech-format paper](paper/oollim-interspeech.pdf) · [LaTeX source](paper/oollim-interspeech.tex)
-- 📎 [Interspeech supplement](paper/oollim-interspeech-supplementary.pdf) · [LaTeX source](paper/oollim-interspeech-supplementary.tex)
-
-To build the complete arXiv-format edition with a LaTeX installation:
-
-```sh
-cd paper
-pdflatex -interaction=nonstopmode -halt-on-error oollim-arxiv.tex
-pdflatex -interaction=nonstopmode -halt-on-error oollim-arxiv.tex
-```
-
-📝 These are manuscript drafts supplied with the reproduction package; inclusion does not imply publication or acceptance.
+[OpenPronounce](https://github.com/OpenPronounce/OpenPronounce) is separately distributed under AGPL-3.0-or-later. Its code and pretrained weights are not bundled. Review upstream terms before deployment or redistribution.
 
 ## ⚖️ License
 
 Original code and documentation are **source-available** under the [Custom Source-Available License (Non-Production Use Only)](LICENSE.md), copyright 2026 R ROSE. Production use requires a separate license. Third-party model and dataset terms remain separate; the author’s license does not grant rights to those resources.
-
-## ⚙️ Runtime and release history
-
-The runtime retains the 0.4.1 inference improvements and runs with reduced attention-memory retention, inference-only scaled-dot-product attention, and process-local checksum reuse. See [release notes](docs/RELEASE-0.4.1.md) for validation and limitations. The independent [resource audit](contrib/E2/AUDIT.md) and [official SpeechOcean test evaluation](contrib/X4/README.md) are included as additional reproduction evidence.
-
-The layer update and its evaluation are documented in [release 0.5.0](docs/RELEASE-0.5.0.md). Private recordings and ratings remain excluded from this repository.

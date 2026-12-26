@@ -20,3 +20,5 @@ nltk==3.9.2
 pypdf==6.1.3
 
 weasyprint==70.0; platform_system != "Windows"
+
+openpronounce==1.1.0

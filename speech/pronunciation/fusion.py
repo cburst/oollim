@@ -87,7 +87,7 @@ class UnifiedScorer:
             raise ValueError('Nonfinite prediction')
         return result
 
-    def extract(self, audio_path, reference_text, resources=None):
+    def extract(self, audio_path, reference_text, resources=None, *, strict_reference=True):
         """One encoder resident at a time. No downloads and no transcription fallback."""
         resources = Path(resources or ROOT/'resources')
         prov = self.metadata['experiment_provenance']
@@ -98,7 +98,8 @@ class UnifiedScorer:
         if sha256(dictionary) != generator['resource']['sha256']:
             raise ValueError('Dictionary checksum mismatch')
         # Fail before costly encoder loading if reference is missing.
-        phones, text_status = text_to_phones(reference_text, load_dictionary(dictionary))
+        from .reference_lookup import lookup
+        phones, text_status = lookup(reference_text, load_dictionary(dictionary), strict_reference)
         for file, expected in [('text_reference.py',generator['code_sha256']),
                                ('phone_features.py',prov['feature_code_sha256'])]:
             if sha256(ROOT/'pronunciation'/file) != expected:

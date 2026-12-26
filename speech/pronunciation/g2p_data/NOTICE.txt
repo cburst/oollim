@@ -1,0 +1,6 @@
+checkpoint20.npz is the unmodified English G2P checkpoint from g2p-en 2.1.0
+by Kyubyong Park and Jongseok Kim, https://github.com/Kyubyong/g2p
+Apache License 2.0 (see LICENSE.txt).
+Source wheel g2p_en-2.1.0-py3-none-any.whl from PyPI, SHA-256
+2a7aabf1fc7f270fcc3349881407988c9245173c2413debbe5432f4a4f31319f.
+Oollim implements a separate offline NumPy decoder with validation.

@@ -1,0 +1,22 @@
+{
+  "schema_version": "oollim-family-v2",
+  "feature_protocol": "pinned-layers-v1",
+  "family": "calibrated-korean",
+  "selection": "calibrated",
+  "model_version": "exhaustive-v1-calibrated-korean",
+  "heads": {
+    "accuracy": "accuracy.npz",
+    "fluency": "fluency.npz",
+    "prosody": "prosody.npz"
+  },
+  "files": {
+    "accuracy.npz": "6736fa4bbc93494de525d92480fe613c3c6d88f17b11fb4fdf4f53e00bb077d4",
+    "accuracy.json": "21382977a065fe1eca66222806efbfb76f7c890fbf1e74233888c7c3a171818e",
+    "fluency.npz": "a82fcffb16ae579e9407d5cb8085057e891649ffebc1a59f6dbb5804bd69e229",
+    "fluency.json": "84191f62d820506c2a2b3613c0dce9c44ef6c6fd7326eef14856f70b67f63c02",
+    "prosody.npz": "cb02d4677f5d27467ccfb24cccd016ace347312e9eaf87a5881a1f31c8aab520",
+    "prosody.json": "9207e9388dfdfba4ae292aa04d7733a88cf00069a814dfbcd52aa2031cd6629c"
+  },
+  "reference_required": true,
+  "max_duration_seconds": 120
+}

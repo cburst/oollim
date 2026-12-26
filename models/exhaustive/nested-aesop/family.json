@@ -1,0 +1,22 @@
+{
+  "schema_version": "oollim-family-v2",
+  "feature_protocol": "pinned-layers-v1",
+  "family": "nested-aesop",
+  "selection": "nested",
+  "model_version": "exhaustive-v1-nested-aesop",
+  "heads": {
+    "accuracy": "accuracy.npz",
+    "fluency": "fluency.npz",
+    "prosody": "prosody.npz"
+  },
+  "files": {
+    "accuracy.npz": "7cd648e575e256326c0a332b36092c47f6c0f821b0c04282167d102a57b9c9b1",
+    "accuracy.json": "27e272aff677cb2cd36d5631370ebb5129e547dd7834709cb951758f9bbd2e77",
+    "fluency.npz": "1827d88b4416f970ee60973e6b8d12a18024d92f9bd7267ace1732a24b76cfcb",
+    "fluency.json": "f4f18453a4dc7c4144e04c56d16bc790247361c31d6a9fa2a990fe638ae9a250",
+    "prosody.npz": "dedf36193a1550bd1d0cca5941f4ad8b78120018f30d9f8941807a766474f207",
+    "prosody.json": "569bc6eb3352944712c1a605c7dd25c5ab05245c461e3563d58063b275db658b"
+  },
+  "reference_required": true,
+  "max_duration_seconds": 120
+}

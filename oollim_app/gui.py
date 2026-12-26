@@ -11,7 +11,7 @@ from PySide6.QtGui import QDesktopServices, QIcon, QPixmap
 from PySide6.QtWidgets import (QApplication, QMainWindow, QWidget, QVBoxLayout,
     QHBoxLayout, QLabel, QPushButton, QLineEdit, QFileDialog, QComboBox,
     QPlainTextEdit, QProgressBar, QTableWidget, QTableWidgetItem, QHeaderView,
-    QMessageBox, QGridLayout, QGroupBox)
+    QMessageBox, QGridLayout, QGroupBox, QCheckBox)
 from .common import ROOT, STAGES
 
 from .scoring import FAMILIES, SELECTIONS
@@ -70,7 +70,7 @@ class Window(QMainWindow):
         self.transcript=QLineEdit();self.transcript.setPlaceholderText('Reference.txt')
         self.transcript_row=self.path_row(self.transcript,self.choose_transcript);grid.addWidget(self.transcript_row,1,1)
         self.scoring=QComboBox()
-        self.scoring.addItem('Current leaders')
+        self.scoring.addItem('Public CV default')
         self.scoring.setMinimumContentsLength(15)
         self.scoring.setAccessibleName('Scoring profile')
         self.scoring.setToolTip('Use the current recommended head for each construct. Advanced options select trained heads individually.')
@@ -93,8 +93,8 @@ class Window(QMainWindow):
                 field.setAccessibleName(construct.capitalize()+' '+label)
                 form.addWidget(QLabel(label),row,0);form.addWidget(field,row,1);controls[key]=field
             controls['family'].addItems(FAMILIES);controls['family'].setCurrentText(family)
-            controls['method'].addItems(METHODS);controls['method'].setCurrentText(method)
-            controls['method'].setToolTip('1G-S: construct Spearman; 1G-AMAE and 5G-AMAE: accuracy MAE; 3RB-C: banded construct Spearman; 3RB-A: banded accuracy MAE.')
+            controls['method'].addItems(["MSE"]);controls['method'].setCurrentText(method)
+            controls['method'].setToolTip('Scalar ridge tuned by speaker-disjoint mean squared error.')
             for key,label in LAYER_LABELS[construct].items():controls['layers'].addItem(label,key)
             controls['layers'].setCurrentIndex(controls['layers'].findData(layers))
             # Grouping and layer choices describe the same trained representation.
@@ -109,6 +109,8 @@ class Window(QMainWindow):
                 field.view().setMinimumWidth(max(field.fontMetrics().horizontalAdvance(field.itemText(i)) for i in range(field.count()))+48)
             cards.addWidget(card)
         self.advanced_panel.hide();layout.addWidget(self.advanced_panel)
+        self.strict_reference=QCheckBox('Strict reference (original dictionary only)')
+        layout.addWidget(self.strict_reference)
         buttons=QHBoxLayout();buttons.setSpacing(16);buttons.addStretch()
         self.start=QPushButton('Evaluate');self.options=QPushButton('Advanced options');self.stop=QPushButton('Cancel');self.open_pdf=QPushButton('Open PDF')
         action_buttons=(self.start,self.options,self.stop,self.open_pdf)
@@ -148,7 +150,7 @@ class Window(QMainWindow):
         advanced=self.advanced_panel.isHidden()
         self.advanced_panel.setVisible(advanced)
         self.options.setText('Simple options' if advanced else 'Advanced options')
-        self.scoring.setItemText(0,'Per-construct choices' if advanced else 'Current leaders')
+        self.scoring.setItemText(0,'Per-construct choices' if advanced else 'Public CV default')
         self.resize(max(1200,self.width()),510 if advanced else 245)
 
     def scoring_args(self):
@@ -189,7 +191,7 @@ class Window(QMainWindow):
             output=Path(self.output.text()).expanduser().resolve()
             if output.suffix.lower()!='.csv':raise ValueError('The output filename must end in .csv.')
             if output==source.resolve():raise ValueError('Results cannot overwrite an input file.')
-            args=['--audio',str(source.resolve()),*self.scoring_args(),'--output',str(output),'--no-live','--retry-failed','--granular']
+            args=['--audio',str(source.resolve()),*self.scoring_args(),*(['--strict-reference'] if self.strict_reference.isChecked() else []),'--output',str(output),'--no-live','--retry-failed','--granular']
             if self.refmode.currentIndex()==0:
                 text=self.text.toPlainText().strip()
                 if not text:raise ValueError('Paste the reference text or select another reference mode.')
@@ -205,7 +207,7 @@ class Window(QMainWindow):
             self.active_audio=source.resolve()
             self.report_path=None;self.open_pdf.setEnabled(False)
             self.active_output=output
-            self.details.clear();self.inputs.setEnabled(False);self.advanced_panel.setEnabled(False);self.options.setEnabled(False);self.start.setEnabled(False);self.stop.setEnabled(True)
+            self.details.clear();self.inputs.setEnabled(False);self.strict_reference.setEnabled(False);self.advanced_panel.setEnabled(False);self.options.setEnabled(False);self.start.setEnabled(False);self.stop.setEnabled(True)
             self.status.setText('Checking runtime and model assets…');self.progress.setRange(0,0)
             self.start.setText('Evaluating…');self.started=time.monotonic();self.timer.start(1000)
             self.runner=Runner(args,self);self.runner.update.connect(self.update_view);self.runner.result.connect(self.finished)
@@ -250,7 +252,7 @@ class Window(QMainWindow):
 
     def finished(self,code):
         self.timer.stop();self.start.setText('Evaluate');self.setWindowTitle('oollim · Speech evaluation');self.inputs.setEnabled(True);self.start.setEnabled(True);self.stop.setEnabled(False)
-        self.advanced_panel.setEnabled(True);self.options.setEnabled(True)
+        self.strict_reference.setEnabled(True);self.advanced_panel.setEnabled(True);self.options.setEnabled(True)
         self.load_results();self.progress.setRange(0, max(1,self.table.rowCount()));self.progress.setValue(self.table.rowCount())
         self.status.setText('Completed. Scores are saved to CSV.' if code==0 else 'Cancelled. Rerun with the same CSV to resume.' if code==130 else 'Some work failed. Read diagnostics and retry failed recordings.')
         self.stage.setText('Ready')

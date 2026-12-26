@@ -72,7 +72,7 @@ def decode(source,destination):
  if not 1<=info.channels<=8:raise OollimError('E_CHANNELS',f'Audio has {info.channels} channels.','Export mono or stereo audio.')
  return duration
 
-def _assess(audio,reference,bundle_path,temp,event,threads=4):
+def _assess(audio,reference,bundle_path,temp,event,threads=4,*,cuda_cache=None,strict_reference=False,feature_sink=None,extra_blocks=()):
  imports_path()
  import torch,numpy as np
  from pronunciation.fusion import UnifiedScorer,DIMENSIONS
@@ -84,23 +84,28 @@ def _assess(audio,reference,bundle_path,temp,event,threads=4):
  if not audio.is_file() or not 0<audio.stat().st_size<=400*1024**2:raise OollimError('E_AUDIO_SIZE','Audio is empty, missing, or exceeds 400 MiB.','Supply a readable local media file smaller than 400 MiB.')
  if not reference.strip():raise OollimError('E_REFERENCE_EMPTY','Reference text is empty.','Supply the intended spoken text.')
  heads={d:UnifiedScorer(Path(bundle_path).parent/name) for d,name in cfg['heads'].items()}
- from pronunciation.text_reference import text_to_phones,load_dictionary
- _,coverage=text_to_phones(reference,load_dictionary(RESOURCES/'text-reference-v1/cmudict.dict'))
- if not coverage['complete']:raise OollimError('E_REFERENCE_VOCABULARY','Reference contains words outside the pinned pronunciation dictionary.','Check spelling; write numbers and abbreviations as spoken words.')
+ from pronunciation.text_reference import load_dictionary
+ from pronunciation.reference_lookup import lookup
+ _,coverage=lookup(reference,load_dictionary(RESOURCES/'text-reference-v1/cmudict.dict'),strict_reference)
+ if not coverage['complete']:
+  error=OollimError('E_REFERENCE_VOCABULARY',f"{len(coverage['unknown_words'])} unresolved reference tokens. Review required.",'See reference_status in the state file. Check masked text, abbreviations and spoken forms.')
+  error.reference_status=coverage
+  raise error
  event(0,'done','Audio and reference supplied; head checksums verified')
  event(1,'running','FFmpeg decoding; timing and silence preserved')
  decoded=Path(temp)/'decoded.wav';duration=decode(audio,decoded);event(1,'done',f'{duration:.2f} seconds; whole recording')
- meta=json.loads((ROOT/'configs/extractor.json').read_text());needed=set(k for h in heads.values() for k in h.blocks);blocks={}
+ meta=json.loads((ROOT/'configs/extractor.json').read_text());needed=set(k for h in heads.values() for k in h.blocks).union(extra_blocks);blocks={}
  if cfg['schema_version']=='oollim-family-v2':
   from .layer_features import extract_blocks
-  blocks=extract_blocks(decoded,reference,needed,RESOURCES,event)
+  blocks=extract_blocks(decoded,reference,needed,RESOURCES,event,cuda_cache=cuda_cache,strict_reference=strict_reference)
  else:
+  if cuda_cache is not None:raise ValueError("CUDA requires a layer bundle")
   for stage,names,label in [(2,['xeus'],'XEUS'),(3,['xlsr'],'XLS-R'),(4,['phoneticxeus','ipa'],'PhoneticXeus and reference-phone evidence')]:
    selected=[n for n in names if n in needed]
    if not selected:event(stage,'skipped','Not required by selected heads');continue
    event(stage,'running',f'Loading and extracting {label}; CPU')
    model=UnifiedScorer.__new__(UnifiedScorer);model.metadata=meta;model.blocks=selected;model.widths=meta['block_widths'];model.width=sum(model.widths[n] for n in selected)
-   values,status=model.extract(decoded,reference,RESOURCES)
+   values,status=model.extract(decoded,reference,RESOURCES,strict_reference=strict_reference)
    if not status['text']['complete'] or (stage==4 and not status['phone']['reference_complete']):raise OollimError('E_REFERENCE_VOCABULARY','The reference contains words not covered by the pinned pronunciation dictionary.','Check spelling and write numbers/abbreviations as spoken words. Do not substitute recognized text silently.')
    offset=0
    for name in selected:blocks[name]=values[:,offset:offset+model.widths[name]];offset+=model.widths[name]
@@ -108,11 +113,12 @@ def _assess(audio,reference,bundle_path,temp,event,threads=4):
  event(5,'running','Applying the selected ridge for each construct');scores={}
  for j,d in enumerate(DIMENSIONS):
   head=heads[d];x=np.concatenate([blocks[n] for n in head.blocks],axis=1);scores[d]=float(head.predict_features(x)[0,j])
- event(5,'done','Raw 0–10-scale predictions; no calibration or clipping')
- return {'scores':scores,'duration_seconds':duration,'family':cfg['family'],'selection':cfg.get('selection','legacy'),'model_version':cfg['model_version'],'score_scale':'0–10 scale; raw ridge predictions may exceed the endpoints'}
+ if feature_sink is not None:feature_sink.update(blocks)
+ event(5,'done','Unclipped predictions on the 0–10 scale')
+ return {'reference_status':coverage,'scores':scores,'duration_seconds':duration,'family':cfg['family'],'selection':cfg.get('selection','legacy'),'model_version':cfg['model_version'],'score_scale':'0–10 scale; raw ridge predictions may exceed the endpoints'}
 
 
-def assess(audio,reference,bundle_path,temp,event,threads=4):
+def assess(audio,reference,bundle_path,temp,event,threads=4,*,cuda_cache=None,strict_reference=False,feature_sink=None,extra_blocks=()):
  from .verification import install_encoder_cache,inference_verification
  from .attention_runtime import AttentionRuntime
  import os
@@ -123,5 +129,5 @@ def assess(audio,reference,bundle_path,temp,event,threads=4):
  cleanup=install()
  try:
   with inference_verification(), context:
-   return _assess(audio,reference,bundle_path,temp,event,threads)
+   return _assess(audio,reference,bundle_path,temp,event,threads,cuda_cache=cuda_cache,strict_reference=strict_reference,feature_sink=feature_sink,extra_blocks=extra_blocks)
  finally:cleanup.remove()

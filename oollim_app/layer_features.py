@@ -13,10 +13,11 @@ _ALLOWED = {
     "xeus", "xlsr", "phoneticxeus", "ipa",
     "xeus:baseline", "xeus:block17",
     "xlsr:baseline", "xlsr:block16",
-    "phoneticxeus:baseline", "phoneticxeus:block17",
+    "phoneticxeus:baseline", "phoneticxeus:block15", "phoneticxeus:block17",
 }
-_BLOCK = {"xeus": "block17", "xlsr": "block16",
-          "phoneticxeus": "block17"}
+for encoder in ("xlsr", "xeus", "phoneticxeus"):
+    indices = (8,12,14,16,19,22,24) if encoder == "xlsr" else (6,10,11,13,15,17,19)
+    _ALLOWED.update(f"{encoder}:block{i}" for i in indices)
 _STAGE = {"xeus": 2, "xlsr": 3, "phoneticxeus": 4}
 
 
@@ -65,7 +66,7 @@ def _check_phonetic(resources, backbone, sha256, speech_root):
             raise ValueError("Phonetic source does not match checkpoint")
 
 
-def extract_blocks(audio_path, reference_text, requested, resources, event=None):
+def extract_blocks(audio_path, reference_text, requested, resources, event=None, *, cuda_cache=None, strict_reference=True, research_dictionary=None):
     """Return only requested, single-utterance feature blocks.
 
     The caller owns runtime attention, verification-cache and memory scopes.
@@ -78,7 +79,8 @@ def extract_blocks(audio_path, reference_text, requested, resources, event=None)
     from pronunciation.fusion import POOLING_COMPATIBILITY
     from pronunciation.phone_features import phone_evidence
     from pronunciation.phonetic_encoder import PhoneticEncoder, phonetic_config
-    from pronunciation.text_reference import load_dictionary, text_to_phones
+    from pronunciation.text_reference import load_dictionary
+    from pronunciation.reference_lookup import lookup
 
     requested = set(requested)
     unknown = requested - _ALLOWED
@@ -99,9 +101,12 @@ def extract_blocks(audio_path, reference_text, requested, resources, event=None)
         if sha256(speech_root / "pronunciation" / file) != expected:
             raise ValueError("Reference implementation does not match checkpoint")
 
-    phones, coverage = text_to_phones(
-        reference_text, load_dictionary(dictionary)
-    )
+    entries = load_dictionary(dictionary)
+    if research_dictionary:
+        if strict_reference or entries.keys() & research_dictionary.keys():
+            raise ValueError("Research dictionary cannot override the pinned dictionary")
+        entries.update(research_dictionary)
+    phones, coverage = lookup(reference_text, entries, strict_reference)
     if not coverage["complete"]:
         raise OollimError(
             "E_REFERENCE_VOCABULARY",
@@ -132,6 +137,10 @@ def extract_blocks(audio_path, reference_text, requested, resources, event=None)
     waveform = read_audio(audio_path) if needed else None
     if needed and len(waveform) < 400:
         raise ValueError("Audio must contain at least 25 ms")
+    if cuda_cache is not None and waveform is not None:
+        from .cuda_runtime import require_cuda
+        require_cuda()
+        waveform = waveform.to('cuda:0')
     results = {}
     for name in _STAGE:
         stage = _STAGE[name]
@@ -156,21 +165,31 @@ def extract_blocks(audio_path, reference_text, requested, resources, event=None)
         hooks = []
         captured = {}
         try:
-            model = encoder_class(config).eval()
-            block_key = name + ":" + _BLOCK[name]
-            if block_key in requested:
+            if cuda_cache is None:
+                model = encoder_class(config).eval()
+            else:
+                key = (name, json.dumps(backbone, sort_keys=True), str(resources))
+                if key not in cuda_cache:
+                    model = encoder_class(config).eval().to('cuda:0')
+                    if name == 'phoneticxeus':
+                        model.recognizer.model.to('cuda:0')
+                    cuda_cache[key] = model
+                model = cuda_cache[key]
+            block_keys = sorted(k for k in requested if k.startswith(name + ":block"))
+            for block_key in block_keys:
+                index = int(block_key.split(":block")[1]) - 1
                 if name == "xeus":
-                    layer = model.encoder.encoders[16]
+                    layer = model.encoder.encoders[index]
                 elif name == "xlsr":
-                    layer = model.model.encoder.layers[15]
+                    layer = model.model.encoder.layers[index]
                 else:
-                    layer = model.recognizer.model.encoder.encoders[16]
+                    layer = model.recognizer.model.encoder.encoders[index]
 
-                def capture(module, args, output):
+                def capture(module, args, output, key=block_key):
                     value = output
                     while isinstance(value, tuple):
                         value = value[0]
-                    captured["intermediate"] = value.detach().clone()
+                    captured[key] = value.detach().clone()
 
                 hooks.append(layer.register_forward_hook(capture))
 
@@ -181,8 +200,8 @@ def extract_blocks(audio_path, reference_text, requested, resources, event=None)
                     for key in (name, name + ":baseline"):
                         if key in requested:
                             results[key] = baseline.copy()
-                if block_key in requested:
-                    middle = captured.get("intermediate")
+                for block_key in block_keys:
+                    middle = captured.get(block_key)
                     if middle is None or middle.shape != (
                         1, frames.shape[0], 1024
                     ):
@@ -204,7 +223,8 @@ def extract_blocks(audio_path, reference_text, requested, resources, event=None)
                 hook.remove()
             captured.clear()
             del model
-            gc.collect()
+            if cuda_cache is None:
+                gc.collect()
 
         if event:
             event(stage, "done", f"{name} features ready")

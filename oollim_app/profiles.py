@@ -7,31 +7,32 @@ from .common import ROOT, OollimError, atomic_json, sha
 from .scoring import FAMILIES
 
 CONSTRUCTS = ('accuracy', 'fluency', 'prosody')
-METHODS = ('1G-S', '1G-AMAE', '5G-AMAE', '3RB-C', '3RB-A')
+METHODS = ('MSE', '1G-S', '1G-AMAE', '5G-AMAE', '3RB-C', '3RB-A')
 CURRENT_LEADERS = {
-    'accuracy': ('koreanocean', '1G-S', 'old'),
-    'fluency': ('aesopocean', '3RB-C', 'new'),
-    'prosody': ('koreanocean', '5G-AMAE', 'old'),
+    c: ('aesopkoreanocean', 'MSE', 'new')
+    for c in CONSTRUCTS
 }
 LAYER_LABELS = {
-    'accuracy': {'old': 'Final layers', 'new': 'XEUS final / XLS-R 16 / PX 17'},
-    'fluency': {'old': 'Final layers', 'new': 'XEUS 17 / XLS-R 16'},
-    'prosody': {'old': 'Final layers'},
+    'accuracy': {'old': 'Final layers', 'new': 'XEUS final / XLS-R 16 / PX 15'},
+    'fluency': {'old': 'Final layers', 'new': 'XEUS 17 / PX final'},
+    'prosody': {'old': 'Final layers', 'new': 'XLS-R final / XEUS final / PX 17'},
 }
 GROUP_LABELS = {
     'accuracy': {'old': 'XEUS + PhoneticXeus + IPA', 'new': 'XEUS + XLS-R + PhoneticXeus + IPA'},
-    'fluency': {'old': 'XEUS + XLS-R', 'new': 'XEUS + XLS-R'},
-    'prosody': {'old': 'XEUS + XLS-R'},
+    'fluency': {'old': 'XEUS + XLS-R', 'new': 'XEUS + PhoneticXeus'},
+    'prosody': {'old': 'XEUS + XLS-R', 'new': 'XLS-R + XEUS + PhoneticXeus + IPA'},
 }
 
 def current_leaders_path():
-    return ROOT / 'models/current-leaders-v1/family.json'
+    return ROOT / 'models/exhaustive/raw-aesopkoreanocean/family.json'
 
 
 def construct_bundle_path(construct, family, method, layers):
-    if (construct not in CONSTRUCTS or family not in FAMILIES or method not in METHODS
+    if ((construct=="prosody" and layers=="new" and method!="MSE") or construct not in CONSTRUCTS or family not in FAMILIES or method not in METHODS
             or layers not in LAYER_LABELS[construct]):
         raise ValueError('Choose a trained family, ridge method, and layer configuration.')
+    if method == 'MSE':
+        return ROOT / 'models/scalar-v2' / layers / family / 'family.json'
     return ROOT / 'models/layer-options-v1' / layers / method / family / 'family.json'
 
 

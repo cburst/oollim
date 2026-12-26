@@ -1,0 +1,22 @@
+{
+  "schema_version": "oollim-family-v2",
+  "feature_protocol": "pinned-layers-v1",
+  "family": "nested-korean",
+  "selection": "nested",
+  "model_version": "exhaustive-v1-nested-korean",
+  "heads": {
+    "accuracy": "accuracy.npz",
+    "fluency": "fluency.npz",
+    "prosody": "prosody.npz"
+  },
+  "files": {
+    "accuracy.npz": "1665f0956debfb4377da67f74a23ccb2328e69f611c08ac0a15c12b367ab03bc",
+    "accuracy.json": "06672d39eb1eaa03b72210c828dd2c0bf6eb791aa1ae94d9ffa9c3e060b31fb0",
+    "fluency.npz": "a82fcffb16ae579e9407d5cb8085057e891649ffebc1a59f6dbb5804bd69e229",
+    "fluency.json": "7ca0958b82c787b211d689fe05752a6ace9752d94cbe34b177cd6cfb331ff948",
+    "prosody.npz": "cb02d4677f5d27467ccfb24cccd016ace347312e9eaf87a5881a1f31c8aab520",
+    "prosody.json": "dd553c39dbbca7a1bdc196cd9fe93ab7c3695b0271e186757c9909ef1f0d75e7"
+  },
+  "reference_required": true,
+  "max_duration_seconds": 120
+}

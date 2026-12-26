@@ -1,0 +1,22 @@
+{
+  "schema_version": "oollim-family-v2",
+  "feature_protocol": "pinned-layers-v1",
+  "family": "calibrated-aesop",
+  "selection": "calibrated",
+  "model_version": "exhaustive-v1-calibrated-aesop",
+  "heads": {
+    "accuracy": "accuracy.npz",
+    "fluency": "fluency.npz",
+    "prosody": "prosody.npz"
+  },
+  "files": {
+    "accuracy.npz": "7cd648e575e256326c0a332b36092c47f6c0f821b0c04282167d102a57b9c9b1",
+    "accuracy.json": "1280833ba7828e27c76778e5193b98a9ff2fb15b95c53cb5b9de283940a2651c",
+    "fluency.npz": "1827d88b4416f970ee60973e6b8d12a18024d92f9bd7267ace1732a24b76cfcb",
+    "fluency.json": "7ea24668a54ab51735fa798ea88d423898024e36a8d2506cdc0d22e0d0aa2b8c",
+    "prosody.npz": "dedf36193a1550bd1d0cca5941f4ad8b78120018f30d9f8941807a766474f207",
+    "prosody.json": "ccf575b7ad8fedbab00663233c02b34c7aab2b39b319fb493fc259a611ef77c6"
+  },
+  "reference_required": true,
+  "max_duration_seconds": 120
+}
