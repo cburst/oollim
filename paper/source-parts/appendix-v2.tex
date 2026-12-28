@@ -1,5 +1,7 @@
 
-\appendix\begingroup\renewcommand{\arraystretch}{.91}\setlength{\intextsep}{7pt}\section{Public development and layer ablation}\label{app:grid}
+\appendix\begingroup\renewcommand{\arraystretch}{.87}\setlength{\intextsep}{4pt}\section{Public development and layer ablation}\label{app:grid}\small
+Within each fit, we estimate weighted means and standard deviations from its training rows and multiply each standardized block of width $d$ by $\sqrt{2048/d}$. This convention gives each block comparable total scale before fitting. It does not require the blocks to be equally informative.
+
 Each encoder contributed its final representation (F) or one of seven numbered block outputs. The XLS-R grid used blocks 8, 12, 14, 16, 19, 22, and 24. XEUS and PhoneticXeus each used 6, 10, 11, 13, 15, 17, and 19. The search exhausted this grid, with one representation at most per encoder. It excluded arbitrary mixtures of layers within an encoder. A tie between final XEUS and block 19 for three-source accuracy was resolved by lexical order of the feature names, selecting final XEUS.
 \begin{table}[H]\centering\small
 \caption{The 21 released profiles. Each triplet gives XLS-R/XEUS/PhoneticXeus blocks. A dash means omitted and a trailing + adds phone diagnostics. A, K, and S denote J-AESOP, Korean, and SpeechOcean762. Each total averages the three public development scores.}\setlength{\tabcolsep}{5pt}
@@ -171,6 +173,50 @@ Prosody & Raw & $\rho$ & 0.0809 & [0.0554, 0.1071] & 0.00004 & 0.00072 & 0.0326\
 \bottomrule\end{tabular}\end{table}
 
 We estimated two-sided bootstrap tail probabilities by doubling the smaller proportion on either side of zero, adding one to numerator and denominator before doubling. The minimum reported value is $2/50{,}001$. We retain the Bonferroni adjustments for 18 original contrasts and 816 candidate contrasts, including comparisons omitted here. These estimates condition on the observed leaders and do not repeat model selection.
+
+\clearpage
+\subsection{Paired effects of averaging and scoring unit}
+AKS led public development for each construct. Holding this family fixed allows the same comparisons on both tasks. For each dataset, 2,000 paired bootstrap draws (seed 20261228) sampled 125 SpeechOcean762 speakers or 285 Stella identical-audio groups with replacement. Each draw retained all observations in each sampled cluster and recomputed all metrics, including tied ranks and the three separate Stella reference comparisons. Intervals are exploratory, pointwise and conditional on the fitted systems.
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Paired differences [95\% percentile intervals]. Positive $\Delta\rho$ and $\Delta$QWK and negative $\Delta$MAE favor the first method. Blend averages AKS and OpenPronounce (OP) equally. Ocean denotes SpeechOcean762. Stella blends use sentence means. The last contrast within each Stella construct compares AKS sentence means with whole passages.}
+\begin{tabular}{@{}lllrrr@{}}\toprule
+Sample & Construct & Contrast & $\Delta\rho$ & $\Delta$QWK & $\Delta$MAE\\\midrule
+Ocean & Accuracy & Blend $-$ AKS & $.036\;[.024,.050]$ & $.055\;[.034,.079]$ & $-1.08\;[-1.31,-0.86]$\\
+Ocean & Accuracy & Blend $-$ OP & $.050\;[.033,.067]$ & $.023\;[.007,.043]$ & $-0.57\;[-0.75,-0.38]$\\
+Ocean & Fluency & Blend $-$ AKS & $.017\;[.006,.029]$ & $.046\;[.014,.095]$ & $-0.57\;[-0.81,-0.35]$\\
+Ocean & Fluency & Blend $-$ OP & $.048\;[.033,.065]$ & $.024\;[.0003,.051]$ & $-0.56\;[-0.74,-0.38]$\\
+Ocean & Prosody & Blend $-$ AKS & $.011\;[.001,.021]$ & $.036\;[.006,.081]$ & $-0.55\;[-0.77,-0.35]$\\
+Ocean & Prosody & Blend $-$ OP & $.057\;[.041,.075]$ & $.031\;[.006,.058]$ & $-0.63\;[-0.83,-0.43]$\\
+Stella & Accuracy & Blend $-$ AKS & $-.034\;[-.056,-.014]$ & $-.088\;[-.114,-.066]$ & $0.46\;[0.10,0.85]$\\
+Stella & Accuracy & Blend $-$ OP & $.250\;[.193,.315]$ & $.294\;[.253,.340]$ & $-2.18\;[-2.56,-1.81]$\\
+Stella & Accuracy & Sent. $-$ whole & $.006\;[-.005,.019]$ & $.275\;[.248,.301]$ & $-7.10\;[-7.90,-6.32]$\\
+Stella & Fluency & Blend $-$ AKS & $-.027\;[-.047,-.008]$ & $.031\;[.007,.055]$ & $-1.54\;[-1.97,-1.11]$\\
+Stella & Fluency & Blend $-$ OP & $.137\;[.100,.177]$ & $.201\;[.164,.240]$ & $-1.56\;[-2.06,-1.10]$\\
+Stella & Fluency & Sent. $-$ whole & $-.003\;[-.014,.009]$ & $.145\;[.104,.186]$ & $-3.70\;[-4.80,-2.62]$\\
+Stella & Prosody & Blend $-$ AKS & $-.035\;[-.055,-.018]$ & $-.077\;[-.101,-.056]$ & $0.62\;[0.25,1.02]$\\
+Stella & Prosody & Blend $-$ OP & $.171\;[.129,.219]$ & $.270\;[.236,.304]$ & $-2.54\;[-2.95,-2.16]$\\
+Stella & Prosody & Sent. $-$ whole & $.005\;[-.005,.016]$ & $.338\;[.311,.364]$ & $-8.72\;[-9.54,-7.91]$\\
+\bottomrule\end{tabular}
+\end{table}
+For two readings the blends used only the available matched clips. Standalone OP retained all assigned clips.
+
+\subsection{Azure repeat assessment}
+The primary Stella comparison uses the student fields of the 17 December 2026 export. The archived drift report identifies these as original scores and the \texttt{m-} fields as the retest. The scoring dates and request settings remain unverified. Matching all 305 readings across runs gave the following results against the same two-rater references.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+&\multicolumn{3}{c}{Primary}&\multicolumn{3}{c}{Retest}&Mean absolute\\
+Construct & $\rho$ & QWK & MAE & $\rho$ & QWK & MAE & score change\\\midrule
+Accuracy & .765 & .111 & 25.87 & .761 & .161 & 23.63 & 2.640\\
+Fluency & .656 & .084 & 27.50 & .633 & .078 & 27.88 & 1.015\\
+Prosody & .732 & .346 & 11.45 & .737 & .370 & 11.29 & 1.034\\\bottomrule
+\end{tabular}
+\end{center}
+Accuracy showed the largest shift. Neither series establishes a change in the underlying service.
+
+\subsection{Local execution check}
+With encoders resident on an Apple Silicon CPU, \textit{oollim} 0.6.0 scored two training clips (2.58 and 3.43\,s) in 42.45 and 42.33\,s across seven raw profiles. OpenPronounce took 1.21\,s on the second clip after warm-up. These are individual timings.
 
 \clearpage\section{Rating procedure and reference processing}\label{app:raters}
 The original human-evaluation study reports three experienced university raters. The Korea-based rater had more than 20 years of teaching experience, including a decade of university pronunciation instruction and speaking assessment. The Japan-based rater had nearly 30 years of teaching experience and more than 10 years as a Cambridge English speaking assessor. The China-based rater had nearly 20 years of experience, including high-stakes speech rating and university speaking assessment in an international joint-degree program. All three held professorial positions, as confirmed by the study author.
