@@ -1,0 +1,59 @@
+\clearpage
+\section{SpeechOcean762 test results}\label{app:ocean}
+\begin{table}[H]\centering\small
+\caption{All 16 systems on the same 2,486 utterances from 125 speakers. OP denotes OpenPronounce. A plus sign denotes equal weighting. Rankings use unrounded values. Pearson's $r$ is provided for comparison and does not enter the composite.}
+\renewcommand{\arraystretch}{.91}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+System & $\rho$ & QWK & MAE & $r$ & /300\\
+\midrule\multicolumn{6}{@{}l}{\textit{Accuracy}}\\
+\textit{oollim} AKS + OP & .741 & .756 & 7.02 & .779 & \textbf{300.0}\\
+\textit{oollim} S + OP & .734 & .745 & 7.06 & .777 & 294.0\\
+\textit{oollim} AS + OP & .732 & .747 & 7.10 & .775 & 292.4\\
+\textit{oollim} KS + OP & .727 & .741 & 7.23 & .770 & 287.8\\
+OP & .692 & .733 & 7.58 & .741 & 263.8\\
+\textit{oollim} AKS & .705 & .700 & 8.10 & .717 & 263.7\\
+\textit{oollim} S & .705 & .690 & 7.72 & .729 & 263.5\\
+\textit{oollim} AS & .695 & .692 & 7.91 & .719 & 257.2\\
+\textit{oollim} KS & .668 & .653 & 8.64 & .674 & 230.9\\
+\textit{oollim} K + OP & .701 & .574 & 11.73 & .720 & 220.8\\
+\textit{oollim} AK + OP & .703 & .562 & 12.00 & .727 & 218.1\\
+\textit{oollim} A + OP & .696 & .466 & 14.68 & .728 & 184.0\\
+Azure & .651 & .406 & 15.09 & .678 & 144.7\\
+\textit{oollim} K & .594 & .308 & 20.01 & .543 & 68.6\\
+\textit{oollim} AK & .578 & .285 & 20.59 & .538 & 52.3\\
+\textit{oollim} A & .572 & .180 & 26.58 & .530 & 0.0\\
+\midrule\multicolumn{6}{@{}l}{\textit{Fluency}}\\
+\textit{oollim} KS + OP & .817 & .843 & 5.57 & .854 & \textbf{300.0}\\
+\textit{oollim} AKS + OP & .817 & .840 & 5.59 & .853 & 299.4\\
+\textit{oollim} S + OP & .811 & .832 & 5.65 & .851 & 295.0\\
+\textit{oollim} AS + OP & .808 & .834 & 5.68 & .849 & 294.0\\
+\textit{oollim} AKS & .800 & .794 & 6.17 & .801 & 281.6\\
+\textit{oollim} S & .795 & .788 & 6.03 & .809 & 278.9\\
+\textit{oollim} KS & .794 & .793 & 6.35 & .798 & 277.5\\
+\textit{oollim} AS & .792 & .791 & 6.13 & .804 & 277.1\\
+OP & .769 & .816 & 6.16 & .821 & 270.0\\
+\textit{oollim} AK + OP & .786 & .599 & 11.55 & .814 & 220.0\\
+\textit{oollim} K + OP & .789 & .602 & 12.20 & .816 & 218.9\\
+\textit{oollim} A + OP & .765 & .487 & 14.14 & .808 & 180.8\\
+\textit{oollim} K & .732 & .332 & 23.10 & .709 & 100.2\\
+Azure & .611 & .442 & 15.19 & .687 & 94.4\\
+\textit{oollim} AK & .697 & .309 & 21.67 & .674 & 86.4\\
+\textit{oollim} A & .643 & .189 & 27.32 & .637 & 15.6\\
+\midrule\multicolumn{6}{@{}l}{\textit{Prosody}}\\
+\textit{oollim} KS + OP & .806 & .824 & 5.78 & .842 & \textbf{300.0}\\
+\textit{oollim} AKS + OP & .805 & .823 & 5.79 & .840 & 298.7\\
+\textit{oollim} AS + OP & .803 & .818 & 5.78 & .842 & 297.0\\
+\textit{oollim} S + OP & .797 & .809 & 5.88 & .839 & 291.0\\
+\textit{oollim} AS & .797 & .785 & 6.08 & .807 & 285.8\\
+\textit{oollim} AKS & .794 & .787 & 6.34 & .796 & 282.7\\
+Azure & .781 & .815 & 6.24 & .817 & 279.1\\
+\textit{oollim} KS & .789 & .782 & 6.54 & .789 & 277.2\\
+\textit{oollim} S & .787 & .768 & 6.21 & .798 & 275.6\\
+OP & .748 & .791 & 6.42 & .802 & 252.4\\
+\textit{oollim} AK + OP & .779 & .657 & 9.94 & .795 & 231.1\\
+\textit{oollim} K + OP & .788 & .640 & 10.98 & .806 & 228.4\\
+\textit{oollim} A + OP & .764 & .519 & 12.76 & .798 & 183.0\\
+\textit{oollim} K & .741 & .391 & 19.98 & .711 & 106.5\\
+\textit{oollim} AK & .693 & .401 & 17.23 & .659 & 91.8\\
+\textit{oollim} A & .655 & .222 & 23.90 & .636 & 0.0\\
+\bottomrule\end{tabular}\end{table}

@@ -1,0 +1,59 @@
+\centering\small\setlength{\tabcolsep}{1pt}
+\caption{Agreement with human ratings. Bold indicates the highest composite for each construct within each dataset.}\label{tab:main}
+\begin{minipage}[t]{.487\linewidth}\centering\textbf{SpeechOcean762 (2,486 utterances)}\par\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+System & $\rho$ & QWK & MAE & /300\\
+\midrule\multicolumn{5}{@{}l}{\textit{Accuracy}}\\
+\textit{oollim} AKS + OP & .741 & .756 & 7.02 & \textbf{300.0}\\
+\textit{oollim} AS + OP & .732 & .747 & 7.10 & 292.4\\
+\textit{oollim} KS + OP & .727 & .741 & 7.23 & 287.8\\
+OP & .692 & .733 & 7.58 & 263.8\\
+\textit{oollim} AKS & .705 & .700 & 8.10 & 263.7\\
+\textit{oollim} AS & .695 & .692 & 7.91 & 257.2\\
+Azure & .651 & .406 & 15.09 & 144.7\\
+\midrule\multicolumn{5}{@{}l}{\textit{Fluency}}\\
+\textit{oollim} KS + OP & .817 & .843 & 5.57 & \textbf{300.0}\\
+\textit{oollim} AKS + OP & .817 & .840 & 5.59 & 299.4\\
+\textit{oollim} AS + OP & .808 & .834 & 5.68 & 294.0\\
+\textit{oollim} AKS & .800 & .794 & 6.17 & 281.6\\
+\textit{oollim} AS & .792 & .791 & 6.13 & 277.1\\
+OP & .769 & .816 & 6.16 & 270.0\\
+Azure & .611 & .442 & 15.19 & 94.4\\
+\midrule\multicolumn{5}{@{}l}{\textit{Prosody}}\\
+\textit{oollim} KS + OP & .806 & .824 & 5.78 & \textbf{300.0}\\
+\textit{oollim} AKS + OP & .805 & .823 & 5.79 & 298.7\\
+\textit{oollim} AS + OP & .803 & .818 & 5.78 & 297.0\\
+\textit{oollim} AS & .797 & .785 & 6.08 & 285.8\\
+\textit{oollim} AKS & .794 & .787 & 6.34 & 282.7\\
+Azure & .781 & .815 & 6.24 & 279.1\\
+OP & .748 & .791 & 6.42 & 252.4\\\bottomrule\end{tabular*}\end{minipage}\hfill%
+\begin{minipage}[t]{.487\linewidth}\centering\textbf{Stella (305 passages)}\par\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+System & $\rho$ & QWK & MAE & /300\\
+\midrule\multicolumn{5}{@{}l}{\textit{Accuracy}}\\
+Human & .809 & .704 & 7.81 & --\\
+\textit{oollim} AS & .875 & .839 & 4.98 & \textbf{298.3}\\
+\textit{oollim} AKS & .865 & .852 & 4.99 & 298.1\\
+\textit{oollim} AKS + OP & .831 & .764 & 5.46 & 278.3\\
+\textit{oollim} AS + OP & .833 & .740 & 5.56 & 274.9\\
+OP & .581 & .470 & 7.64 & 184.1\\
+Azure & .765 & .111 & 25.87 & 86.0\\
+\midrule\multicolumn{5}{@{}l}{\textit{Fluency}}\\
+Human & .807 & .739 & 6.72 & --\\
+\textit{oollim} AS + OP & .851 & .809 & 5.11 & \textbf{294.9}\\
+\textit{oollim} AKS + OP & .839 & .815 & 5.01 & 294.8\\
+\textit{oollim} AKS & .866 & .784 & 6.55 & 288.0\\
+\textit{oollim} AS & .890 & .743 & 7.29 & 282.7\\
+OP & .703 & .614 & 6.57 & 251.2\\
+Azure & .656 & .084 & 27.50 & 102.8\\
+\midrule\multicolumn{5}{@{}l}{\textit{Prosody}}\\
+Human & .807 & .742 & 6.64 & --\\
+\textit{oollim} AKS & .888 & .872 & 4.50 & \textbf{298.3}\\
+\textit{oollim} AS & .898 & .858 & 4.65 & 297.5\\
+\textit{oollim} AS + OP & .861 & .804 & 4.86 & 283.9\\
+\textit{oollim} AKS + OP & .853 & .794 & 5.12 & 280.1\\
+OP & .682 & .525 & 7.66 & 207.0\\
+Azure & .732 & .346 & 11.45 & 176.1\\\bottomrule\end{tabular*}\end{minipage}
+\par\smallskip\begin{minipage}{.99\linewidth}\footnotesize
+A, K and S denote J-AESOP, Korean and SpeechOcean762 training data. + OP denotes the equal-weight mean with OpenPronounce. Stella uses sentence means for both local systems and whole passages for Azure. Each metric contributes up to 100 points within its own comparison, with lower MAE favored. The ranges cover 16 systems on SpeechOcean762 and the larger archived comparison on Stella. Compare totals within panels only.
+\end{minipage}

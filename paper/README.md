@@ -1,10 +1,14 @@
-# *oollim* 0.6.0 manuscripts
+# oollim 0.6.0 papers
 
-[Combined preprint](oollim-arxiv.pdf) and [standalone LaTeX](oollim-arxiv.tex) follow the earlier arXiv edition. The main text reports public selection and Stella passage assessment. Appendices include all 21 profiles, controlled omissions, whole and sentence comparisons, local recalibration and paired bootstrap results. These local drafts have not been submitted.
+Each article contains its own text, tables and references. The arXiv source also contains all appendices. Upload oollim-arxiv.tex alone for arXiv.
 
-Compile with `latexmk -pdf oollim-arxiv.tex`. Use the same command on `oollim-interspeech.tex` and `oollim-interspeech-supplementary.tex` for the conference layout. The conference sources include study-v2, appendix-v2 and references-v2. The main and supplementary files mirror those editions.
+Compile with pdfLaTeX twice or use latexmk -pdf on the chosen file. Keep Interspeech.cls next to main.tex for the conference paper.
 
-- [Full ranked ablation](../results/exhaustive/full-ablation.csv)
-- [Development data dictionary](../results/exhaustive/README.md)
-- [Stella comparisons](../results/stella-060/)
-- The older ablation-corpus-results.csv is a historical subset. Use the full table for 0.6.0.
+- oollim-arxiv.tex and PDF contain the full article.
+- main.tex and PDF contain the Interspeech submission.
+- supplementary.tex and PDF contain the separate supplement.
+- oollim-interspeech and oollim-interspeech-supplementary are identical copies of main and supplementary.
+- SpeechOcean762.csv contains the 48 test comparisons.
+- ablation-corpus-results.csv contains 945 data rows.
+
+The source-parts folder preserves the original shared TeX fragments for reference. Edits to these fragments do not propagate to the standalone articles.

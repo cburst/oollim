@@ -2,7 +2,7 @@
 \usepackage[margin=0.8in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype,amsmath,amssymb,booktabs,array,longtable}
-\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage[hypertexnames=false,colorlinks=true,allcolors=blue]{hyperref}
 \usepackage{enumitem}
 \setlist{nosep}
 \usepackage{indentfirst}
@@ -17,6 +17,306 @@
 \def\ps@firstpage{\def\@oddhead{\small\bfseries Supplementary analyses for Expert L2 English Speech Evaluation on a Gaming PC\hfil}\let\@evenhead\@oddhead}
 \thispagestyle{firstpage}
 \makeatother
-\input{appendix-v2}
-\input{references-v2}
+
+\appendix\begingroup\renewcommand{\arraystretch}{.91}\setlength{\intextsep}{7pt}\section{Public development and layer ablation}\label{app:grid}
+Each encoder contributed its final representation (F) or one of seven numbered block outputs. The XLS-R grid used blocks 8, 12, 14, 16, 19, 22, and 24. XEUS and PhoneticXeus each used 6, 10, 11, 13, 15, 17, and 19. The search exhausted this grid, with one representation at most per encoder. It excluded arbitrary mixtures of layers within an encoder. A tie between final XEUS and block 19 for three-source accuracy was resolved by lexical order of the feature names, selecting final XEUS.
+\begin{table}[H]\centering\small
+\caption{The 21 released profiles. Each triplet gives XLS-R/XEUS/PhoneticXeus blocks. A dash means omitted and a trailing + adds phone diagnostics. A, K, and S denote J-AESOP, Korean, and SpeechOcean762. Each total averages the three public development scores.}\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lllr lrlr@{}}\toprule
+ & &\multicolumn{2}{c}{Accuracy}&\multicolumn{2}{c}{Fluency}&\multicolumn{2}{c}{Prosody}\\
+Mode & Family & Blocks & /300 & Blocks & /300 & Blocks & /300\\\midrule
+Raw & A & 19/--/-- & 242.75 & 19/--/-- & 235.37 & 19/--/-- & 245.31\\
+ & K & 14/--/-- & 257.88 & 14/--/--+ & 263.20 & 14/--/--+ & 267.28\\
+ & S & 12/15/F+ & 220.10 & 12/--/--+ & 233.35 & 16/--/--+ & 236.33\\
+ & AK & 16/--/15+ & 270.01 & 14/11/17+ & 269.24 & 16/--/15+ & 273.83\\
+ & AS & 16/15/19+ & 283.67 & --/15/F+ & 283.06 & 16/15/19+ & 285.76\\
+ & KS & 12/--/-- & 267.31 & 12/--/--+ & 278.89 & 12/--/--+ & 278.37\\
+ & AKS & 12/F/19+ & 293.95 & 14/15/17+ & 292.69 & 16/17/19+ & 293.50\\
+\midrule
+OOF & A & 19/--/-- & 244.05 & 19/--/-- & 237.14 & 19/--/-- & 246.97\\
+ & K & 14/--/-- & 259.13 & 14/--/--+ & 263.21 & 14/--/--+ & 267.80\\
+ & S & 19/--/-- & 225.35 & 16/6/-- & 239.34 & 16/6/-- & 241.54\\
+ & AK & 16/--/15+ & 270.12 & 14/11/17+ & 269.74 & 16/--/15+ & 274.02\\
+ & AS & 16/15/19+ & 284.36 & 22/11/F+ & 284.04 & 19/15/19+ & 286.71\\
+ & KS & 12/--/--+ & 268.68 & 12/--/--+ & 278.89 & 12/--/--+ & 278.48\\
+ & AKS & 12/F/19+ & 294.41 & 14/15/17+ & 293.18 & 16/17/19+ & 294.02\\
+\midrule
+Nested & A & 19/--/-- & 244.05 & 19/--/-- & 237.14 & 19/--/-- & 246.97\\
+ & K & 14/--/-- & 260.78 & 14/--/--+ & 263.21 & 14/--/--+ & 267.80\\
+ & S & 19/--/-- & 225.97 & 16/6/-- & 240.57 & 16/6/-- & 242.21\\
+ & AK & 16/--/15+ & 270.12 & 14/11/17+ & 269.74 & 16/--/15+ & 274.13\\
+ & AS & 16/15/19+ & 284.46 & 19/11/F+ & 284.22 & 19/15/19+ & 286.75\\
+ & KS & 12/--/-- & 271.18 & 12/--/--+ & 280.62 & 12/--/--+ & 280.75\\
+ & AKS & 12/F/19+ & 294.56 & 14/15/17+ & 293.35 & 16/17/19+ & 294.21\\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Removing one block from the raw AKS winner while retaining the other layers and retuning the penalty. The three MSE columns use the development sets indicated. The last four columns give equally weighted means across sets. Public MAE and MSE use the 0--10 label scale.}
+\begin{tabular}{@{}llrrrrrrr@{}}\toprule
+Target & Features & MSE A & MSE K & MSE S & $\rho$ & QWK & MAE & /300\\\midrule
+Accuracy & Full & 0.140 & 2.341 & 1.205 & 0.849 & 0.834 & 0.787 & 293.95\\
+ & Without XLS-R & 0.182 & 2.398 & 1.281 & 0.842 & 0.824 & 0.810 & 290.96\\
+ & Without XEUS & 0.160 & 2.371 & 1.232 & 0.849 & 0.828 & 0.806 & 292.34\\
+ & Without PhoneticXeus block & 0.142 & 2.405 & 1.246 & 0.846 & 0.829 & 0.806 & 292.35\\
+ & Without phone diagnostics & 0.155 & 2.365 & 1.293 & 0.841 & 0.828 & 0.805 & 291.52\\
+\midrule
+Fluency & Full & 0.184 & 2.183 & 0.716 & 0.878 & 0.867 & 0.721 & 292.69\\
+ & Without XLS-R & 0.207 & 2.211 & 0.748 & 0.873 & 0.862 & 0.737 & 290.20\\
+ & Without XEUS & 0.179 & 2.235 & 0.764 & 0.877 & 0.861 & 0.731 & 291.65\\
+ & Without PhoneticXeus block & 0.196 & 2.229 & 0.692 & 0.874 & 0.866 & 0.729 & 291.67\\
+ & Without phone diagnostics & 0.204 & 2.203 & 0.712 & 0.877 & 0.865 & 0.730 & 291.55\\
+\midrule
+Prosody & Full & 0.204 & 2.197 & 0.696 & 0.881 & 0.863 & 0.726 & 293.50\\
+ & Without XLS-R & 0.234 & 2.246 & 0.799 & 0.873 & 0.852 & 0.747 & 289.94\\
+ & Without XEUS & 0.201 & 2.260 & 0.719 & 0.874 & 0.858 & 0.745 & 291.21\\
+ & Without PhoneticXeus block & 0.193 & 2.237 & 0.699 & 0.881 & 0.860 & 0.731 & 293.04\\
+ & Without phone diagnostics & 0.220 & 2.203 & 0.704 & 0.879 & 0.861 & 0.732 & 292.48\\
+\bottomrule\end{tabular}\end{table}
+Removing XLS-R produced the largest decline in the composite for each construct, although some individual corpus errors improved after removing other blocks. These are conditional comparisons. Removing the pooled PhoneticXeus representation still permits its final phone outputs to supply diagnostics.
+\clearpage
+\section{Stella scores by training family and scoring unit}\label{app:external}
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Raw profiles, $N=305$. Blend denotes the equal-weight average of the named \textit{oollim} family and OpenPronounce. Each system contributes a whole-passage score and an unweighted mean of sentence scores.}
+\begin{tabular}{@{}llrrrrrrrr@{}}\toprule
+&&\multicolumn{4}{c}{Whole passage}&\multicolumn{4}{c}{Sentence mean}\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+Target & System & $\rho$ & QWK & MAE & /300 & $\rho$ & QWK & MAE & /300\\\midrule
+Accuracy & OpenPronounce  & 0.642 & 0.463 & 8.91 & 188.4 & 0.581 & 0.470 & 7.64 & 184.1\\
+ & \textit{oollim} A & 0.796 & 0.347 & 18.54 & 156.6 & 0.781 & 0.438 & 13.53 & 189.2\\
+ & Blend A & 0.811 & 0.612 & 7.99 & 242.9 & 0.811 & 0.541 & 8.60 & 231.1\\
+ & \textit{oollim} K & 0.790 & 0.585 & 10.64 & 223.2 & 0.768 & 0.560 & 10.45 & 216.9\\
+ & Blend K & 0.796 & 0.732 & 6.19 & 264.2 & 0.768 & 0.606 & 7.65 & 235.9\\
+ & \textit{oollim} S & 0.822 & 0.655 & 6.28 & 258.6 & 0.833 & 0.487 & 9.36 & 224.7\\
+ & Blend S & 0.796 & 0.588 & 7.27 & 240.5 & 0.747 & 0.563 & 7.40 & 227.7\\
+ & \textit{oollim} AK & 0.850 & 0.468 & 16.15 & 193.5 & 0.853 & 0.589 & 11.46 & 231.6\\
+ & Blend AK & 0.843 & 0.709 & 7.06 & 265.8 & 0.829 & 0.656 & 7.76 & 253.0\\
+ & \textit{oollim} AS & 0.870 & 0.546 & 12.58 & 223.8 & 0.875 & 0.839 & 4.98 & 298.3\\
+ & Blend AS & 0.855 & 0.736 & 6.12 & 275.8 & 0.833 & 0.740 & 5.56 & 274.9\\
+ & \textit{oollim} KS & 0.797 & 0.606 & 9.68 & 231.7 & 0.794 & 0.748 & 6.28 & 265.4\\
+ & Blend KS & 0.805 & 0.721 & 6.00 & 265.3 & 0.784 & 0.701 & 6.01 & 258.8\\
+ & \textit{oollim} AKS & 0.859 & 0.578 & 12.09 & 228.2 & 0.865 & 0.852 & 4.99 & 298.1\\
+ & Blend AKS & 0.848 & 0.760 & 5.96 & 278.6 & 0.831 & 0.764 & 5.46 & 278.3\\
+\midrule
+Fluency & OpenPronounce  & 0.784 & 0.719 & 5.72 & 275.1 & 0.703 & 0.614 & 6.57 & 251.2\\
+ & \textit{oollim} A & 0.839 & 0.502 & 13.26 & 226.1 & 0.836 & 0.574 & 10.36 & 245.4\\
+ & Blend A & 0.851 & 0.668 & 8.03 & 267.1 & 0.847 & 0.654 & 7.38 & 267.6\\
+ & \textit{oollim} K & 0.850 & 0.476 & 15.02 & 217.3 & 0.833 & 0.622 & 9.97 & 252.2\\
+ & Blend K & 0.862 & 0.660 & 8.59 & 265.1 & 0.821 & 0.684 & 7.38 & 268.3\\
+ & \textit{oollim} S & 0.866 & 0.717 & 5.72 & 283.4 & 0.879 & 0.481 & 10.86 & 237.2\\
+ & Blend S & 0.851 & 0.741 & 5.42 & 285.8 & 0.831 & 0.690 & 6.52 & 273.4\\
+ & \textit{oollim} AK & 0.871 & 0.457 & 16.42 & 211.7 & 0.860 & 0.607 & 10.63 & 250.7\\
+ & Blend AK & 0.869 & 0.648 & 9.19 & 262.1 & 0.836 & 0.677 & 7.61 & 268.2\\
+ & \textit{oollim} AS & 0.886 & 0.684 & 8.96 & 268.9 & 0.890 & 0.743 & 7.29 & 282.7\\
+ & Blend AS & 0.873 & 0.775 & 6.26 & 288.7 & 0.851 & 0.809 & 5.11 & 294.9\\
+ & \textit{oollim} KS & 0.846 & 0.656 & 9.15 & 260.8 & 0.857 & 0.716 & 7.81 & 274.1\\
+ & Blend KS & 0.856 & 0.755 & 6.28 & 284.6 & 0.837 & 0.798 & 5.29 & 291.4\\
+ & \textit{oollim} AKS & 0.870 & 0.639 & 10.25 & 256.9 & 0.866 & 0.784 & 6.55 & 288.0\\
+ & Blend AKS & 0.867 & 0.757 & 6.72 & 284.1 & 0.839 & 0.815 & 5.01 & 294.8\\
+\midrule
+Prosody & OpenPronounce  & 0.764 & 0.569 & 6.63 & 231.0 & 0.682 & 0.525 & 7.66 & 207.0\\
+ & \textit{oollim} A & 0.821 & 0.443 & 14.70 & 187.2 & 0.824 & 0.503 & 11.82 & 208.6\\
+ & Blend A & 0.841 & 0.554 & 9.58 & 228.1 & 0.838 & 0.558 & 9.05 & 230.6\\
+ & \textit{oollim} K & 0.858 & 0.468 & 15.24 & 193.8 & 0.846 & 0.617 & 10.11 & 234.0\\
+ & Blend K & 0.861 & 0.583 & 9.79 & 234.0 & 0.825 & 0.635 & 8.33 & 241.0\\
+ & \textit{oollim} S & 0.856 & 0.558 & 8.17 & 237.6 & 0.871 & 0.615 & 7.56 & 249.9\\
+ & Blend S & 0.859 & 0.583 & 6.89 & 247.2 & 0.830 & 0.719 & 5.57 & 265.0\\
+ & \textit{oollim} AK & 0.883 & 0.464 & 16.30 & 192.6 & 0.884 & 0.628 & 10.29 & 240.9\\
+ & Blend AK & 0.880 & 0.590 & 10.24 & 235.9 & 0.855 & 0.646 & 8.32 & 247.4\\
+ & \textit{oollim} AS & 0.892 & 0.600 & 11.07 & 235.2 & 0.898 & 0.858 & 4.65 & 297.5\\
+ & Blend AS & 0.888 & 0.662 & 7.85 & 257.0 & 0.861 & 0.804 & 4.86 & 283.9\\
+ & \textit{oollim} KS & 0.843 & 0.607 & 10.16 & 232.1 & 0.851 & 0.796 & 5.87 & 276.4\\
+ & Blend KS & 0.853 & 0.658 & 7.48 & 252.4 & 0.835 & 0.801 & 5.00 & 278.6\\
+ & \textit{oollim} AKS & 0.883 & 0.534 & 13.21 & 215.7 & 0.888 & 0.872 & 4.50 & 298.3\\
+ & Blend AKS & 0.879 & 0.626 & 8.79 & 246.9 & 0.853 & 0.794 & 5.12 & 280.1\\
+\bottomrule\end{tabular}\end{table}
+Within each Stella construct and comparison, for a metric $m$ with observed extrema $L$ and $U$, the component is $100(m-L)/(U-L)$ for correlation and kappa, and $100(U-m)/(U-L)$ for MAE. The sum uses unrounded values. We retained the original comparison ranges so that omitting rows from the paper would not change the scores. The raw comparison covered 40 entries for accuracy and fluency and 35 for prosody, including the two units above, Azure, and eligible archived services. SpeechOcean762 uses the same rule across 16 systems per construct.
+\clearpage
+\endgroup
+\begin{table}[H]
+\centering\small\setlength{\tabcolsep}{3.1pt}
+\caption{Stella agreement with 95\% percentile intervals from 2,000 resamples of identical-audio groups.}
+\begin{tabular}{@{}lllcccc@{}}\toprule
+Construct & System & Family & $\rho$ [95\% CI] & QWK [95\% CI] & MAE & Score/300\\\midrule
+Accuracy & Human benchmark & -- & 0.809 [0.768, 0.841] & 0.704 [0.656, 0.744] & 7.81 & --\\
+ & Azure & -- & 0.765 [0.712, 0.807] & 0.111 [0.086, 0.140] & 25.87 & 86.0\\
+ & OpenPronounce & -- & 0.581 [0.487, 0.659] & 0.470 [0.397, 0.536] & 7.64 & 184.1\\
+ & \textit{oollim} & AKS & 0.865 [0.829, 0.892] & 0.852 [0.825, 0.874] & 4.99 & 298.1\\
+ & \textit{oollim} + OpenPronounce & AKS & 0.831 [0.789, 0.865] & 0.764 [0.724, 0.797] & 5.46 & 278.3\\
+ & \textit{oollim} & AS & 0.875 [0.843, 0.899] & 0.839 [0.810, 0.864] & 4.98 & 298.3\\
+ & \textit{oollim} + OpenPronounce & AS & 0.833 [0.790, 0.866] & 0.740 [0.699, 0.775] & 5.56 & 274.9\\
+\midrule
+Fluency & Human benchmark & -- & 0.807 [0.767, 0.840] & 0.739 [0.693, 0.779] & 6.72 & --\\
+ & Azure & -- & 0.656 [0.585, 0.722] & 0.084 [0.063, 0.109] & 27.50 & 102.8\\
+ & OpenPronounce & -- & 0.703 [0.633, 0.762] & 0.614 [0.551, 0.670] & 6.57 & 251.2\\
+ & \textit{oollim} & AKS & 0.866 [0.829, 0.896] & 0.784 [0.743, 0.819] & 6.55 & 288.0\\
+ & \textit{oollim} + OpenPronounce & AKS & 0.839 [0.795, 0.874] & 0.815 [0.776, 0.847] & 5.01 & 294.8\\
+ & \textit{oollim} & AS & 0.890 [0.862, 0.913] & 0.743 [0.697, 0.781] & 7.29 & 282.7\\
+ & \textit{oollim} + OpenPronounce & AS & 0.851 [0.811, 0.883] & 0.809 [0.770, 0.841] & 5.11 & 294.9\\
+\midrule
+Prosody & Human benchmark & -- & 0.807 [0.765, 0.842] & 0.742 [0.699, 0.777] & 6.64 & --\\
+ & Azure & -- & 0.732 [0.665, 0.791] & 0.346 [0.294, 0.395] & 11.45 & 176.1\\
+ & OpenPronounce & -- & 0.682 [0.608, 0.747] & 0.525 [0.465, 0.581] & 7.66 & 207.0\\
+ & \textit{oollim} & AKS & 0.888 [0.858, 0.912] & 0.872 [0.848, 0.891] & 4.50 & 298.3\\
+ & \textit{oollim} + OpenPronounce & AKS & 0.853 [0.812, 0.884] & 0.794 [0.760, 0.823] & 5.12 & 280.1\\
+ & \textit{oollim} & AS & 0.898 [0.871, 0.919] & 0.858 [0.829, 0.881] & 4.65 & 297.5\\
+ & \textit{oollim} + OpenPronounce & AS & 0.861 [0.822, 0.890] & 0.804 [0.772, 0.831] & 4.86 & 283.9\\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{.98\textwidth}\footnotesize
+The intervals hold predictions fixed. Human ratings do not enter the composite range.
+\end{minipage}
+\end{table}
+\subsection{Public calibration and transfer}
+On Stella, AS led accuracy and AKS led prosody across the three public modes. The leading fluency blend used AS under raw and ordinary out-of-fold training, and AKS under nested training. Because public selection can change the representation as well as the calibration coefficients, this comparison describes the selected profiles rather than an isolated effect of scaling.
+\clearpage
+\section{Paired uncertainty and exploratory comparisons}\label{app:paired}
+To assess differences directly, we sampled 285 audio groups with replacement 50,000 times (seed 20261227). Every draw retained all rows of each sampled group, with their original ratings, and applied the same multiplicities to each system and human comparison. Statistics weight rows within each resample.
+
+\begin{table}[H]\centering\small
+\caption{Stella leader advantage over the individual-rater benchmark. Positive differences favor the system, using human minus system for MAE. Raw leaders are AS accuracy, the AS fluency blend, and AKS prosody. Intervals are pointwise.}
+\begin{tabular}{@{}lllrrrrr@{}}\toprule
+Target & Fit & Metric & Advantage & 95\% CI & $p$ & $p_{18}$ & $p_{816}$\\\midrule
+Accuracy & Raw & $\rho$ & 0.0659 & [0.0384, 0.0943] & 0.00004 & 0.00072 & 0.0326\\
+ &  & QWK & 0.1351 & [0.0986, 0.1732] & 0.00004 & 0.00072 & 0.0326\\
+ &  & MAE & 2.8327 & [2.2754, 3.3803] & 0.00004 & 0.00072 & 0.0326\\
+\midrule
+Fluency & Raw & $\rho$ & 0.0445 & [0.0096, 0.0786] & 0.01272 & 0.22896 & 1.0000\\
+ &  & QWK & 0.0697 & [0.0308, 0.1096] & 0.00024 & 0.00432 & 0.1958\\
+ &  & MAE & 1.6159 & [1.0796, 2.1486] & 0.00004 & 0.00072 & 0.0326\\
+\midrule
+Prosody & Raw & $\rho$ & 0.0809 & [0.0554, 0.1071] & 0.00004 & 0.00072 & 0.0326\\
+ &  & QWK & 0.1301 & [0.1013, 0.1616] & 0.00004 & 0.00072 & 0.0326\\
+ &  & MAE & 2.1492 & [1.6873, 2.6043] & 0.00004 & 0.00072 & 0.0326\\
+\bottomrule\end{tabular}\end{table}
+
+We estimated two-sided bootstrap tail probabilities by doubling the smaller proportion on either side of zero, adding one to numerator and denominator before doubling. The minimum reported value is $2/50{,}001$. We retain the Bonferroni adjustments for 18 original contrasts and 816 candidate contrasts, including comparisons omitted here. These estimates condition on the observed leaders and do not repeat model selection.
+
+\clearpage\section{Rating procedure and reference processing}\label{app:raters}
+The original human-evaluation study reports three experienced university raters. The Korea-based rater had more than 20 years of teaching experience, including a decade of university pronunciation instruction and speaking assessment. The Japan-based rater had nearly 30 years of teaching experience and more than 10 years as a Cambridge English speaking assessor. The China-based rater had nearly 20 years of experience, including high-stakes speech rating and university speaking assessment in an international joint-degree program. All three held professorial positions, as confirmed by the study author.
+
+Before evaluating the source recordings, the raters jointly assessed separate Stella recordings spanning proficiency levels and discussed discrepancies to establish shared criteria for segmental accuracy, fluency, and prosody. They then scored the 306 source recordings independently in randomized order, blinded to participant identity and automated scores. Ratings used a 0--100 scale in five-point increments, with communicative-effectiveness anchors labelled ``High Intelligibility'' above 85 and ``Low Intelligibility'' below 40. These are the documented general scale anchors, not a newly constructed analytic rubric for each dimension. The original study's authors served as its raters; their ratings were reused as the external reference for the present model evaluation. One recording was subsequently excluded for excessive duration, leaving the matched 305-recording cohort. Human calibration used separate recordings and did not fit or calibrate any automated scorer.
+
+Each encoder returns 1,024-dimensional frame representations and valid-frame lengths or masks. Masked temporal means and population standard deviations, adding $10^{-5}$ to the variance before the square root, produce 2,048-dimensional vectors \cite{pooling}. Model revisions, implementation checksums, and the CMU dictionary are pinned. The versioned ARPAbet-to-IPA mapping converts dictionary phones to the PhoneticXeus inventory, including diphthong splitting and unstressed-vowel handling \cite{cmudict,cmutools}.  Seventeen diagnostics summarize phone probabilities and entropy \cite{shannon}, CTC blank behavior, predicted and expected phone rates, reference coverage, relative sequence length, edit operations \cite{editdistance}, and CTC negative log-likelihoods normalized by frame and reference-token counts \cite{ctc}. CTC sums valid paths for the expected sequence rather than assigning one forced alignment; the diagnostics are not error-free phonetic diagnoses.
+\textit{oollim} 0.6.0 first consults its pinned pronunciation dictionary. The default fallback permits text normalization, compound processing, and predicted pronunciations, with unresolved cases flagged for review. Strict dictionary lookup remains available. The private recordings and individual ratings are excluded from the software distribution.
+\section{Replication and reporting}
+The release separates publicly reproducible development from evaluation on private speech. The repository supplies the feature grid, speaker-fold procedure, ridge solver, and per-corpus development metrics. Corpus access and model licenses apply. The script \texttt{experiments/scalar-v2/exhaustive.py} runs the search from prepared feature caches. The leader register retains ties. Each deployed profile freezes one head per target, with any training-derived affine transformation incorporated into its coefficients and intercept.
+
+The 0.6.0 evaluation used the raw public heads for the primary comparison. No coefficients learned from Stella enter the released heads.
+
+The OpenPronounce comparator used the English scripted scoring path, version 1.1.0, revision \texttt{d1be23a}, with optional transcription, acoustic comparison, and contour generation disabled. We used its trained accuracy, fluency, and prosodic scores. The Azure comparator used the three student score fields in the December export. We applied no post hoc transformations to either comparator in the primary analysis.
+
+Public development estimates, Stella comparisons across families, and the bootstrap contrasts have different scopes. In particular, searching more representations can increase the opportunity to select a favorable development error \cite{cawley}. Freezing these choices before comparing systems on the private sample protects the fitting procedure. Choosing a preferred system after observing its Stella results still requires replication on independent data.
+
+\subsection{Corpus partitions and implementation checks}
+For the Korean corpus, recorder identities linked by identical decoded audio were grouped before splitting. Eligibility depended on duration and dictionary coverage. For J-AESOP, the set of 180 Japanese learners excludes native controls and uses task 6\_01, a reading of The North Wind and the Sun. We averaged each construct across 16 raters and three passage sections.
+
+In earlier versions, local operation was verified on consumer hardware using CPU inference. On the Windows gaming PC (Intel Core i7-11700K, 32 GB physical RAM, Ubuntu under WSL2 with approximately 24 GiB available RAM and 8 GiB swap), an archived 120-second capacity test completed in approximately 169 seconds, reaching 22.52 GiB peak process resident memory and 5.51 GiB peak system-wide swap use. The installed RTX 3080 was not required for that inference test. A separate Apple Silicon installation test processed an 8.21-second public recording in 42.13 seconds with four CPU threads, including decoding, all three encoders, phone features, and scoring. These single-run checks establish operation rather than representative throughput.
+
+The split checks apply to ridge fitting and development. They cannot rule out earlier exposure of pretrained encoders to learner speech. Similarly, the archived Stella export lacks the precise Azure service revision and some request settings, limiting exact replication of that comparison.
+
+\clearpage
+\section{SpeechOcean762 test results}\label{app:ocean}
+\begin{table}[H]\centering\small
+\caption{All 16 systems on the same 2,486 utterances from 125 speakers. OP denotes OpenPronounce. A plus sign denotes equal weighting. Rankings use unrounded values. Pearson's $r$ is provided for comparison and does not enter the composite.}
+\renewcommand{\arraystretch}{.91}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+System & $\rho$ & QWK & MAE & $r$ & /300\\
+\midrule\multicolumn{6}{@{}l}{\textit{Accuracy}}\\
+\textit{oollim} AKS + OP & .741 & .756 & 7.02 & .779 & \textbf{300.0}\\
+\textit{oollim} S + OP & .734 & .745 & 7.06 & .777 & 294.0\\
+\textit{oollim} AS + OP & .732 & .747 & 7.10 & .775 & 292.4\\
+\textit{oollim} KS + OP & .727 & .741 & 7.23 & .770 & 287.8\\
+OP & .692 & .733 & 7.58 & .741 & 263.8\\
+\textit{oollim} AKS & .705 & .700 & 8.10 & .717 & 263.7\\
+\textit{oollim} S & .705 & .690 & 7.72 & .729 & 263.5\\
+\textit{oollim} AS & .695 & .692 & 7.91 & .719 & 257.2\\
+\textit{oollim} KS & .668 & .653 & 8.64 & .674 & 230.9\\
+\textit{oollim} K + OP & .701 & .574 & 11.73 & .720 & 220.8\\
+\textit{oollim} AK + OP & .703 & .562 & 12.00 & .727 & 218.1\\
+\textit{oollim} A + OP & .696 & .466 & 14.68 & .728 & 184.0\\
+Azure & .651 & .406 & 15.09 & .678 & 144.7\\
+\textit{oollim} K & .594 & .308 & 20.01 & .543 & 68.6\\
+\textit{oollim} AK & .578 & .285 & 20.59 & .538 & 52.3\\
+\textit{oollim} A & .572 & .180 & 26.58 & .530 & 0.0\\
+\midrule\multicolumn{6}{@{}l}{\textit{Fluency}}\\
+\textit{oollim} KS + OP & .817 & .843 & 5.57 & .854 & \textbf{300.0}\\
+\textit{oollim} AKS + OP & .817 & .840 & 5.59 & .853 & 299.4\\
+\textit{oollim} S + OP & .811 & .832 & 5.65 & .851 & 295.0\\
+\textit{oollim} AS + OP & .808 & .834 & 5.68 & .849 & 294.0\\
+\textit{oollim} AKS & .800 & .794 & 6.17 & .801 & 281.6\\
+\textit{oollim} S & .795 & .788 & 6.03 & .809 & 278.9\\
+\textit{oollim} KS & .794 & .793 & 6.35 & .798 & 277.5\\
+\textit{oollim} AS & .792 & .791 & 6.13 & .804 & 277.1\\
+OP & .769 & .816 & 6.16 & .821 & 270.0\\
+\textit{oollim} AK + OP & .786 & .599 & 11.55 & .814 & 220.0\\
+\textit{oollim} K + OP & .789 & .602 & 12.20 & .816 & 218.9\\
+\textit{oollim} A + OP & .765 & .487 & 14.14 & .808 & 180.8\\
+\textit{oollim} K & .732 & .332 & 23.10 & .709 & 100.2\\
+Azure & .611 & .442 & 15.19 & .687 & 94.4\\
+\textit{oollim} AK & .697 & .309 & 21.67 & .674 & 86.4\\
+\textit{oollim} A & .643 & .189 & 27.32 & .637 & 15.6\\
+\midrule\multicolumn{6}{@{}l}{\textit{Prosody}}\\
+\textit{oollim} KS + OP & .806 & .824 & 5.78 & .842 & \textbf{300.0}\\
+\textit{oollim} AKS + OP & .805 & .823 & 5.79 & .840 & 298.7\\
+\textit{oollim} AS + OP & .803 & .818 & 5.78 & .842 & 297.0\\
+\textit{oollim} S + OP & .797 & .809 & 5.88 & .839 & 291.0\\
+\textit{oollim} AS & .797 & .785 & 6.08 & .807 & 285.8\\
+\textit{oollim} AKS & .794 & .787 & 6.34 & .796 & 282.7\\
+Azure & .781 & .815 & 6.24 & .817 & 279.1\\
+\textit{oollim} KS & .789 & .782 & 6.54 & .789 & 277.2\\
+\textit{oollim} S & .787 & .768 & 6.21 & .798 & 275.6\\
+OP & .748 & .791 & 6.42 & .802 & 252.4\\
+\textit{oollim} AK + OP & .779 & .657 & 9.94 & .795 & 231.1\\
+\textit{oollim} K + OP & .788 & .640 & 10.98 & .806 & 228.4\\
+\textit{oollim} A + OP & .764 & .519 & 12.76 & .798 & 183.0\\
+\textit{oollim} K & .741 & .391 & 19.98 & .711 & 106.5\\
+\textit{oollim} AK & .693 & .401 & 17.23 & .659 & 91.8\\
+\textit{oollim} A & .655 & .222 & 23.90 & .636 & 0.0\\
+\bottomrule\end{tabular}\end{table}
+\begin{thebibliography}{99}
+\bibitem{deterding} \href{https://doi.org/10.1002/9781118346952.ch4}{D. Deterding. Segmentals. In M. Reed and J. M. Levis, eds., \textit{The Handbook of English Pronunciation}, pp. 67--84. Wiley, 2015.}
+\bibitem{cai} \href{https://doi.org/10.1111/lang.70000}{D. Cai, B. Naismith, M. Kostromitina, Z. Teng, K. P. Yancey, and G. T. LaFlair. Developing an Automatic Pronunciation Scorer: Aligning Speech Evaluation Models and Applied Linguistics Constructs. \textit{Language Learning}, 75(S1):170--203, 2025.}
+\bibitem{kormos} \href{https://doi.org/10.1016/j.system.2004.01.001}{J. Kormos and M. D\'enes. Exploring measures and perceptions of fluency in the speech of second language learners. \textit{System}, 32(2):145--164, 2004.}
+\bibitem{bosker} \href{https://doi.org/10.1177/0265532212455394}{H. R. Bosker, A.-F. Pinget, H. Quen\'e, T. Sanders, and N. H. de Jong. What makes speech sound fluent? The contributions of pauses, speed and repairs. \textit{Language Testing}, 30(2):159--175, 2013.}
+\bibitem{cole} \href{https://doi.org/10.1080/23273798.2014.963130}{J. Cole. Prosody in context: A review. \textit{Language, Cognition and Neuroscience}, 30(1--2):1--31, 2015.}
+\bibitem{cutler} \href{https://doi.org/10.1002/9781118346952.ch6}{A. Cutler. Lexical Stress in English Pronunciation. In M. Reed and J. M. Levis, eds., \textit{The Handbook of English Pronunciation}, pp. 106--124. Wiley, 2015.}
+\bibitem{isaacs} \href{https://doi.org/10.1080/15434303.2013.769545}{T. Isaacs and R. I. Thomson. Rater Experience, Rating Scale Length, and Judgments of L2 Pronunciation: Revisiting Research Conventions. \textit{Language Assessment Quarterly}, 10(2):135--159, 2013.}
+\bibitem{munro} \href{https://doi.org/10.1111/j.1467-1770.1995.tb00963.x}{M. J. Munro and T. M. Derwing. Foreign Accent, Comprehensibility, and Intelligibility in the Speech of Second Language Learners. \textit{Language Learning}, 45(1):73--97, 1995.}
+\bibitem{segalowitz} N. Segalowitz. \textit{Cognitive Bases of Second Language Fluency}. Routledge, 2010.
+\bibitem{hahn} \href{https://doi.org/10.2307/3588378}{L. D. Hahn. Primary Stress and Intelligibility: Research to Motivate the Teaching of Suprasegmentals. \textit{TESOL Quarterly}, 38(2):201--223, 2004.}
+\bibitem{azure} Microsoft. Use pronunciation assessment. \textit{Microsoft Learn}. \url{https://learn.microsoft.com/azure/ai-services/speech-service/how-to-pronunciation-assessment}. Accessed October 18, 2026.
+\bibitem{op} OpenPronounce, v1.1.0. \url{https://github.com/OpenPronounce/OpenPronounce}.
+\bibitem{williamson} \href{https://doi.org/10.1111/j.1745-3992.2011.00223.x}{D. M. Williamson, X. Xi, and F. J. Breyer. A Framework for Evaluation and Use of Automated Scoring. \textit{Educational Measurement: Issues and Practice}, 31(1):2--13, 2012.}
+\bibitem{speechrater} \href{https://doi.org/10.1002/ets2.12198}{L. Chen et al. Automated Scoring of Nonnative Speech Using the SpeechRater v. 5.0 Engine. \textit{ETS Research Report Series}, 2018(1):1--31, 2018.}
+\bibitem{gopt} Y. Gong, Z. Chen, I.-H. Chu, P. Chang, and J. Glass. Transformer-Based Multi-Aspect Multi-Granularity Non-Native English Speaker Pronunciation Assessment. \textit{ICASSP}, 2022. \href{https://arxiv.org/abs/2205.03432}{arXiv:2205.03432}.
+\bibitem{speechocean} J. Zhang et al. speechocean762: An Open-Source Non-Native English Speech Corpus for Pronunciation Assessment. Interspeech, 2021. \url{https://www.openslr.org/101/}.
+\bibitem{kim} \href{https://doi.org/10.21437/Interspeech.2022-10245}{E. Kim, J.-J. Jeon, H. Seo, and H. Kim. Automatic Pronunciation Assessment using Self-Supervised Speech Representation Learning. In \textit{Proc. Interspeech}, pp. 1411--1415, 2022.}
+\bibitem{saito} \href{https://doi.org/10.1017/S0272263122000080}{K. Saito, K. Macmillan, M. Kachlicka, T. Kunihara, and N. Minematsu. Automated assessment of second language comprehensibility: Review, training, validation, and generalization studies. \textit{Studies in Second Language Acquisition}, 45(1):234--263, 2023.}
+\bibitem{xlsr} \href{https://doi.org/10.21437/Interspeech.2022-143}{A. Babu et al. XLS-R: Self-supervised Cross-lingual Speech Representation Learning at Scale. In \textit{Proc. Interspeech}, pp. 2278--2282, 2022.}
+\bibitem{xeus} W. Chen et al. Towards Robust Speech Representation Learning for Thousands of Languages. 2024. \url{https://arxiv.org/abs/2407.00837}.
+\bibitem{phonetic} S. Bharadwaj et al. An Empirical Recipe for Universal Phone Recognition. 2026. \url{https://arxiv.org/abs/2603.29042}.
+\bibitem{ridge} \href{https://doi.org/10.1080/00401706.1970.10488634}{A. E. Hoerl and R. W. Kennard. Ridge Regression: Biased Estimation for Nonorthogonal Problems. \textit{Technometrics}, 12(1):55--67, 1970.}
+\bibitem{ffmpeg} FFmpeg Developers. \textit{FFmpeg Documentation}. \url{https://ffmpeg.org/documentation.html}. Accessed October 18, 2026.
+\bibitem{pooling} \href{https://doi.org/10.21437/Interspeech.2017-620}{D. Snyder, D. Garcia-Romero, D. Povey, and S. Khudanpur. Deep Neural Network Embeddings for Text-Independent Speaker Verification. In \textit{Proc. Interspeech}, pp. 999--1003, 2017.}
+\bibitem{cmudict} CMU Sphinx. \textit{CMU Pronouncing Dictionary}. \url{https://github.com/cmusphinx/cmudict}. Accessed October 18, 2026.
+\bibitem{cmutools} CMU Sphinx. \textit{CMU Pronunciation Dictionary Tools: Phone Tables and Phoneme Sets}. \url{https://github.com/cmusphinx/cmudict-tools}. Accessed October 18, 2026.
+\bibitem{ctc} \href{https://doi.org/10.1145/1143844.1143891}{A. Graves, S. Fern\'andez, F. Gomez, and J. Schmidhuber. Connectionist Temporal Classification: Labelling Unsegmented Sequence Data with Recurrent Neural Networks. In \textit{Proc. ICML}, pp. 369--376, 2006.}
+\bibitem{shannon} \href{https://doi.org/10.1002/j.1538-7305.1948.tb01338.x}{C. E. Shannon. A Mathematical Theory of Communication. \textit{The Bell System Technical Journal}, 27(3):379--423, 1948.}
+\bibitem{editdistance} \href{https://doi.org/10.1145/321796.321811}{R. A. Wagner and M. J. Fischer. The String-to-String Correction Problem. \textit{Journal of the ACM}, 21(1):168--173, 1974.}
+\bibitem{han} S. Han, M. Chung, and S. Kim. \href{https://aclanthology.org/2024.lrec-main.334/}{Constructing Korean Learners' L2 Speech Corpus of Seven Languages for Automatic Pronunciation Assessment. In \textit{Proc. LREC-COLING}, pp. 3772--3781, 2024.}
+\bibitem{aihub} National Information Society Agency. Korean Learners' L2 Speech Corpus (English). AIHub dataset 71463. \url{https://aihub.or.kr/aihubdata/data/view.do?dataSetSn=71463}.
+\bibitem{aesop} K. Yazawa, T. Konishi, and M. Kondo. The J-AESOP corpus: Design, application, and future directions of a Japanese-English bilingual speech corpus. Acoustical Science and Technology, 46(5):553--563, 2025. \url{https://doi.org/10.1250/ast.e25.06}.
+\bibitem{cawley} G. C. Cawley and N. L. C. Talbot. On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation. \textit{Journal of Machine Learning Research}, 11:2079--2107, 2010.
+\bibitem{dorans} N. J. Dorans. \href{https://doi.org/10.1002/9781118489772.ch19}{Scores, Scales, and Score Linking. In P. Irwing, T. Booth, and D. J. Hughes, eds., \textit{The Wiley Handbook of Psychometric Testing}. Wiley, 2018.}
+\bibitem{esl} \href{https://doi.org/10.1007/978-0-387-84858-7}{T. Hastie, R. Tibshirani, and J. Friedman. \textit{The Elements of Statistical Learning}, 2nd ed. Springer, 2009, secs. 3.4 and 7.}
+\bibitem{stemler} S. E. Stemler. \href{https://doi.org/10.7275/zrjx-8p89}{A Comparison of Consensus, Consistency, and Measurement Approaches to Estimating Interrater Reliability. \textit{Practical Assessment, Research \& Evaluation}, 9(4), 2004.}
+\bibitem{spearman} \href{https://doi.org/10.2307/1412159}{C. Spearman. The Proof and Measurement of Association between Two Things. \textit{The American Journal of Psychology}, 15(1):72--101, 1904.}
+\bibitem{cohen} \href{https://doi.org/10.1037/h0026256}{J. Cohen. Weighted kappa: Nominal scale agreement with provision for scaled disagreement or partial credit. \textit{Psychological Bulletin}, 70(4):213--220, 1968.}
+\bibitem{efron} \href{https://doi.org/10.1214/aos/1176344552}{B. Efron. Bootstrap Methods: Another Look at the Jackknife. \textit{The Annals of Statistics}, 7(1):1--26, 1979.}
+\bibitem{field} \href{https://doi.org/10.1111/j.1467-9868.2007.00593.x}{C. A. Field and A. H. Welsh. Bootstrapping clustered data. \textit{Journal of the Royal Statistical Society: Series B}, 69(3):369--390, 2007.}
+\bibitem{kane} M. T. Kane. \href{https://doi.org/10.1111/jedm.12000}{Validating the Interpretations and Uses of Test Scores. \textit{Journal of Educational Measurement}, 50(1):1--73, 2013.}
+\bibitem{varma} S. Varma and R. Simon. \href{https://doi.org/10.1186/1471-2105-7-91}{Bias in error estimation when using cross-validation for model selection}. \textit{BMC Bioinformatics}, 7, 91, 2006.
+\bibitem{roberts} D. R. Roberts et al. \href{https://doi.org/10.1111/ecog.02881}{Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure}. \textit{Ecography}, 40:913--929, 2017.
+
+\end{thebibliography}
 \end{document}

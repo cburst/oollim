@@ -1,13 +1,223 @@
 \documentclass[cameraready]{Interspeech}
 \usepackage{microtype,array}
-\title{Expert L2 English Speech Evaluation on a Gaming PC:\\Accuracy, Fluency, and Prosody with XLS-R, XEUS, and PhoneticXeus}
+\title{Expert L2 English Speech Evaluation on a Gaming PC:\texorpdfstring{\\}{ }Accuracy, Fluency, and Prosody with XLS-R, XEUS, and PhoneticXeus}
 \author[affiliation={1}]{Richard}{Rose}
 \address{$^1$HUFS, Republic of Korea}
 \email{richard.rose@hufs.ac.kr}
 \keywords{pronunciation assessment, fluency, prosody, speech representations, ridge regression}
 \begin{document}
 \maketitle
-\input{study-v2}
+\newcommand{\suppname}{Supplement}
+\begin{abstract}
+\textit{oollim} is a locally executable system for evaluating L2 English pronunciation accuracy, fluency, and prosody on a consumer computer. The system combines pretrained XLS-R, XEUS, and PhoneticXeus representations with reference-text features and ridge regressions trained on SpeechOcean762, the Korean Learners' L2 Speech Corpus (English), J-AESOP, and their combinations. We evaluated the scores against human judgments of 2,486 SpeechOcean762 test utterances and 305 independently collected readings of a common passage. Averaging \textit{oollim} and OpenPronounce with equal weights yielded the highest composite agreement for all three SpeechOcean762 constructs and for passage fluency. Standalone \textit{oollim} led passage accuracy and prosody. The benefit of combining scorers depended on the task, the construct, and whether the intended use required agreement in rank or in rating points.
+\end{abstract}
+
+\section{Introduction}
+Pronunciation evaluation requires distinct judgments of accuracy, fluency, and prosody. Accuracy concerns the realization of expected consonants and vowels \cite{deterding,cai}; fluency concerns speech continuity, including speed, pauses, and repairs \cite{kormos,bosker,kahng}; prosody concerns rhythm, stress, intonation, and phrasing \cite{cole,cutler}. These related dimensions inform pronunciation judgments but are not interchangeable \cite{cai,isaacs}. Segmental accuracy concerns distinctions between speech sounds, whereas intelligibility concerns what listeners understand and comprehensibility their perceived processing difficulty; a noticeable accent need not prevent understanding \cite{munro}. XLS-R, XEUS, and PhoneticXeus provide complementary sources of speech information. This study examines whether these existing models, combined with modest supervised scoring functions, can support expert L2 English evaluation on an ordinary gaming PC. We also ask whether averaging predictions from two different scoring systems improves agreement with human judgments. The external comparison includes Azure pronunciation assessment \cite{azure}, OpenPronounce \cite{op}, seven ridge-training families, and a human agreement baseline, with both rank association and numerical agreement measured. This design separates three questions: whether scores rank recordings similarly to human judgments, whether they agree on the numerical scale, and how that agreement compares with agreement among the human raters \cite{williamson}.
+
+The interpretation of these comparisons depends on the intended use of the scores. In Kane's account of validation \cite{kane}, each inference from performance to decision requires supporting evidence. For pronunciation teaching, relevant evidence includes how listeners interpret prominence \cite{hahn}, how learners respond to corrective feedback \cite{ngo,mccrocklin}, and whether gains in controlled practice transfer to spontaneous production \cite{saitoplonsky}. Tracking individual progress raises questions about comparison with earlier performances \cite{hughes,nicol}, while grading requires attention to differences in scoring errors across learner groups \cite{loukina}.
+
+\section{Speech models and related work}\label{sec:models}
+Automated assessment combines acoustic evidence with supervised mappings to human judgments. SpeechRater derives pronunciation, fluency, and other proficiency features from recognized speech \cite{speechrater}. GOPT uses phonetic posterior features and canonical phone identities in a transformer trained jointly on phone-, word-, and utterance-level annotations \cite{gopt}; SpeechOcean762 provides corresponding targets in separate 2,500-utterance training and test partitions \cite{speechocean}. In a reference-based approach, Kim et al. adapt wav2vec 2.0 and HuBERT with CTC, combining contextual representations and reference text in a bidirectional LSTM evaluated on Korean learner speech and SpeechOcean762 \cite{kim}. In a related study, Cai et al. connect hierarchical assessment to segmental, suprasegmental, and temporal constructs \cite{cai}, while Saito et al. regress phonological, prosodic, and temporal features onto comprehensibility and test transfer to additional recordings and interviews \cite{saito}. Differences in targets, panels, and metrics prevent direct numerical comparison with \textit{oollim}. XLS-R extends cross-lingual self-supervised learning \cite{xlsr}; XEUS learns representations across thousands of languages \cite{xeus}; PhoneticXeus adds phone recognition \cite{phonetic}. Their pretrained weights remain unchanged in \textit{oollim}, while ridge regression learns regularized linear mappings to assessment labels \cite{ridge}. Earlier neural-head, temporal, and acoustic-feature experiments motivated this compact scoring baseline; the external passage-reading evaluation examines transfer beyond recordings held out within a training corpus.
+
+OpenPronounce combines neural phone recognition with explicitly engineered acoustic and temporal features, including goodness-of-pronunciation measures, articulation rate, pause frequency and duration, rhythmic variability, fundamental frequency, and signal energy. Gradient-boosted decision trees trained on human ratings from SpeechOcean762 map these features to utterance-level accuracy, fluency, and prosody scores \cite{op}. This approach provides a useful complement to the pooled neural representations and regularized linear regressions employed by \textit{oollim}. Combining their predictions permits an examination of whether these different approaches capture complementary information about learner speech. Equal weighting also avoids estimating the relative reliability of the two predictors from a limited sample \cite{blanc}.
+
+Our aim was to maximize generalizability through a principled, publicly reproducible selection procedure. A tuning rule that changes after inspecting the external scores can reward chance features of a particular sample \cite{cawley}. We therefore applied one penalty criterion to all three constructs \cite{ridge,esl}, kept each speaker in a single fold to limit dependence across partitions \cite{roberts}, and separated penalty tuning from the prediction used for nested calibration \cite{varma}. Equal corpus weights express our decision to give each population the same influence. Whether this procedure transfers to a new task is an empirical question.
+
+\section{Method}
+\subsection{Audio, reference text, and representations}
+Utterance embeddings and phone diagnostics derived from required reference text provide the scoring inputs. FFmpeg \cite{ffmpeg} decodes audio-bearing containers; a common preprocessing path averages channels to mono and resamples to 16 kHz. For each selected encoder layer we concatenate temporal means and standard deviations over valid frames \cite{pooling}. A separate block of 17 diagnostics compares PhoneticXeus output with the expected phone sequence \cite{ctc,cmudict}. This design lets us test whether reference-based measures contribute beyond the pooled acoustic representation. We use the same frozen encoders for every family.
+\subsection{Training corpora and label mappings}
+Three public research corpora supply speaker-disjoint training/development partitions: SpeechOcean762 (2,000/500 utterances), the Korean Learners' L2 Speech Corpus (English; 2,699/636), and J-AESOP (108/36) \cite{speechocean,han,aihub,aesop}. SpeechOcean's official test partition was excluded from head selection. A further 36 J-AESOP recordings remain reserved. Labels are mapped linearly to 0--10 from SpeechOcean's 0--10, Korean 1--5, and J-AESOP 1--10 scales. Korean articulation supplies accuracy, while its shared prosodic-fluency label supervises both fluency and prosody; J-AESOP segment ratings supply accuracy. The Korean and J-AESOP mappings are $2.5(y-1)$ and $10(y-1)/9$, respectively. Common numerical ranges permit joint fitting without establishing rubric equivalence \cite{dorans}.
+\subsection{Ridge fitting and penalty selection}
+Correlated predictors can produce unstable least-squares coefficients. Ridge regression trades some bias for reduced estimation variance \cite{ridge}. For each target we minimize
+\begin{equation}
+\sum_i w_i(y_i-b-z_i^T\beta)^2+\lambda||\beta||_2^2 .
+\end{equation}
+The intercept is unpenalized. Each of $K$ included corpora receives equal total weight, with $w_i=1/(K n_c)$ for its $n_c$ training observations. Within each fit, we estimate weighted means and standard deviations from its training rows and multiply each standardized block of width $d$ by $\sqrt{2048/d}$. This convention gives each block comparable total scale before fitting. It does not require the blocks to be equally informative.
+
+To promote generalization across speakers and corpora, we use the same penalty selection procedure for all three constructs. We search 49 logarithmically spaced penalties from $10^{-6}$ to $10^6$ in quarter-decade steps. For each construct we minimize speaker-disjoint five-fold out-of-fold mean squared error (MSE), with equal corpus weights. Exact ties favor stronger shrinkage. This criterion targets numerical prediction on the mapped scale and matches the fitting loss. A rank-only objective would not penalize a constant score offset.
+
+\subsection{Layer and training-family ablation}
+We crossed the three single corpora, three pairs, and their union with every combination in a specified layer grid. Each encoder supplied one of eight representations or was omitted. We required at least one pooled representation and independently included or omitted phone diagnostics. This gave $2(9^3-1)=1{,}456$ configurations per family and construct, or 30,576 combinations before calibration. \suppname~A specifies the grid.
+
+For each fit we evaluated the raw prediction and two linear recalibrations learned from public training data. The first fitted an intercept and slope to out-of-fold predictions using the penalty selected across the five folds. The nested version selected that penalty again within the other four folds before predicting each omitted fold \cite{varma}. Both maps gave equal total weight to each training source. All three modes used the same underlying ridge fit for a given configuration.
+
+We evaluated every candidate on the same three public development sets, including sources absent from its training family. Within each construct and corpus, we mapped Spearman's $\rho$, quadratic weighted kappa (QWK), and reversed mean absolute error (MAE) linearly from the worst (0) to the best (100) observed value across families, configurations, and modes. We averaged the three corpus totals with equal weights. MSE selected the penalty within a representation. The score out of 300 selected the representation within each family and mode. We retained 21 profiles with three construct-specific regressions each. Development scores can be optimistic after this search \cite{cawley}.
+
+\subsection{Local execution}
+\textit{oollim} supports CPU inference and optional CUDA acceleration with the same fitted coefficients. We ran the public ridge solves in double precision with CUDA and computed calibration maps and metrics on the CPU. We generated fresh Stella predictions on an NVIDIA GeForce RTX 3080 under Windows Subsystem for Linux using the 0.6.0 CUDA service. The service shares encoder activations across profiles. Software, model weights, and reproduction materials are available at \url{https://github.com/cburst/oollim}.
+
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{1pt}
+\caption{Agreement with human ratings. Bold indicates the highest composite for each construct within each dataset.}\label{tab:main}
+\begin{minipage}[t]{.487\linewidth}\centering\textbf{SpeechOcean762 (2,486 utterances)}\par\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+System & $\rho$ & QWK & MAE & /300\\
+\midrule\multicolumn{5}{@{}l}{\textit{Accuracy}}\\
+\textit{oollim} AKS + OP & .741 & .756 & 7.02 & \textbf{300.0}\\
+\textit{oollim} AS + OP & .732 & .747 & 7.10 & 292.4\\
+\textit{oollim} KS + OP & .727 & .741 & 7.23 & 287.8\\
+OP & .692 & .733 & 7.58 & 263.8\\
+\textit{oollim} AKS & .705 & .700 & 8.10 & 263.7\\
+\textit{oollim} AS & .695 & .692 & 7.91 & 257.2\\
+Azure & .651 & .406 & 15.09 & 144.7\\
+\midrule\multicolumn{5}{@{}l}{\textit{Fluency}}\\
+\textit{oollim} KS + OP & .817 & .843 & 5.57 & \textbf{300.0}\\
+\textit{oollim} AKS + OP & .817 & .840 & 5.59 & 299.4\\
+\textit{oollim} AS + OP & .808 & .834 & 5.68 & 294.0\\
+\textit{oollim} AKS & .800 & .794 & 6.17 & 281.6\\
+\textit{oollim} AS & .792 & .791 & 6.13 & 277.1\\
+OP & .769 & .816 & 6.16 & 270.0\\
+Azure & .611 & .442 & 15.19 & 94.4\\
+\midrule\multicolumn{5}{@{}l}{\textit{Prosody}}\\
+\textit{oollim} KS + OP & .806 & .824 & 5.78 & \textbf{300.0}\\
+\textit{oollim} AKS + OP & .805 & .823 & 5.79 & 298.7\\
+\textit{oollim} AS + OP & .803 & .818 & 5.78 & 297.0\\
+\textit{oollim} AS & .797 & .785 & 6.08 & 285.8\\
+\textit{oollim} AKS & .794 & .787 & 6.34 & 282.7\\
+Azure & .781 & .815 & 6.24 & 279.1\\
+OP & .748 & .791 & 6.42 & 252.4\\\bottomrule\end{tabular*}\end{minipage}\hfill%
+\begin{minipage}[t]{.487\linewidth}\centering\textbf{Stella (305 passages)}\par\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+System & $\rho$ & QWK & MAE & /300\\
+\midrule\multicolumn{5}{@{}l}{\textit{Accuracy}}\\
+Human & .809 & .704 & 7.81 & --\\
+\textit{oollim} AS & .875 & .839 & 4.98 & \textbf{298.3}\\
+\textit{oollim} AKS & .865 & .852 & 4.99 & 298.1\\
+\textit{oollim} AKS + OP & .831 & .764 & 5.46 & 278.3\\
+\textit{oollim} AS + OP & .833 & .740 & 5.56 & 274.9\\
+OP & .581 & .470 & 7.64 & 184.1\\
+Azure & .765 & .111 & 25.87 & 86.0\\
+\midrule\multicolumn{5}{@{}l}{\textit{Fluency}}\\
+Human & .807 & .739 & 6.72 & --\\
+\textit{oollim} AS + OP & .851 & .809 & 5.11 & \textbf{294.9}\\
+\textit{oollim} AKS + OP & .839 & .815 & 5.01 & 294.8\\
+\textit{oollim} AKS & .866 & .784 & 6.55 & 288.0\\
+\textit{oollim} AS & .890 & .743 & 7.29 & 282.7\\
+OP & .703 & .614 & 6.57 & 251.2\\
+Azure & .656 & .084 & 27.50 & 102.8\\
+\midrule\multicolumn{5}{@{}l}{\textit{Prosody}}\\
+Human & .807 & .742 & 6.64 & --\\
+\textit{oollim} AKS & .888 & .872 & 4.50 & \textbf{298.3}\\
+\textit{oollim} AS & .898 & .858 & 4.65 & 297.5\\
+\textit{oollim} AS + OP & .861 & .804 & 4.86 & 283.9\\
+\textit{oollim} AKS + OP & .853 & .794 & 5.12 & 280.1\\
+OP & .682 & .525 & 7.66 & 207.0\\
+Azure & .732 & .346 & 11.45 & 176.1\\\bottomrule\end{tabular*}\end{minipage}
+\par\smallskip\begin{minipage}{.99\linewidth}\footnotesize
+A, K and S denote J-AESOP, Korean and SpeechOcean762 training data. + OP denotes the equal-weight mean with OpenPronounce. Stella uses sentence means for both local systems and whole passages for Azure. Each metric contributes up to 100 points within its own comparison, with lower MAE favored. The ranges cover 16 systems on SpeechOcean762 and the larger archived comparison on Stella. Compare totals within panels only.
+\end{minipage}
+\end{table*}
+\section{Evaluation}
+\subsection{SpeechOcean762 test utterances}
+The official SpeechOcean762 test partition contains 2,500 utterances from 125 speakers absent from training and development. Nine utterances lacked complete \textit{oollim} predictions and five others lacked complete Azure scores. We weighted the remaining 2,486 utterances equally and retained all 125 speakers.
+
+We compared archived Azure scores with predictions from OpenPronounce, seven raw \textit{oollim} profiles, and their equal-weight ensembles. Both local systems ran on CPU. For families trained on SpeechOcean762, this comparison tests generalization to new speakers within the same corpus. The Stella recordings extend the comparison to a different reading task.
+
+\subsection{Independent recordings and ratings}
+The collection comprised university EFL learners from China ($n=98$), Korea ($n=101$), and Japan ($n=107$), who recorded the same ``Please Call Stella'' passage on personal smartphones. One recording was excluded because of its length, leaving 305 samples. Three university professors calibrated their judgments on separate recordings and then rated every recording independently in randomized order, blinded to participant identity and automated scores (\suppname~D). Earlier versions of \textit{oollim} were evaluated on Stella. We used only public data for model selection and fitting.
+
+We compared two ways of scoring a passage, assessing the entire recording and averaging sentence scores. All 305 passages and 1,212 of 1,216 sentences yielded verified \textit{oollim} scores. For the two affected passages, we averaged the available sentences. We paired each sentence with its archived OpenPronounce 1.1.0 score \cite{op} and averaged the two predictions before computing the passage mean. The Azure export of December 17, 2026 provided whole-passage scores \cite{azure}.
+
+\subsection{Metrics and human baselines}
+We evaluated agreement in both rank and rating points \cite{stemler,williamson}. Spearman's $\rho$ measures agreement in rank \cite{spearman}, while mean absolute error (MAE) expresses the average discrepancy on a common 0--100 scale (SpeechOcean762 ratings and \textit{oollim} scores multiplied by ten). Both use unrounded values. Quadratic weighted kappa (QWK) gives greater weight to larger discrepancies between integer ratings \cite{cohen}. For QWK alone, we bounded scores to 0--100 and rounded to the nearest integer, with half points rounded up.
+
+The Stella ratings provided a human benchmark. We compared each rater with the mean of the other two and evaluated each system against the same three reference means. We then averaged each statistic across the three comparisons. To account for repeated recordings, we resampled identical audio together when estimating confidence intervals \cite{efron,field}.
+
+\section{Results}
+
+The three-corpus family (AKS) led development for every construct under all three training modes. Nested recalibration slightly reduced its mean absolute error across all three constructs. We used the raw profiles for both evaluation tasks so that no additional calibration entered either comparison.
+
+On SpeechOcean762, an ensemble led each construct (Table~\ref{tab:main}). AKS paired with OpenPronounce led accuracy, while KS paired with OpenPronounce led fluency and prosody. The two ensembles differed by fewer than two composite points on the latter two constructs (\suppname~F).
+
+On Stella, the AS ensemble led fluency, while standalone AS and AKS led accuracy and prosody, respectively. For both families, adding OpenPronounce reduced fluency error but increased accuracy and prosody error. The scoring unit also affected agreement. For AKS prosody, sentence means agreed more closely with human ratings than whole-passage scores did, with little change in rank correlation (\suppname~B).
+
+\section{Discussion}
+Averaging \textit{oollim} and OpenPronounce brought fluency scores closer to human ratings on both tasks. On SpeechOcean762, the AKS ensemble improved on both systems across all three measures for every construct. On Stella, the same ensemble reduced fluency error and improved weighted kappa, yet \textit{oollim} alone ranked the readings more like the raters did. This distinction between consistency and agreement matters in assessment \cite{stemler,williamson}. A teacher assigning grades and a researcher ranking readings could reasonably prefer different scorers.
+
+The value of combining predictions depends partly on the errors the systems share \cite{blanc}. On SpeechOcean762, the AKS and OpenPronounce scores fell on opposite sides of the human rating for 732 readings in accuracy, 645 in fluency, and 681 in prosody. In these cases, averaging partly cancels the errors. When both scores fall on the same side of the rating, the average cannot improve on the closer score. This helps explain why the benefit of adding a second scorer can vary across tasks and constructs. 
+
+The two systems may make different errors because they represent speech differently (Section~\ref{sec:models}). OpenPronounce explicitly measures articulation rate and pauses \cite{op}, two cues that listeners use to judge fluency \cite{kormos,bosker}. Listeners also attend to where a pause occurs \cite{kahng}. A pause between clauses can mark a useful boundary, whereas one of the same length within a phrase may sound hesitant. The ridge regressions in \textit{oollim} draw on pooled neural representations and phone diagnostics. Both systems use neural models, but the ensemble results suggest that explicit timing measures may contribute additional information. The comparison leaves open which cues each system captures and how much they contribute to the combined score.
+
+The intended use determines which kind of agreement matters. In Kane's account of validation \cite{kane}, each inference from an observed performance to a decision requires evidence. Our results show how closely the systems approximate expert judgments of particular readings. Establishing that a learner can also make a message understood in spontaneous speech would require examining what listeners understood \cite{munro,saitoplonsky}. The same evidence may justify reviewing a recording in class yet be insufficient for deciding who passes a course \cite{williamson}.
+
+\section{Pedagogical applications}
+The accessibility of automated pronunciation evaluation on consumer hardware offers opportunities to extend the use of summative, formative, and ipsative assessment in language education. For summative assessment, a teacher could use an automated score as a second judgment when the cost or workload of securing another expert rating makes routine double marking impractical. The TOEFL iBT speaking section provides an established example of combining human and automated judgments \cite{etscombined}. In a course where reading aloud is an explicit objective, a teacher could first grade a passage independently. If the ensemble's fluency score implied a different grade, the teacher could revisit the recording with the rubric and document the reason for the final decision. For formative assessment, separate scores for accuracy, fluency, and prosody could help learners decide where to focus their attention. Explicit feedback could then help them decide how to improve \cite{ngo,mccrocklin}. For example, a learner working on fluency could mark phrase boundaries in the passage and listen for pauses that interrupt a phrase \cite{kahng}. After recording a second reading, the learner could ask a classmate which version was easier to follow and why. For ipsative assessment, learners could compare their own recordings over several weeks to track progress toward a personal goal \cite{hughes}. The Stella prosody results illustrate why the scoring procedure should remain consistent. Switching from whole passages to sentence means could change a score even if the recording stayed the same. With comparable scores and recordings, learners could judge which strategies helped and plan their next practice session. This cycle of setting goals, monitoring progress, and adapting practice could support self-regulated learning \cite{nicol}.
+
+\section{Future research}
+A first step is to test why the ensemble improves fluency scores. Researchers could remove timing features from OpenPronounce and refit its scorer using the same training data and evaluation units. Comparing the resulting ensembles would show how much those features contribute to agreement with listeners. 
+
+A separate study could test the value of an automated second judgment. A pair of human raters could assess the same readings as a teacher paired with the ensemble, using a common decision rule. An independent panel could review both sets of decisions without knowing their source. Comparing missed errors across learner groups would help assess fairness \cite{loukina}.
+
+The value of feedback depends on what learners can do after practice. An intervention could compare scores alone, guided listening alone, and guided listening with scores. Independent listeners could assess unfamiliar passages and spontaneous retellings to determine whether improvements extend beyond the material practiced \cite{saitoplonsky,saito}.
+
+\section{Limitations}
+The training corpora differ in size, population, and rating criteria. Equal weighting gives the 36-recording J-AESOP development set considerable influence, and the Korean corpus supplies a shared target for fluency and prosody. A common scale cannot eliminate these differences \cite{dorans}.
+
+The evaluation also limits generalization. SpeechOcean762 speakers contributed multiple utterances, and the Stella ratings cover one passage and three raters. The paired comparisons in \suppname~C condition on the selected systems. A new sample of speakers, passages, and raters would provide a stronger test of the observed rankings.
+
+\section{Conclusion}
+Construct-specific ridge regression makes it possible to assess L2 English pronunciation locally on consumer hardware. Combining \textit{oollim} and OpenPronounce with equal weights yielded the highest composite scores for all three SpeechOcean762 constructs and for Stella fluency. These weights require no ratings from the target classroom.
+
+The passage results suggest a practical reason to retain both scoring options. Averaging helped reproduce fluency ratings, while \textit{oollim} alone gave closer estimates of accuracy and prosody. The choice of scorer should therefore follow the construct and the decision the score will inform.
+
+
+\section{Generative AI Use Disclosure}
+OpenAI Codex assisted with software development, experiment execution, and manuscript drafting and revision; the author is responsible for the submitted content and its verification.
 \def\oollimMainPaper{1}
-\input{references-v2}
+\begin{thebibliography}{99}
+\bibitem{deterding} \href{https://doi.org/10.1002/9781118346952.ch4}{D. Deterding. Segmentals. In M. Reed and J. M. Levis, eds., \textit{The Handbook of English Pronunciation}, pp. 67--84. Wiley, 2015.}
+\bibitem{cai} \href{https://doi.org/10.1111/lang.70000}{D. Cai, B. Naismith, M. Kostromitina, Z. Teng, K. P. Yancey, and G. T. LaFlair. Developing an Automatic Pronunciation Scorer: Aligning Speech Evaluation Models and Applied Linguistics Constructs. \textit{Language Learning}, 75(S1):170--203, 2025.}
+\bibitem{kormos} \href{https://doi.org/10.1016/j.system.2004.01.001}{J. Kormos and M. D\'enes. Exploring measures and perceptions of fluency in the speech of second language learners. \textit{System}, 32(2):145--164, 2004.}
+\bibitem{bosker} \href{https://doi.org/10.1177/0265532212455394}{H. R. Bosker, A.-F. Pinget, H. Quen\'e, T. Sanders, and N. H. de Jong. What makes speech sound fluent? The contributions of pauses, speed and repairs. \textit{Language Testing}, 30(2):159--175, 2013.}
+\bibitem{cole} \href{https://doi.org/10.1080/23273798.2014.963130}{J. Cole. Prosody in context: A review. \textit{Language, Cognition and Neuroscience}, 30(1--2):1--31, 2015.}
+\bibitem{cutler} \href{https://doi.org/10.1002/9781118346952.ch6}{A. Cutler. Lexical Stress in English Pronunciation. In M. Reed and J. M. Levis, eds., \textit{The Handbook of English Pronunciation}, pp. 106--124. Wiley, 2015.}
+\bibitem{isaacs} \href{https://doi.org/10.1080/15434303.2013.769545}{T. Isaacs and R. I. Thomson. Rater Experience, Rating Scale Length, and Judgments of L2 Pronunciation: Revisiting Research Conventions. \textit{Language Assessment Quarterly}, 10(2):135--159, 2013.}
+\bibitem{munro} \href{https://doi.org/10.1111/j.1467-1770.1995.tb00963.x}{M. J. Munro and T. M. Derwing. Foreign Accent, Comprehensibility, and Intelligibility in the Speech of Second Language Learners. \textit{Language Learning}, 45(1):73--97, 1995.}
+\bibitem{segalowitz} N. Segalowitz. \textit{Cognitive Bases of Second Language Fluency}. Routledge, 2010.
+\bibitem{hahn} \href{https://doi.org/10.2307/3588378}{L. D. Hahn. Primary Stress and Intelligibility: Research to Motivate the Teaching of Suprasegmentals. \textit{TESOL Quarterly}, 38(2):201--223, 2004.}
+\bibitem{azure} Microsoft. Use pronunciation assessment. \textit{Microsoft Learn}. \url{https://learn.microsoft.com/azure/ai-services/speech-service/how-to-pronunciation-assessment}. Accessed October 18, 2026.
+\bibitem{op} OpenPronounce, v1.1.0. \url{https://github.com/OpenPronounce/OpenPronounce}.
+\bibitem{williamson} \href{https://doi.org/10.1111/j.1745-3992.2011.00223.x}{D. M. Williamson, X. Xi, and F. J. Breyer. A Framework for Evaluation and Use of Automated Scoring. \textit{Educational Measurement: Issues and Practice}, 31(1):2--13, 2012.}
+\bibitem{speechrater} \href{https://doi.org/10.1002/ets2.12198}{L. Chen et al. Automated Scoring of Nonnative Speech Using the SpeechRater v. 5.0 Engine. \textit{ETS Research Report Series}, 2018(1):1--31, 2018.}
+\bibitem{gopt} Y. Gong, Z. Chen, I.-H. Chu, P. Chang, and J. Glass. Transformer-Based Multi-Aspect Multi-Granularity Non-Native English Speaker Pronunciation Assessment. \textit{ICASSP}, 2022. \href{https://arxiv.org/abs/2205.03432}{arXiv:2205.03432}.
+\bibitem{speechocean} J. Zhang et al. speechocean762: An Open-Source Non-Native English Speech Corpus for Pronunciation Assessment. Interspeech, 2021. \url{https://www.openslr.org/101/}.
+\bibitem{kim} \href{https://doi.org/10.21437/Interspeech.2022-10245}{E. Kim, J.-J. Jeon, H. Seo, and H. Kim. Automatic Pronunciation Assessment using Self-Supervised Speech Representation Learning. In \textit{Proc. Interspeech}, pp. 1411--1415, 2022.}
+\bibitem{saito} \href{https://doi.org/10.1017/S0272263122000080}{K. Saito, K. Macmillan, M. Kachlicka, T. Kunihara, and N. Minematsu. Automated assessment of second language comprehensibility: Review, training, validation, and generalization studies. \textit{Studies in Second Language Acquisition}, 45(1):234--263, 2023.}
+\bibitem{xlsr} \href{https://doi.org/10.21437/Interspeech.2022-143}{A. Babu et al. XLS-R: Self-supervised Cross-lingual Speech Representation Learning at Scale. In \textit{Proc. Interspeech}, pp. 2278--2282, 2022.}
+\bibitem{xeus} W. Chen et al. Towards Robust Speech Representation Learning for Thousands of Languages. 2024. \url{https://arxiv.org/abs/2407.00837}.
+\bibitem{phonetic} S. Bharadwaj et al. An Empirical Recipe for Universal Phone Recognition. 2026. \url{https://arxiv.org/abs/2603.29042}.
+\bibitem{ridge} \href{https://doi.org/10.1080/00401706.1970.10488634}{A. E. Hoerl and R. W. Kennard. Ridge Regression: Biased Estimation for Nonorthogonal Problems. \textit{Technometrics}, 12(1):55--67, 1970.}
+\bibitem{ffmpeg} FFmpeg Developers. \textit{FFmpeg Documentation}. \url{https://ffmpeg.org/documentation.html}. Accessed October 18, 2026.
+\bibitem{pooling} \href{https://doi.org/10.21437/Interspeech.2017-620}{D. Snyder, D. Garcia-Romero, D. Povey, and S. Khudanpur. Deep Neural Network Embeddings for Text-Independent Speaker Verification. In \textit{Proc. Interspeech}, pp. 999--1003, 2017.}
+\bibitem{cmudict} CMU Sphinx. \textit{CMU Pronouncing Dictionary}. \url{https://github.com/cmusphinx/cmudict}. Accessed October 18, 2026.
+\bibitem{cmutools} CMU Sphinx. \textit{CMU Pronunciation Dictionary Tools: Phone Tables and Phoneme Sets}. \url{https://github.com/cmusphinx/cmudict-tools}. Accessed October 18, 2026.
+\bibitem{ctc} \href{https://doi.org/10.1145/1143844.1143891}{A. Graves, S. Fern\'andez, F. Gomez, and J. Schmidhuber. Connectionist Temporal Classification: Labelling Unsegmented Sequence Data with Recurrent Neural Networks. In \textit{Proc. ICML}, pp. 369--376, 2006.}
+\bibitem{shannon} \href{https://doi.org/10.1002/j.1538-7305.1948.tb01338.x}{C. E. Shannon. A Mathematical Theory of Communication. \textit{The Bell System Technical Journal}, 27(3):379--423, 1948.}
+\bibitem{editdistance} \href{https://doi.org/10.1145/321796.321811}{R. A. Wagner and M. J. Fischer. The String-to-String Correction Problem. \textit{Journal of the ACM}, 21(1):168--173, 1974.}
+\bibitem{han} S. Han, M. Chung, and S. Kim. \href{https://aclanthology.org/2024.lrec-main.334/}{Constructing Korean Learners' L2 Speech Corpus of Seven Languages for Automatic Pronunciation Assessment. In \textit{Proc. LREC-COLING}, pp. 3772--3781, 2024.}
+\bibitem{aihub} National Information Society Agency. Korean Learners' L2 Speech Corpus (English). AIHub dataset 71463. \url{https://aihub.or.kr/aihubdata/data/view.do?dataSetSn=71463}.
+\bibitem{aesop} K. Yazawa, T. Konishi, and M. Kondo. The J-AESOP corpus: Design, application, and future directions of a Japanese-English bilingual speech corpus. Acoustical Science and Technology, 46(5):553--563, 2025. \url{https://doi.org/10.1250/ast.e25.06}.
+\bibitem{cawley} G. C. Cawley and N. L. C. Talbot. On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation. \textit{Journal of Machine Learning Research}, 11:2079--2107, 2010.
+\bibitem{dorans} N. J. Dorans. \href{https://doi.org/10.1002/9781118489772.ch19}{Scores, Scales, and Score Linking. In P. Irwing, T. Booth, and D. J. Hughes, eds., \textit{The Wiley Handbook of Psychometric Testing}. Wiley, 2018.}
+\bibitem{esl} \href{https://doi.org/10.1007/978-0-387-84858-7}{T. Hastie, R. Tibshirani, and J. Friedman. \textit{The Elements of Statistical Learning}, 2nd ed. Springer, 2009, secs. 3.4 and 7.}
+\bibitem{stemler} S. E. Stemler. \href{https://doi.org/10.7275/zrjx-8p89}{A Comparison of Consensus, Consistency, and Measurement Approaches to Estimating Interrater Reliability. \textit{Practical Assessment, Research \& Evaluation}, 9(4), 2004.}
+\bibitem{spearman} \href{https://doi.org/10.2307/1412159}{C. Spearman. The Proof and Measurement of Association between Two Things. \textit{The American Journal of Psychology}, 15(1):72--101, 1904.}
+\bibitem{cohen} \href{https://doi.org/10.1037/h0026256}{J. Cohen. Weighted kappa: Nominal scale agreement with provision for scaled disagreement or partial credit. \textit{Psychological Bulletin}, 70(4):213--220, 1968.}
+\bibitem{efron} \href{https://doi.org/10.1214/aos/1176344552}{B. Efron. Bootstrap Methods: Another Look at the Jackknife. \textit{The Annals of Statistics}, 7(1):1--26, 1979.}
+\bibitem{field} \href{https://doi.org/10.1111/j.1467-9868.2007.00593.x}{C. A. Field and A. H. Welsh. Bootstrapping clustered data. \textit{Journal of the Royal Statistical Society: Series B}, 69(3):369--390, 2007.}
+\bibitem{kane} M. T. Kane. \href{https://doi.org/10.1111/jedm.12000}{Validating the Interpretations and Uses of Test Scores. \textit{Journal of Educational Measurement}, 50(1):1--73, 2013.}
+\bibitem{varma} S. Varma and R. Simon. \href{https://doi.org/10.1186/1471-2105-7-91}{Bias in error estimation when using cross-validation for model selection}. \textit{BMC Bioinformatics}, 7, 91, 2006.
+\bibitem{roberts} D. R. Roberts et al. \href{https://doi.org/10.1111/ecog.02881}{Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure}. \textit{Ecography}, 40:913--929, 2017.
+\bibitem{loukina} A. Loukina and H. M. Buzick. \href{https://www.ets.org/content/ets-org/research/policy_research_reports/publications/report/2017/jycv.html}{Use of Automated Scoring in Spoken Language Assessments for Test Takers With Speech Impairments}. ETS Research Report RR-17-42, 2017.
+\bibitem{ngo} T. T.-N. Ngo, H. H.-J. Chen, and K. K.-W. Lai. \href{https://doi.org/10.1017/S0958344023000113}{The effectiveness of automatic speech recognition in ESL/EFL pronunciation: A meta-analysis}. \textit{ReCALL}, 36(1):4--21, 2024.
+\bibitem{hughes} G. Hughes. \href{https://doi.org/10.1080/03075079.2010.486859}{Towards a personal best: A case for introducing ipsative assessment in higher education}. \textit{Studies in Higher Education}, 36(3):353--367, 2011.
+\bibitem{saitoplonsky} K. Saito and L. Plonsky. \href{https://doi.org/10.1111/lang.12345}{Effects of second language pronunciation teaching revisited: A proposed measurement framework and meta-analysis}. \textit{Language Learning}, 69(3):652--708, 2019.
+\bibitem{kahng} J. Kahng. \href{https://www.cambridge.org/core/journals/applied-psycholinguistics/article/abs/effect-of-pause-location-on-perceived-fluency/D8EF194FCD2C5FBF0D6BA49EF6F0624E}{The effect of pause location on perceived fluency}. \textit{Applied Psycholinguistics}, 2018.
+\bibitem{blanc} S. M. Blanc and T. Setzer. \href{https://doi.org/10.1016/j.jbusres.2016.05.013}{When to choose the simple average in forecast combination}. \textit{Journal of Business Research}, 69(10):3951--3962, 2016.
+\bibitem{etscombined} ETS. \href{https://www.ets.org/pdfs/toefl/toefl-ibt-insight-s1v3.pdf}{Reliability and Comparability of TOEFL iBT Scores}. \textit{TOEFL Research Insight Series}, vol. 3, p. 11.
+\bibitem{mccrocklin} S. McCrocklin and J. Levis. \href{https://doi.org/10.1017/S0261444825100852}{Automatic speech recognition and pronunciation learning}. \textit{Language Teaching}, 59(3):293--309, 2026.
+\bibitem{nicol} D. J. Nicol and D. Macfarlane-Dick. \href{https://doi.org/10.1080/03075070600572090}{Formative assessment and self-regulated learning: A model and seven principles of good feedback practice}. \textit{Studies in Higher Education}, 31(2):199--218, 2006.
+\end{thebibliography}
 \end{document}
